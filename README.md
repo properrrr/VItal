@@ -1,2 +1,65 @@
-# VItal
-A lightweight, standalone GTA VI mod update checker for Windows. Automatically discovers installed mods, checks GitHub and GTAHub releases, and highlights available updates.
+<div align="center">
+
+# VItal by Proper
+
+**Know when your mods need an update.**
+
+A lightweight, standalone GTA VI mod update checker for Windows.
+
+[**Download the latest release →**](https://github.com/properrrr/VItal/releases/latest)
+
+Windows x64 · Portable · No installer required
+
+</div>
+
+<p align="center">
+  <img src="assets/vital-screenshot.webp" alt="VItal by Proper showing installed mods, version comparisons and a yellow Update Available button" width="1000">
+</p>
+
+## What is VItal?
+
+VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub and GTAHub.
+
+When an update is available, a yellow **UPDATE AVAILABLE** button takes you directly to the release page. You decide when and how to install the mod.
+
+## Getting started
+
+1. Download the latest **VItal EXE** from [Releases](https://github.com/properrrr/VItal/releases/latest).
+2. Run the EXE from a folder of your choice. No setup or administrator privileges are required.
+3. Click **Select runner…** and choose your runner folder (for example, your VODKA directory).
+4. Click **Check for updates**. Click a yellow update button to visit the mod's latest release.
+
+VItal remembers your runner and automatically checks again when you open it.
+
+## Features
+
+- Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
+- GitHub and [GTAHub](https://git.gtahub.st/) release checks with optional prereleases, project icons and repository matching.
+- Installed version detection using file metadata, embedded version information, release hashes and supported installer manifests.
+- Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
+- Clear separation of mods, dependencies and other files, with an **Updates available** filter.
+- Persistent yellow update notices and manual repository links when a mod is not recognized.
+- Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application.
+
+## Good to know
+
+- **VItal is a checker, not a mod installer.** It never installs, updates, removes or executes your game mods. Follow each mod author's instructions.
+- Version detection is best-effort. An unknown version, ambiguous repository or custom build is not treated as a confirmed update. You can select a mod, enter its correct repository URL and click **Save link**.
+- VItal uses public release and catalog data. It may query unmatched filenames to discover repositories and read bounded release assets for version matching; installed files are not uploaded. Settings and cache live in your Windows AppData folder.
+- VItal itself is currently an unsigned portable application. Download it only from this repository and verify the provided SHA-256 checksum if desired.
+
+## Support
+
+Found a missing mod, incorrect repository or version detection issue? Please [open an issue](https://github.com/properrrr/VItal/issues/new) with the mod name, its repository URL, installed version and runner.
+
+---
+
+<div align="center">
+
+**Made by Proper**
+
+[More projects](https://github.com/properrrr)
+
+<sub>Unofficial community utility. Not affiliated with Rockstar Games, Take-Two Interactive, or the developers of third-party mods and runners.</sub>
+
+</div>
