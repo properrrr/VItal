@@ -16,7 +16,7 @@ With GTA VI mods being updated daily — sometimes even hourly — keeping track
 
 **That's where VItal comes in.**
 
-Simply select your runner folder and let VItal discover your installed mods, check their versions against GitHub, and show you when updates are available.
+Simply select your runner folder and let VItal discover your installed mods, check their versions against GitHub and community version metadata, and show you when updates are available.
 
 No more digging through bookmarked repositories or manually checking every mod for updates.
 
@@ -26,18 +26,18 @@ No more digging through bookmarked repositories or manually checking every mod f
 
 ## What is VItal?
 
-VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub.
+VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub or reported versions from the aVIary registry.
 
-When an update is available, a yellow **UPDATE AVAILABLE** button takes you directly to the release page. You decide when and how to install the mod.
+When an update is available, a yellow **UPDATE AVAILABLE** button takes you to the GitHub release page or the independent mod listing. You decide when and how to install the mod.
 
-**VItal checks GitHub repositories only.** PortWatch is used only to discover GitHub repository suggestions.
+**GitHub is the primary release source.** PortWatch supplies GitHub repository suggestions. The public aVIary registry supplies metadata-only fallback version checks, without contacting unsupported repository hosts or downloading their mod binaries.
 
 ## Getting started
 
 1. Download the latest **VItal EXE** from [Releases](https://github.com/properrrr/VItal/releases/latest).
 2. Run the EXE from a folder of your choice. No setup or administrator privileges are required.
 3. Click **Select runner…** and choose your runner folder (for example, your VODKA directory).
-4. Click **Check for updates**. Click a yellow update button to visit the mod's latest release.
+4. Click **Check for updates**. Click a yellow update button to visit the mod's latest release or independent listing.
 
 VItal remembers your runner and automatically checks again when you open it.
 
@@ -45,23 +45,24 @@ VItal remembers your runner and automatically checks again when you open it.
 
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
 - GitHub release checks with optional prereleases, project icons and repository matching.
-- Installed version detection using file metadata, embedded version information, release hashes and supported installer manifests.
+- Installed version detection using file metadata, embedded version banners (including length-prefixed Rust strings), release hashes and supported installer manifests.
+- aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
 - Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
 - Clear separation of mods, dependencies and other files, with an **Updates available** filter.
 - Persistent yellow update notices and manual repository links when a mod is not recognized.
-- Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application.
+- Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application; updates replace the versioned EXE and retire verified rollback copies after successful startup.
 - Midnight navy progress bars for mod scans (current mod, completed count and percentage) and VItal's own update checks and downloads.
 
 ## Good to know
 
 - **VItal is a checker, not a mod installer.** It never installs, updates, removes or executes your game mods. Follow each mod author's instructions.
-- Version detection is best-effort. An unknown version, ambiguous repository or custom build is not treated as a confirmed update. You can select a mod, enter its correct repository URL and click **Save link**.
+- Version detection is best-effort. An unknown version, ambiguous repository or custom build is not treated as a confirmed update. Directory-reported versions can lag official releases; enable **Include prereleases** for release candidates. You can select a mod, enter its correct repository URL and click **Save link**.
 - VItal uses public release and catalog data. It may query unmatched filenames to discover repositories and read bounded release assets for version matching; installed files are not uploaded. Settings and cache live in your Windows AppData folder.
 - VItal itself is currently an unsigned portable application. Download it only from this repository and verify the provided SHA-256 checksum if desired.
 
 ## Source and verification
 
-The buildable Go source for v2.2.7 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
+The buildable Go source for v2.2.10 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
 **v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
 

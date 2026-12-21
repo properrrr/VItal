@@ -28,6 +28,10 @@ func stageAppUpdate(o *AppOffer) error {
 	if e != nil {
 		return e
 	}
+	return stageReplacement(b, sha, o.Tag)
+}
+
+func stageReplacement(b []byte, sha, tag string) error {
 	target, e := os.Executable()
 	if e != nil {
 		return e
@@ -35,6 +39,12 @@ func stageAppUpdate(o *AppOffer) error {
 	target, e = filepath.Abs(target)
 	if e != nil || !regularExe(target) {
 		return fail("Cannot safely replace the running VItal executable")
+	}
+	destination := latestAppPath(target, tag)
+	if destination != target {
+		if _, e := os.Lstat(destination); !os.IsNotExist(e) {
+			return fail("The latest version filename already exists; close VItal and choose which copy to keep.")
+		}
 	}
 	stage, e := os.CreateTemp(filepath.Dir(target), ".vital-next-*.exe")
 	if e != nil {
@@ -60,7 +70,7 @@ func stageAppUpdate(o *AppOffer) error {
 		return e
 	}
 	// Remove only old helper folders that VItal created; a running helper is
-	// left alone. The previous working EXE is retained next to the app.
+	// left alone. The previous working EXE is retained until successful GUI startup.
 	if entries, e := os.ReadDir(root); e == nil {
 		for _, v := range entries {
 			if v.IsDir() && strings.HasPrefix(v.Name(), "apply-") {
@@ -98,7 +108,7 @@ func stageAppUpdate(o *AppOffer) error {
 		return ce
 	}
 	_ = src.Close()
-	cmd := exec.Command(helper, "--vital-apply-update", strconv.Itoa(os.Getpid()), target, stagePath, sha)
+	cmd := exec.Command(helper, "--vital-apply-update", strconv.Itoa(os.Getpid()), target, stagePath, sha, destination)
 	cmd.Dir = helperDir
 	if e = cmd.Start(); e != nil {
 		return e
@@ -131,8 +141,9 @@ func processPath(h syscall.Handle) string {
 	}
 	return syscall.UTF16ToString(buf[:size])
 }
-func launchUpdated(path string) error {
-	cmd := exec.Command(path)
+func launchUpdated(path string) error { return launchApp(path) }
+func launchApp(path string, args ...string) error {
+	cmd := exec.Command(path, args...)
 	cmd.Dir = filepath.Dir(path)
 	if e := cmd.Start(); e != nil {
 		return e
@@ -141,17 +152,21 @@ func launchUpdated(path string) error {
 	return nil
 }
 func applyAppUpdate(args []string) (err error) {
-	if len(args) != 4 {
+	if len(args) != 5 {
 		return fail("Invalid updater arguments")
 	}
 	pid, e := strconv.ParseUint(args[0], 10, 32)
 	if e != nil || pid == 0 {
 		return fail("Invalid updater parent")
 	}
-	target, stage, sha := args[1], args[2], args[3]
+	target, stage, sha, destination := args[1], args[2], args[3], args[4]
 	if !filepath.IsAbs(target) || !filepath.IsAbs(stage) || !strings.EqualFold(filepath.Dir(target), filepath.Dir(stage)) ||
 		!strings.HasPrefix(filepath.Base(stage), ".vital-next-") || !regularExe(target) || !regularExe(stage) || digestSHA256("sha256:"+sha) != sha || sha == "" {
 		return fail("Invalid updater file paths")
+	}
+	if destination != target && (!filepath.IsAbs(destination) || !strings.EqualFold(filepath.Dir(destination), filepath.Dir(target)) ||
+		!versionedAppName.MatchString(filepath.Base(target)) || !versionedAppName.MatchString(filepath.Base(destination))) {
+		return fail("Invalid latest VItal filename")
 	}
 	self, e := os.Executable()
 	if e != nil {
@@ -192,6 +207,9 @@ func applyAppUpdate(args []string) (err error) {
 	if e = validAppPE(staged); e != nil {
 		return e
 	}
+	if e = save(filepath.Join(dir, "paths.json"), updatePaths{Target: target, Destination: destination}); e != nil {
+		return e
+	}
 	if e = os.WriteFile(filepath.Join(dir, "ready"), []byte("ready"), 0600); e != nil {
 		return e
 	}
@@ -210,10 +228,10 @@ func applyAppUpdate(args []string) (err error) {
 		return fail("The staged executable changed during the update")
 	}
 	backup := target + ".previous-" + filepath.Base(dir) + ".exe"
-	if e = replaceAndLaunch(target, stage, backup, launchUpdated); e != nil {
+	if e = replaceAndLaunchTo(target, stage, backup, destination, launchUpdated); e != nil {
 		// Restore/relaunch the old app if possible. Do not launch unverified bytes.
 		if v, he := fileHash(target); he == nil && v == old {
-			_ = launchUpdated(target)
+			_ = launchApp(target, "--vital-skip-rename")
 		}
 		return e
 	}
@@ -235,4 +253,21 @@ func handleUpdaterArgs() bool {
 		}
 	}
 	return true
+}
+
+// Older updaters install in-place. On the first successful startup migrate
+// the old versioned name using the same verified, rollback-safe helper.
+func migrateAppFilename() bool {
+	if len(os.Args) > 1 && os.Args[1] == "--vital-skip-rename" {
+		return false
+	}
+	target, e := os.Executable()
+	if e != nil || latestAppPath(target, version) == target {
+		return false
+	}
+	b, e := os.ReadFile(target)
+	if e != nil || len(b) > maxAppDownload || validAppPE(b) != nil {
+		return false
+	}
+	return stageReplacement(b, hash(b), version) == nil
 }

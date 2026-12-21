@@ -12,8 +12,8 @@ import (
 func priorUpdateApplies(root string, current Row, prev CachedResult, cfg Settings) bool {
 	old := prev.Row
 	if !old.Update || current.Kind != "mod" || current.Fingerprint == "" ||
-		old.Fingerprint != current.Fingerprint || prev.Pre != cfg.IncludePre ||
-		prev.Deep != cfg.Deep || !validRepo(old.Repo) || !githubCacheResult(old) ||
+		old.Fingerprint != current.Fingerprint || old.Meta != current.Meta || prev.Pre != cfg.IncludePre ||
+		prev.Deep != cfg.Deep || !safeCacheResult(old) || (old.Repo == "" && old.DirectoryID == "") ||
 		(current.Repo != "" && !strings.EqualFold(current.Repo, old.Repo)) ||
 		(current.Confirmed && !old.Confirmed) {
 		return false
@@ -89,4 +89,20 @@ func githubCacheResult(row Row) bool {
 		}
 	}
 	return true
+}
+
+// Directory links must be generated from a validated slug; no stored or
+// registry-provided external links can be opened.
+func safeCacheResult(row Row) bool {
+	if row.DirectoryID == "" {
+		return githubCacheResult(row)
+	}
+	if row.Link == "" || row.Link != directoryPage(row.DirectoryID) {
+		return false
+	}
+	if row.Source != directorySource || row.Kind != "mod" {
+		return false
+	}
+	row.Link = ""
+	return githubCacheResult(row)
 }

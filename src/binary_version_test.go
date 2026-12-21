@@ -61,6 +61,7 @@ func TestPrivateBuildStatus(t *testing.T) {
 func TestRealModBinaryFixtures(t *testing.T) {
 	for _, c := range []struct{ env, rel, repo, ver string }{
 		{"VITAL_VIBRANT_FIXTURE", "plugins/VIbrant.asi", "properrrr/VIbrant", "0.15.8-rp115"},
+		{"VITAL_HOMESTEAD_FIXTURE", "mods/homestead.dll", "", "0.2.0-rc.24"},
 		{"VITAL_STANCE_FIXTURE", "plugins/vi-stance.asi", "", "0.8.8-proper.4"},
 	} {
 		t.Run(c.env, func(t *testing.T) {
@@ -95,5 +96,38 @@ func TestRealModBinaryFixtures(t *testing.T) {
 				t.Logf("%s detected as %s against release %s: %s", r.Name, r.Installed, r.Latest, r.Status)
 			}
 		})
+	}
+}
+
+func TestRustLengthPrefixedBanners(t *testing.T) {
+	format := func(first, second string) []byte {
+		out := []byte{byte(len(first))}
+		out = append(out, []byte(first)...)
+		out = append(out, 0xc0, byte(len(second)))
+		return append(out, []byte(second)...)
+	}
+	for _, c := range []struct{ first, second, want string }{
+		{"homestead 0.2.0-rc.24 (", ") loaded into process ", "0.2.0-rc.24"},
+		{"homestead 0.2.0-rc.25 (", ") loaded into process ", "0.2.0-rc.25"},
+		{"homestead 9.0.0 (", ") available for update ", ""},
+		{"anothermod 9.0.0 (", ") loaded into process ", ""},
+		{"update homestead 9.0.0 (", ") loaded into process ", ""},
+		{"homestead 1.2.3 invalid", ") loaded into process ", ""},
+	} {
+		if got := bannerFromSections([][]byte{format(c.first, c.second)}, "mods/homestead.dll", ""); got != c.want {
+			t.Fatalf("%q got %q want %q", c.first, got, c.want)
+		}
+	}
+	malformed := format("homestead 0.2.0-rc.24 (", ") loaded into process ")
+	malformed[0]++
+	if got := bannerFromSections([][]byte{malformed}, "mods/homestead.dll", ""); got != "" {
+		t.Fatal(got)
+	}
+	conflict := append(format("homestead 0.2.0-rc.24 (", ") loaded into process "), format("homestead 0.2.0-rc.25 (", ") loaded into process ")...)
+	if got := bannerFromSections([][]byte{conflict}, "mods/homestead.dll", ""); got != "" {
+		t.Fatal(got)
+	}
+	if got := bannerFromSections([][]byte{format("ExampleMod 1.4.2 (", ") started ")}, "plugins/ExampleMod.asi", ""); got != "1.4.2" {
+		t.Fatal(got)
 	}
 }

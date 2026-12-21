@@ -23,6 +23,7 @@ import (
 
 type Row struct {
 	Rel, Name, Kind, Repo, Source, Installed, Latest, Status, Link, Evidence string
+	DirectoryID                                                              string
 	Fingerprint, LocalHash, Meta                                             string
 	Candidates                                                               []string
 	Icon                                                                     []byte
@@ -105,7 +106,7 @@ func initApp() (*App, func(), error) {
 		a.cache = map[string]CachedResult{}
 	}
 	for k, entry := range a.cache {
-		if !githubCacheResult(entry.Row) {
+		if !safeCacheResult(entry.Row) {
 			delete(a.cache, k)
 		}
 	}
@@ -582,12 +583,14 @@ func assetCandidate(a Asset, aliases []string) bool {
 }
 
 type checkBudget struct {
-	bytes  int64
-	assets map[string][]byte
-	ranges map[string]*zip.Reader
-	repo   map[string][]Release
-	errors map[string]error
-	icons  map[string][]byte
+	bytes            int64
+	assets           map[string][]byte
+	ranges           map[string]*zip.Reader
+	repo             map[string][]Release
+	errors           map[string]error
+	icons            map[string][]byte
+	directoryLoaded  bool
+	directoryEntries []directoryEntry
 }
 
 func (b *checkBudget) match(ctx context.Context, r Row, rs []Release, deep bool) (string, bool) {
@@ -657,8 +660,25 @@ func (b *checkBudget) match(ctx context.Context, r Row, rs []Release, deep bool)
 	return "", false
 }
 func checkRow(ctx context.Context, root string, r Row, entries []CatalogEntry, cfg Settings, b *checkBudget) Row {
+	// If no known or PortWatch repository exists, an exact directory
+	// filename can identify a project before fuzzy GitHub search.
+	if r.Repo == "" && len(catalogCandidates(r.Rel, entries)) == 0 && ctx.Err() == nil {
+		candidates := directoryMatches(r, b.directory(ctx))
+		if len(candidates) == 1 {
+			m := candidates[0]
+			if m.Homepage != "" {
+				r.Repo = m.Homepage
+				r.Source = "aVIary repository suggestion"
+			} else if applyDirectory(root, &r, b.directoryEntries, cfg) {
+				return r
+			}
+		}
+	}
 	findRepo(ctx, &r, entries)
 	if r.Repo == "" {
+		if len(r.Candidates) <= 1 && ctx.Err() == nil && applyDirectory(root, &r, b.directory(ctx), cfg) {
+			return r
+		}
 		if len(r.Candidates) > 1 {
 			r.Status = "Multiple sources / link repo"
 		} else if r.Status == "Pending" {
@@ -677,11 +697,17 @@ func checkRow(ctx context.Context, root string, r Row, entries []CatalogEntry, c
 	}
 	if e != nil {
 		r.Status = "GitHub check failed"
+		if ctx.Err() == nil {
+			applyDirectory(root, &r, b.directory(ctx), cfg)
+		}
 		return r
 	}
 	latest, ok := chooseLatest(rs, cfg.IncludePre)
 	if !ok {
 		r.Status = "No published release"
+		if ctx.Err() == nil {
+			applyDirectory(root, &r, b.directory(ctx), cfg)
+		}
 		return r
 	}
 	r.Latest = latest.Tag
@@ -825,10 +851,10 @@ func (a *App) start(force bool) error {
 			prev, ok := a.cache[key]
 			age := time.Since(prev.Time)
 			ttl := 30 * time.Minute
-			if prev.Row.Repo == "" {
+			if prev.Row.Repo == "" && prev.Row.DirectoryID == "" {
 				ttl = 6 * time.Hour
 			}
-			if !force && ok && githubCacheResult(prev.Row) && age >= 0 && age < ttl && prev.Row.Fingerprint == r.Fingerprint && prev.Pre == cfg.IncludePre && prev.Deep == cfg.Deep && (!r.Confirmed || prev.Row.Confirmed) && (r.Repo == "" || strings.EqualFold(r.Repo, prev.Row.Repo)) && (!prev.Row.Update || priorUpdateApplies(root, r, prev, cfg)) {
+			if !force && ok && safeCacheResult(prev.Row) && age >= 0 && age < ttl && prev.Row.Fingerprint == r.Fingerprint && prev.Row.Meta == r.Meta && prev.Pre == cfg.IncludePre && prev.Deep == cfg.Deep && (!r.Confirmed || prev.Row.Confirmed) && (r.Repo == "" || strings.EqualFold(r.Repo, prev.Row.Repo)) && (!prev.Row.Update || priorUpdateApplies(root, r, prev, cfg)) {
 				r = prev.Row
 			} else {
 				if r.Repo == "" && !loaded {

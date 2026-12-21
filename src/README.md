@@ -1,6 +1,18 @@
-# VItal by Proper v2.2.7 — Mod Update Checker
+# VItal by Proper v2.2.10 — Mod Update Checker
 
 A portable, standalone native Windows x64 mod update checker for GTA VI runner installations. No mod installation, mod auto-update or mod removal engine. **VItal never changes game or mod files.** VItal itself can be updated with permission. It runs as the current user, not as administrator.
+
+## v2.2.10
+
+Recognizes version banners in length-prefixed Rust format strings (including Homestead), with identity and startup-context checks.
+
+## v2.2.9
+
+Adds aVIary registry fallback for uniquely matched mod filenames, including Homestead. GitHub releases remain preferred. Directory version claims are labeled; prerelease filtering is respected. No mod binaries are retrieved, and directory installation rules are never executed.
+
+## v2.2.8
+
+Safely removes verified updater-created rollback EXEs after the replacement opens its window. Unrelated files and unverified backups are left alone.
 
 ## v2.2.7
 
@@ -14,7 +26,7 @@ A slim midnight navy progress bar displays the current mod, checked count and pe
 
 1. Close any previous VItal version. Run the EXE.
 2. Select your runner folder (VODKA, LarpCity/MiniXS or another directory containing mods/plugins/scripts). You can select its mods/plugins/scripts directory instead; VItal locates its parent.
-3. Check for updates. VItal scans root-level and bin-level mods, plugins and scripts for ASI, DLL, Lua and Luau files. Click a yellow **UPDATE AVAILABLE** button to open the specific release on GitHub, or select the row and click **Open release**. The actual installation is entirely manual.
+3. Check for updates. VItal scans root-level and bin-level mods, plugins and scripts for ASI, DLL, Lua and Luau files. Click a yellow **UPDATE AVAILABLE** button to open the specific GitHub release or independent directory listing, or select the row and click **Open release**. The actual installation is entirely manual.
 4. Yellow update buttons remain visible after opening releases or declining the app update prompt. Confirmed mod alerts are remembered for unchanged local files and labeled with the last verification date while refreshing or if a network check fails. A changed mod, different repository or release channel is checked again. The app update announcement is cached as a tag only; installation always requires verified fresh release metadata. The header byline uses the supplied Bender Regular font rendered into a small high-resolution asset.
 5. Filter the list using Installed mods, Updates available, Dependencies, or Other files. Known VISE, ViceHook, XInput, runtime components and disabled/helper files do not trigger individual searches. Unclassified nested DLLs or supporting scripts can be manually linked if appropriate.
 6. For an ambiguous or unrecognized mod, paste the correct GitHub owner/repository or GitHub URL in the Repository URL field and press Save link. The checker retains that association for the selected runner.
@@ -23,15 +35,15 @@ A slim midnight navy progress bar displays the current mod, checked count and pe
 
 - The application checks its own public GitHub release feed every time it starts, independently of its mod scan. The header includes a manual **Check VItal updates** button. Only stable, numerically newer releases are considered.
 - The official publisher is `properrrr/VItal`. A missing or unavailable release feed does not prevent normal mod checking.
-- Publish a public GitHub release with tag `v2.2.7` and link the versioned executable asset `VItal-v2.2.7.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.2.7.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
-- When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version at the same path. It does not run an installer or require elevation. The previous EXE is preserved next to it with a unique .previous-...exe filename. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
+- Publish a public GitHub release with tag `v2.2.10` and link the versioned executable asset `VItal-v2.2.10.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.2.10.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
+- When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version under its latest versioned filename (custom names are retained). It does not run an installer or require elevation. The previous EXE is temporarily preserved next to it with a unique .previous-...exe filename, then removed after successful GUI startup if its hash matches the updater helper. Matching backups from prior updates can also be cleaned up while their helper still exists; unverified backups are left alone. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
 - Only the fixed publisher's HTTPS GitHub release assets are eligible for automatic application updates. The app updater never treats a mod repository as a trusted VItal update source. A release without a valid asset/checksum offers its official release page instead. Checksums protect download integrity but are not an independent publisher signature; the program is unsigned.
-- The update replaces the current EXE in place, so its existing filename may still contain the old version number. The displayed application version is authoritative. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.
+- The update replaces the old executable with the latest versioned filename when the original uses the official VItal-vX.Y.Z.exe naming convention. Existing shortcuts pointing at an older filename may need updating. Custom filenames stay unchanged. A conflicting destination is never overwritten. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.
 - The update flow and rollback logic have automated tests. The Windows updater helper, UI and first actual published end-to-end update still need Windows testing before broad distribution.
 
 ## Repository policy
 
-Starting with v2.2.5, repository, release and artwork retrieval is restricted to GitHub and its approved asset hosts. The PortWatch catalog is read only for GitHub repository suggestions. Previous non-GitHub provider integration has been removed; unsupported saved mappings, catalog candidates and cached release results are ignored. Mods available only from unsupported repositories may need to be checked manually outside VItal.
+Starting with v2.2.5, repository, release and artwork retrieval is restricted to GitHub and its approved asset hosts. The PortWatch catalog is read only for GitHub repository suggestions. Previous non-GitHub provider integration has been removed; unsupported saved mappings, catalog candidates and cached release results are ignored. The public aVIary registry on GitHub supplies an optional metadata-only fallback when no GitHub release is available. Only literal installed filenames and version labels are interpreted; external asset URLs and installer instructions are ignored. Results link to the independent directory listing, not an unsupported repository. Versions are directory-reported and may lag the author; ambiguous matches and unknown installed versions do not generate confirmed alerts.
 
 ## Version and source evidence
 

@@ -20,3 +20,14 @@ func lockInstance(p string) (func(), error) {
 	return func() { f.Close() }, nil
 }
 func embeddedVersion(p string) string { return "" }
+
+func moveNoReplace(from, to string) error {
+	if e := os.Link(from, to); e != nil {
+		return e
+	}
+	if e := os.Remove(from); e != nil {
+		_ = os.Remove(to)
+		return e
+	}
+	return nil
+}

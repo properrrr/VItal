@@ -141,3 +141,133 @@ func TestAppReplacementAndRollback(t *testing.T) {
 		})
 	}
 }
+
+func TestCleanUpdateBackups(t *testing.T) {
+	root := t.TempDir()
+	target := filepath.Join(root, "VItal-v2.2.5.exe")
+	updates := filepath.Join(root, "updates")
+	writeFile := func(path, contents string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(contents), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeFile(target, "new")
+	for _, tc := range []struct {
+		name, backup, helper, ready string
+		failed                      bool
+		remove                      bool
+	}{
+		{"apply-100", "old", "old", "ready", false, true},
+		{"apply-101", "old", "unknown", "ready", false, false},
+		{"apply-102", "new", "new", "ready", false, false},
+		{"apply-103", "old", "old", "ready", true, false},
+		{"apply-104", "old", "old", "", false, false},
+		{"apply-invalid", "old", "old", "ready", false, false},
+		{"apply-105", "old", "", "ready", false, false},
+	} {
+		dir := filepath.Join(updates, tc.name)
+		b := target + ".previous-" + tc.name + ".exe"
+		writeFile(b, tc.backup)
+		if tc.helper != "" {
+			writeFile(filepath.Join(dir, "helper.exe"), tc.helper)
+		}
+		if tc.ready != "" {
+			writeFile(filepath.Join(dir, "ready"), tc.ready)
+		}
+		if tc.failed {
+			writeFile(filepath.Join(dir, "error.txt"), "failed")
+		}
+		cleanUpdateBackups(target, updates)
+		_, err := os.Stat(b)
+		if tc.remove != os.IsNotExist(err) {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+	}
+	unrelated := filepath.Join(root, "VItal-v2.2.4.exe")
+	writeFile(unrelated, "old")
+	cleanUpdateBackups(target, updates)
+	if got, err := os.ReadFile(unrelated); err != nil || string(got) != "old" {
+		t.Fatal("unrelated file affected", err)
+	}
+	if got, err := os.ReadFile(target); err != nil || string(got) != "new" {
+		t.Fatal("running file affected", err)
+	}
+}
+
+func TestVersionedAppReplacement(t *testing.T) {
+	for _, mode := range []string{"success", "collision", "launch failed"} {
+		t.Run(mode, func(t *testing.T) {
+			dir := t.TempDir()
+			target := filepath.Join(dir, "VItal-v2.2.5.exe")
+			destination := latestAppPath(target, "v2.2.8")
+			if filepath.Base(destination) != "VItal-v2.2.8.exe" {
+				t.Fatal(destination)
+			}
+			stage := filepath.Join(dir, "stage.exe")
+			helperDir := filepath.Join(dir, "updates", "apply-123")
+			backup := target + ".previous-apply-123.exe"
+			put := func(path, content string) {
+				t.Helper()
+				if e := os.MkdirAll(filepath.Dir(path), 0700); e != nil {
+					t.Fatal(e)
+				}
+				if e := os.WriteFile(path, []byte(content), 0600); e != nil {
+					t.Fatal(e)
+				}
+			}
+			put(target, "old")
+			put(stage, "new")
+			put(filepath.Join(helperDir, "helper.exe"), "old")
+			put(filepath.Join(helperDir, "ready"), "ready")
+			if e := save(filepath.Join(helperDir, "paths.json"), updatePaths{Target: target, Destination: destination}); e != nil {
+				t.Fatal(e)
+			}
+			if mode == "collision" {
+				put(destination, "existing")
+			}
+			e := replaceAndLaunchTo(target, stage, backup, destination, func(path string) error {
+				if path != destination {
+					t.Fatal(path)
+				}
+				if mode == "launch failed" {
+					return errors.New("failed")
+				}
+				return nil
+			})
+			if mode == "success" {
+				if e != nil {
+					t.Fatal(e)
+				}
+				if _, e := os.Stat(target); !os.IsNotExist(e) {
+					t.Fatal("old filename still present", e)
+				}
+				cleanUpdateBackups(destination, filepath.Join(dir, "updates"))
+				if _, e := os.Stat(backup); !os.IsNotExist(e) {
+					t.Fatal("backup remains", e)
+				}
+				if b, e := os.ReadFile(destination); e != nil || string(b) != "new" {
+					t.Fatal("new file missing", e)
+				}
+			} else {
+				if e == nil {
+					t.Fatal("unexpected success")
+				}
+				if b, e := os.ReadFile(target); e != nil || string(b) != "old" {
+					t.Fatal("old version not restored", e)
+				}
+				if mode == "collision" {
+					if b, e := os.ReadFile(destination); e != nil || string(b) != "existing" {
+						t.Fatal("existing destination changed", e)
+					}
+				}
+			}
+		})
+	}
+	if got := latestAppPath("MyVItal.exe", "v2.2.8"); got != "MyVItal.exe" {
+		t.Fatal(got)
+	}
+}

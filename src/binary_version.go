@@ -62,6 +62,15 @@ func bannerRuns(data []byte, accept func(textRun)) {
 	}
 }
 
+func printableASCII(b []byte) bool {
+	for _, c := range b {
+		if c < 32 || c > 126 {
+			return false
+		}
+	}
+	return true
+}
+
 func bannerIdentities(rel, repo string) map[string]bool {
 	names := map[string]bool{}
 	for _, raw := range []string{searchName(rel), path.Base(repo)} {
@@ -96,7 +105,38 @@ func bannerFromSections(sections [][]byte, rel, repo string) string {
 			}
 		}
 	}
+	// Rust's compact formatting records can contain length-prefixed literal
+	// fragments separated by an argument marker, without NUL terminators.
+	// Only accept the exact mod identity at the start of a literal, a bounded
+	// version and an adjacent startup phrase. This excludes arbitrary
+	// dependency versions, documentation and update/changelog strings.
+	startup := regexp.MustCompile(`(?i)^(?:[[:space:][:punct:]]*)(?:loaded(?: into process)?|initiali[sz]ed|starting|started|ready)(?:[[:space:][:punct:]]|$)`)
+	fullLiteral := regexp.MustCompile(`(?i)^\s*(?:` + strings.Join(parts, "|") + `)[\s:=-]+(?:(?:version|ver)\s*[:=]?\s*)?(` + bannerVersionPattern + `)[ \t]*(?:[(:\[])?[ \t]*$`)
 	for _, data := range sections {
+		for i := 0; i+3 < len(data); i++ {
+			n := int(data[i])
+			if n < 8 || n > 127 || i+1+n+2 > len(data) {
+				continue
+			}
+			if data[i+1+n] != 0xc0 {
+				continue
+			}
+			fragment := data[i+1 : i+1+n]
+			// The argument marker must be followed by a second length-
+			// prefixed, printable literal containing startup context.
+			j := i + 1 + n + 1
+			k := int(data[j])
+			if k < 5 || k > 127 || j+1+k > len(data) {
+				continue
+			}
+			next := data[j+1 : j+1+k]
+			if !printableASCII(fragment) || !printableASCII(next) || !startup.Match(next) {
+				continue
+			}
+			if m := fullLiteral.FindSubmatch(fragment); len(m) > 0 {
+				add(string(m[1]))
+			}
+		}
 		prior := map[bool]textRun{}
 		bannerRuns(data, func(run textRun) {
 			s := strings.TrimSpace(run.text)

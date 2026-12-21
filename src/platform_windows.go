@@ -60,3 +60,15 @@ func embeddedVersion(p string) string {
 	}
 	return fmt.Sprintf("%d.%d.%d.%d", s[2]>>16, s[2]&65535, s[3]>>16, s[3]&65535)
 }
+
+func moveNoReplace(from, to string) error {
+	a, e := syscall.UTF16PtrFromString(from)
+	if e != nil {
+		return e
+	}
+	b, e := syscall.UTF16PtrFromString(to)
+	if e != nil {
+		return e
+	}
+	return syscall.MoveFile(a, b)
+}
