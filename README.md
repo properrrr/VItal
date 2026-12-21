@@ -22,7 +22,7 @@ VItal scans your runner for installed mods, plugins and scripts, identifies thei
 
 When an update is available, a yellow **UPDATE AVAILABLE** button takes you directly to the release page. You decide when and how to install the mod.
 
-Starting with **v2.2.5**, VItal only checks GitHub repositories. Previous non-GitHub integrations have been removed. PortWatch is used only to discover GitHub repository suggestions.
+**VItal checks GitHub repositories only.** PortWatch is used only to discover GitHub repository suggestions.
 
 ## Getting started
 
@@ -54,7 +54,7 @@ VItal remembers your runner and automatically checks again when you open it.
 
 The buildable Go source for v2.2.5 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-The first release, v2.2.4, predates this source commit and includes the former multi-provider integration. Update to v2.2.5 for the GitHub-only implementation. The screenshot above shows the original v2.2.4 layout.
+**v2.2.5 is the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
 
 ## Support
 
