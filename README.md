@@ -1,6 +1,6 @@
 <div align="center">
 
-# VItal by Proper
+<img src="assets/vital-banner.png" alt="VItal by Proper — Mod Update Checker" width="850">
 
 **Less time checking. More time playing.**
 
