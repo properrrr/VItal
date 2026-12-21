@@ -12,6 +12,7 @@ func (n *nativeUI) startAppCheck() {
 		return
 	}
 	n.appChecking = true
+	n.syncAppActivity()
 	if n.appNoticeTag == "" {
 		var savedTag string
 		_ = load(filepath.Join(data, "app-update-notice.json"), &savedTag)
@@ -50,6 +51,7 @@ func (n *nativeUI) promptAppUpdate() {
 		return
 	}
 	n.appInstalling = true
+	n.syncAppActivity()
 	set(n.c[appState], "Downloading and verifying VItal…")
 	n.setAppUpdateButton("Updating VItal…", true, false)
 	ch := make(chan error, 1)
@@ -61,6 +63,7 @@ func (n *nativeUI) appUpdateTick() bool {
 		select {
 		case result := <-n.appUpdates:
 			n.appChecking = false
+			n.syncAppActivity()
 			if result.err != nil {
 				if n.appNoticeTag != "" {
 					set(n.c[appState], "VItal "+n.appNoticeTag+" available · last known")
@@ -98,6 +101,7 @@ func (n *nativeUI) appUpdateTick() bool {
 		select {
 		case e := <-n.appDownload:
 			n.appInstalling = false
+			n.syncAppActivity()
 			if e != nil {
 				set(n.c[appState], "VItal update failed — retry available")
 				n.setAppUpdateButton("Retry VItal update", true, true)

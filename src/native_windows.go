@@ -120,30 +120,36 @@ type nativeUI struct {
 	appOffer                                      *AppOffer
 	appNoticeTag                                  string
 	appChecking, appInstalling, appPrompting      bool
+	scanUI                                        scanProgressUI
+	appActivity                                   activityUI
 }
 
 var ui *nativeUI
 
 const (
-	header     = 100
-	subtitle   = 101
-	runnerBox  = 102
-	chooseBtn  = 103
-	checkBtn   = 104
-	cancelBtn  = 105
-	deepCheck  = 106
-	preCheck   = 107
-	viewCombo  = 108
-	countLabel = 109
-	modList    = 110
-	detail     = 111
-	repoBox    = 112
-	linkBtn    = 113
-	openBtn    = 114
-	statusBar  = 115
-	repoLabel  = 116
-	appState   = 117
-	appButton  = 118
+	header         = 100
+	subtitle       = 101
+	runnerBox      = 102
+	chooseBtn      = 103
+	checkBtn       = 104
+	cancelBtn      = 105
+	deepCheck      = 106
+	preCheck       = 107
+	viewCombo      = 108
+	countLabel     = 109
+	modList        = 110
+	detail         = 111
+	repoBox        = 112
+	linkBtn        = 113
+	openBtn        = 114
+	statusBar      = 115
+	repoLabel      = 116
+	appState       = 117
+	appButton      = 118
+	scanText       = 119
+	scanCount      = 120
+	scanBar        = 121
+	appActivityBar = 122
 )
 
 func (n *nativeUI) scale(v int) int { return v * n.dpi / 96 }
@@ -175,7 +181,9 @@ func (n *nativeUI) setup() {
 	n.label(subtitle, "MOD UPDATE CHECKER    /    v"+version)
 	n.label(appState, "VItal update check ready")
 	n.button(appButton, "Check VItal updates")
-	cfg, _, _, _ := n.app.snapshot()
+	n.make(appActivityBar, "STATIC", "", 0xd, 0) // SS_OWNERDRAW
+	call(u32, "ShowWindow", n.c[appActivityBar], 0)
+	cfg, _, _, _, _ := n.app.snapshot()
 	n.edit(runnerBox, cfg.Runner, 0x800|0x80)
 	n.button(chooseBtn, "Select runner…")
 	n.button(checkBtn, "Check for updates")
@@ -187,6 +195,12 @@ func (n *nativeUI) setup() {
 	}
 	if cfg.IncludePre {
 		send(n.c[preCheck], 0xf1, 1, 0)
+	}
+	n.label(scanText, "")
+	n.make(scanCount, "STATIC", "", 2, 0) // SS_RIGHT
+	n.make(scanBar, "STATIC", "", 0xd, 0) // SS_OWNERDRAW
+	for _, id := range []int{scanText, scanCount, scanBar} {
+		call(u32, "ShowWindow", n.c[id], 0)
 	}
 	n.label(countLabel, "Installed mods")
 	n.make(viewCombo, "COMBOBOX", "", wsTab|wsVScroll|3, 0)
@@ -225,24 +239,32 @@ func (n *nativeUI) layout() {
 	n.move(subtitle, 25, 82, 370, 24)
 	n.move(appState, W-367, 19, 343, 23)
 	n.move(appButton, W-221, 50, 197, 32)
+	n.move(appActivityBar, W-221, 91, 197, 5)
 	n.move(runnerBox, 24, 129, W-220, 31)
 	n.move(chooseBtn, W-187, 129, 163, 31)
 	n.move(checkBtn, 24, 172, 170, 32)
 	n.move(cancelBtn, 203, 172, 125, 32)
 	n.move(deepCheck, 343, 175, 335, 26)
 	n.move(preCheck, 688, 175, W-712, 26)
-	n.move(countLabel, 24, 219, W-270, 26)
-	n.move(viewCombo, W-234, 215, 210, 140)
-	listH := H - 441
+	offset := 0
+	if n.scanUI.visible {
+		offset = 38
+	}
+	n.move(scanText, 24, 211, W-290, 22)
+	n.move(scanCount, W-260, 211, 236, 22)
+	n.move(scanBar, 24, 236, W-48, 7)
+	n.move(countLabel, 24, 219+offset, W-270, 26)
+	n.move(viewCombo, W-234, 215+offset, 210, 140)
+	listH := H - 441 - offset
 	if listH < 100 {
 		listH = 100
 	}
-	n.move(modList, 24, 251, W-48, listH)
+	n.move(modList, 24, 251+offset, W-48, listH)
 	total := W - 72
 	for i, p := range []int{24, 12, 12, 29, 23} {
 		send(n.c[modList], lvm+30, uintptr(i), uintptr(n.scale(total*p/100)))
 	}
-	y := 251 + listH + 10
+	y := 251 + offset + listH + 10
 	n.move(detail, 24, y, W-48, 42)
 	n.move(repoLabel, 24, y+45, W-48, 23)
 	n.move(repoBox, 24, y+71, W-360, 32)
@@ -300,7 +322,8 @@ func (n *nativeUI) selectedDetail() {
 	}
 }
 func (n *nativeUI) refresh() {
-	cfg, all, progress, busy := n.app.snapshot()
+	cfg, all, progress, busy, scan := n.app.snapshot()
+	n.refreshScanProgress(scan)
 	if n.lastRunner != cfg.Runner {
 		n.lastRunner = cfg.Runner
 		set(n.c[runnerBox], cfg.Runner)
@@ -587,6 +610,14 @@ func wndproc(h uintptr, m uint32, wp, lp uintptr) uintptr {
 			}
 			return 0
 		case wmTimer:
+			if wp == appActivityTimerID {
+				n.animateAppActivity()
+				return 0
+			}
+			if wp == scanTimerID {
+				n.animateScanProgress()
+				return 0
+			}
 			if n.c[statusBar] != 0 {
 				if n.appUpdateTick() {
 					return 0
@@ -594,7 +625,15 @@ func wndproc(h uintptr, m uint32, wp, lp uintptr) uintptr {
 				n.refresh()
 			}
 			return 0
-		case 0x2b: // WM_DRAWITEM (yellow VItal self-update button)
+		case 0x2b: // WM_DRAWITEM
+			if wp == appActivityBar && lp != 0 {
+				n.paintAppActivity((*drawItem)(unsafe.Pointer(lp)))
+				return 1
+			}
+			if wp == scanBar && lp != 0 {
+				n.paintScanProgress((*drawItem)(unsafe.Pointer(lp)))
+				return 1
+			}
 			if wp == appButton && lp != 0 {
 				n.paintAppUpdate((*drawItem)(unsafe.Pointer(lp)))
 				return 1

@@ -50,6 +50,7 @@ VItal remembers your runner and automatically checks again when you open it.
 - Clear separation of mods, dependencies and other files, with an **Updates available** filter.
 - Persistent yellow update notices and manual repository links when a mod is not recognized.
 - Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application.
+- Midnight navy progress bars for mod scans (current mod, completed count and percentage) and VItal's own update checks and downloads.
 
 ## Good to know
 
@@ -60,9 +61,9 @@ VItal remembers your runner and automatically checks again when you open it.
 
 ## Source and verification
 
-The buildable Go source for v2.2.5 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
+The buildable Go source for v2.2.7 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 is the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
 
 ## Support
 

@@ -1,6 +1,14 @@
-# VItal by Proper v2.2.5 — Mod Update Checker
+# VItal by Proper v2.2.7 — Mod Update Checker
 
 A portable, standalone native Windows x64 mod update checker for GTA VI runner installations. No mod installation, mod auto-update or mod removal engine. **VItal never changes game or mod files.** VItal itself can be updated with permission. It runs as the current user, not as administrator.
+
+## v2.2.7
+
+A small animated midnight navy activity bar beneath the VItal update button appears during automatic and manual application checks, and during approved application downloads and verification. It disappears when the operation finishes.
+
+## v2.2.6
+
+A slim midnight navy progress bar displays the current mod, checked count and percentage during manual and startup scans. Discovery uses a moving indicator before the total is known. Completed checks briefly turn green; canceled checks retain their partial progress. The bar hides after three seconds.
 
 ## Usage
 
@@ -15,7 +23,7 @@ A portable, standalone native Windows x64 mod update checker for GTA VI runner i
 
 - The application checks its own public GitHub release feed every time it starts, independently of its mod scan. The header includes a manual **Check VItal updates** button. Only stable, numerically newer releases are considered.
 - The official publisher is `properrrr/VItal`. A missing or unavailable release feed does not prevent normal mod checking.
-- Publish a public GitHub release with tag `v2.2.5` and link the versioned executable asset `VItal-v2.2.5.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.2.5.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
+- Publish a public GitHub release with tag `v2.2.7` and link the versioned executable asset `VItal-v2.2.7.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.2.7.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
 - When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version at the same path. It does not run an installer or require elevation. The previous EXE is preserved next to it with a unique .previous-...exe filename. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
 - Only the fixed publisher's HTTPS GitHub release assets are eligible for automatic application updates. The app updater never treats a mod repository as a trusted VItal update source. A release without a valid asset/checksum offers its official release page instead. Checksums protect download integrity but are not an independent publisher signature; the program is unsigned.
 - The update replaces the current EXE in place, so its existing filename may still contain the old version number. The displayed application version is authoritative. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.

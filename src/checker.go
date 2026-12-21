@@ -48,6 +48,7 @@ type App struct {
 	rows           []Row
 	root, progress string
 	busy           bool
+	scanProgress   ScanProgress
 	cancel         context.CancelFunc
 	cache          map[string]CachedResult
 }
@@ -742,10 +743,10 @@ func checkRow(ctx context.Context, root string, r Row, entries []CatalogEntry, c
 	return r
 }
 func cacheKey(root string, r Row) string { return strings.ToLower(root) + "|" + strings.ToLower(r.Rel) }
-func (a *App) snapshot() (Settings, []Row, string, bool) {
+func (a *App) snapshot() (Settings, []Row, string, bool, ScanProgress) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	return a.cfg, append([]Row(nil), a.rows...), a.progress, a.busy
+	return a.cfg, append([]Row(nil), a.rows...), a.progress, a.busy, a.scanProgress
 }
 func (a *App) updateSettings(fn func(*Settings)) error {
 	a.mu.Lock()
@@ -779,13 +780,14 @@ func (a *App) start(force bool) error {
 	a.busy = true
 	a.cancel = cancel
 	a.progress = "Scanning local files…"
+	a.scanProgress = ScanProgress{Serial: a.scanProgress.Serial + 1, Total: -1}
 	if !strings.EqualFold(a.root, root) {
 		a.rows = nil
 	}
 	a.root = root
 	a.mu.Unlock()
 	go func() {
-		defer func() { cancel(); a.mu.Lock(); a.busy = false; a.cancel = nil; a.mu.Unlock() }()
+		defer cancel()
 		rows, warn := scan(root, cfg.Mappings)
 		visible := append([]Row(nil), rows...)
 		for i, r := range rows {
@@ -803,6 +805,9 @@ func (a *App) start(force bool) error {
 			}
 		}
 		sort.SliceStable(order, func(i, j int) bool { return rows[order[i]].Confirmed && !rows[order[j]].Confirmed })
+		a.mu.Lock()
+		a.scanProgress.Total = len(order)
+		a.mu.Unlock()
 		b := &checkBudget{bytes: 48 << 20, assets: map[string][]byte{}, repo: map[string][]Release{}, errors: map[string]error{}, icons: map[string][]byte{}}
 		var entries []CatalogEntry
 		loaded := false
@@ -812,6 +817,10 @@ func (a *App) start(force bool) error {
 				break
 			}
 			r := rows[i]
+			a.mu.Lock()
+			a.scanProgress.Current = r.Name
+			a.progress = fmt.Sprintf("Checking %d of %d: %s", checked+1, len(order), r.Name)
+			a.mu.Unlock()
 			key := cacheKey(root, r)
 			prev, ok := a.cache[key]
 			age := time.Since(prev.Time)
@@ -822,9 +831,6 @@ func (a *App) start(force bool) error {
 			if !force && ok && githubCacheResult(prev.Row) && age >= 0 && age < ttl && prev.Row.Fingerprint == r.Fingerprint && prev.Pre == cfg.IncludePre && prev.Deep == cfg.Deep && (!r.Confirmed || prev.Row.Confirmed) && (r.Repo == "" || strings.EqualFold(r.Repo, prev.Row.Repo)) && (!prev.Row.Update || priorUpdateApplies(root, r, prev, cfg)) {
 				r = prev.Row
 			} else {
-				a.mu.Lock()
-				a.progress = fmt.Sprintf("Checking %d of %d: %s", checked+1, len(order), r.Name)
-				a.mu.Unlock()
 				if r.Repo == "" && !loaded {
 					entries = cachedCatalog(ctx)
 					loaded = true
@@ -842,9 +848,13 @@ func (a *App) start(force bool) error {
 				}
 			}
 			rows[i] = r
-			checked++
+			// A canceled in-flight check does not count as completed.
+			if ctx.Err() == nil {
+				checked++
+			}
 			a.mu.Lock()
 			a.rows[i] = r
+			a.scanProgress.Checked = checked
 			a.mu.Unlock()
 		}
 		if len(a.cache) > 750 {
@@ -857,7 +867,8 @@ func (a *App) start(force bool) error {
 		}
 		_ = save(filepath.Join(data, "checker-cache-v2.2.3.json"), a.cache)
 		status := fmt.Sprintf("Checked %d of %d mods. No game files changed.", checked, len(order))
-		if ctx.Err() != nil {
+		stopped := ctx.Err() != nil
+		if stopped {
 			status = fmt.Sprintf("Stopped after %d of %d mods. Check again to continue.", checked, len(order))
 			a.mu.Lock()
 			for i := range a.rows {
@@ -874,6 +885,11 @@ func (a *App) start(force bool) error {
 		}
 		a.mu.Lock()
 		a.progress = status
+		a.scanProgress.Finished = time.Now()
+		a.scanProgress.Stopped = stopped
+		a.scanProgress.Current = ""
+		a.busy = false
+		a.cancel = nil
 		a.mu.Unlock()
 	}()
 	return nil
