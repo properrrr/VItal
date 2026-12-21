@@ -18,9 +18,11 @@ Windows x64 · Portable · No installer required
 
 ## What is VItal?
 
-VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub and GTAHub.
+VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub.
 
 When an update is available, a yellow **UPDATE AVAILABLE** button takes you directly to the release page. You decide when and how to install the mod.
+
+Starting with **v2.2.5**, VItal only checks GitHub repositories. Previous non-GitHub integrations have been removed. PortWatch is used only to discover GitHub repository suggestions.
 
 ## Getting started
 
@@ -34,7 +36,7 @@ VItal remembers your runner and automatically checks again when you open it.
 ## Features
 
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
-- GitHub and [GTAHub](https://git.gtahub.st/) release checks with optional prereleases, project icons and repository matching.
+- GitHub release checks with optional prereleases, project icons and repository matching.
 - Installed version detection using file metadata, embedded version information, release hashes and supported installer manifests.
 - Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
 - Clear separation of mods, dependencies and other files, with an **Updates available** filter.
@@ -47,6 +49,12 @@ VItal remembers your runner and automatically checks again when you open it.
 - Version detection is best-effort. An unknown version, ambiguous repository or custom build is not treated as a confirmed update. You can select a mod, enter its correct repository URL and click **Save link**.
 - VItal uses public release and catalog data. It may query unmatched filenames to discover repositories and read bounded release assets for version matching; installed files are not uploaded. Settings and cache live in your Windows AppData folder.
 - VItal itself is currently an unsigned portable application. Download it only from this repository and verify the provided SHA-256 checksum if desired.
+
+## Source and verification
+
+The buildable Go source for v2.2.5 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
+
+The first release, v2.2.4, predates this source commit and includes the former multi-provider integration. Update to v2.2.5 for the GitHub-only implementation. The screenshot above shows the original v2.2.4 layout.
 
 ## Support
 
