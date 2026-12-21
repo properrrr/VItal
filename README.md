@@ -2,7 +2,7 @@
 
 # VItal by Proper
 
-**Know when your mods need an update.**
+**Less time checking. More time playing.**
 
 A lightweight, standalone GTA VI mod update checker for Windows.
 
@@ -11,6 +11,14 @@ A lightweight, standalone GTA VI mod update checker for Windows.
 Windows x64 · Portable · No installer required
 
 </div>
+
+With GTA VI mods being updated daily — sometimes even hourly — keeping track of what you have installed, which versions you're running, and where to find the latest releases can quickly become a headache.
+
+**That's where VItal comes in.**
+
+Simply select your runner folder and let VItal discover your installed mods, check their versions against GitHub, and show you when updates are available.
+
+No more digging through bookmarked repositories or manually checking every mod for updates.
 
 <p align="center">
   <img src="assets/vital-screenshot.webp" alt="VItal by Proper showing installed mods, version comparisons and a yellow Update Available button" width="1000">
