@@ -1,0 +1,76 @@
+name: Missing mod or incorrect repository
+description: Help VItal identify a missing mod or correct an incorrect repository match.
+title: "[Mod Request]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve VItal! Please check [existing issues](https://github.com/properrrr/VItal/issues) before submitting.
+        Only submit public, official mod repositories. Do not upload game files, mod binaries, personal paths, tokens or other private information.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What needs fixing?
+      options:
+        - Mod is missing from VItal
+        - Repository not found
+        - Incorrect repository match
+        - Installed version is unknown or incorrect
+        - Supporting files are listed as separate mods
+    validations:
+      required: true
+  - type: input
+    id: mod-name
+    attributes:
+      label: Mod name
+      placeholder: e.g. VICEHUSTLING
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Official GitHub repository URL
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: textarea
+    id: installed-files
+    attributes:
+      label: Installed filenames or runner-relative paths
+      description: List the main file and any known supporting files. Do not include your full Windows path or upload the files themselves.
+      placeholder: |
+        scripts/drug_dealer.luau
+        plugins/drug-inv.asi
+    validations:
+      required: true
+  - type: input
+    id: installed-version
+    attributes:
+      label: Installed mod version (if known)
+      placeholder: e.g. 1.7.1
+  - type: input
+    id: runner
+    attributes:
+      label: Runner
+      placeholder: e.g. VODKA
+    validations:
+      required: true
+  - type: input
+    id: vital-version
+    attributes:
+      label: VItal version
+      placeholder: e.g. v2.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Include relevant release links or a cropped screenshot (remove all personal information).
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked existing issues and included the official public repository and relative installed filenames.
+          required: true
