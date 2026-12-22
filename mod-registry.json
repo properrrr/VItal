@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "mods": [
+    {
+      "repo": "letilav0/VISE",
+      "name": "VISE",
+      "paths": [
+        "vise_core.dll"
+      ]
+    },
+    {
+      "repo": "Sylvester404/VICEHUSTLING",
+      "name": "VICEHUSTLING",
+      "paths": [
+        "scripts/drug_dealer.luau"
+      ]
+    },
+    {
+      "repo": "robin00795/gta6-real-car-logos",
+      "name": "Real Car Logos (Carswap)",
+      "paths": [
+        "carswap.dll"
+      ]
+    },
+    {
+      "repo": "properrrr/VIbrant",
+      "name": "VIbrant",
+      "paths": [
+        "vibrant.asi"
+      ]
+    },
+    {
+      "repo": "properrrr/VanIty",
+      "name": "VanIty",
+      "paths": [
+        "vanity.asi"
+      ]
+    },
+    {
+      "repo": "Sumo1433/SumoNoir-Achievements",
+      "name": "Achievements",
+      "paths": [
+        "achievements.dll"
+      ]
+    }
+  ]
+}
