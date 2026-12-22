@@ -41,6 +41,17 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your runner and automatically checks again when you open it.
 
+## New in v2.3.2
+
+- **Dark mode** — switch between light and midnight dark themes; your preference is remembered.
+- **Optional GitHub sign-in** — connect your own GitHub account for a higher API request allowance. No account is required to use VItal.
+- **Smarter fork detection** — recognizes custom mod builds and checks the original repository first. Verified forks are remembered, and completed searches for unchanged custom builds are cached to reduce API requests.
+- **Live mod status** — the header highlights available updates, fully up-to-date results, incomplete checks and GitHub rate limits.
+- **Clearer version comparisons** — the simplified `Version matches` status means version numbers agree, even if the exact build channel cannot be verified.
+- **More reliable refreshes** — keeps cached mod artwork and previously verified version information when GitHub is unavailable, avoids unnecessary API requests, and improves window resizing.
+
+[View the v2.3.2 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.2)
+
 ## Features
 
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
@@ -53,6 +64,16 @@ VItal remembers your runner and automatically checks again when you open it.
 - Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application; updates replace the versioned EXE and retire verified rollback copies after successful startup.
 - Midnight navy progress bars for mod scans (current mod, completed count and percentage) and VItal's own update checks and downloads.
 
+## Optional GitHub authentication
+
+VItal works without a GitHub account. If you check for updates frequently and encounter GitHub's API limits, click **Connect GitHub** below the repository controls. Enter the displayed device code on GitHub's official website and authorize VItal.
+
+- VItal requests no private-repository permissions.
+- Your GitHub password is never entered into VItal.
+- Access and refresh tokens are stored using Windows Credential Manager.
+- The app displays the remaining API request allowance when GitHub provides it.
+- You can disconnect at any time. GitHub's limits still apply; if a limit is reached, the app shows the reason and retry time when available.
+
 ## Good to know
 
 - **VItal is a checker, not a mod installer.** It never installs, updates, removes or executes your game mods. Follow each mod author's instructions.
@@ -62,9 +83,9 @@ VItal remembers your runner and automatically checks again when you open it.
 
 ## Source and verification
 
-The buildable Go source for v2.2.10 is available in [`src/`](src/). See the [build and verification instructions](src/README.md#build-and-verification). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
+The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes dark mode and GitHub sign-in.
 
 ## Missing a mod? Help improve VItal
 
