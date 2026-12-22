@@ -66,9 +66,20 @@ The buildable Go source for v2.2.10 is available in [`src/`](src/). See the [bui
 
 **v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows the earlier v2.2.4 layout.
 
+## Missing a mod? Help improve VItal
+
+VItal automatically tries to identify mods, but some projects have unusual filenames or packaging. If a mod isn't showing, points to the wrong repository, or reports an incorrect version:
+
+- **[Submit a missing mod report](https://github.com/properrrr/VItal/issues/new?template=missing-mod.yml)** — include the mod name, official GitHub repository, installed filename(s), runner and VItal version. No coding required.
+- For contributors, submit a [pull request](https://github.com/properrrr/VItal/pulls) updating [`mod-registry.json`](mod-registry.json). Use the official GitHub `owner/repository` and literal installed filenames or runner-relative paths. Do not include game files, binaries or personal information.
+
+Starting with **v2.3.0**, VItal uses automatic package discovery and a remotely maintained mod registry as a fallback. Approved registry associations become available to users when their cached registry refreshes, without requiring a new EXE. Version checks still use the mod's published releases and reliable local evidence; registry entries do not set version numbers.
+
+**Community contributions are welcome and appreciated!**
+
 ## Support
 
-Found a missing mod, incorrect repository or version detection issue? Please [open an issue](https://github.com/properrrr/VItal/issues/new) with the mod name, its repository URL, installed version and runner.
+For other bugs and feature requests, [open an issue](https://github.com/properrrr/VItal/issues/new/choose).
 
 ---
 
