@@ -38,7 +38,14 @@
     },
     {
       "repo": "Sumo1433/SumoNoir-Achievements",
-      "name": "Achievements",
+      "name": "SumoNoir Achievements",
+      "paths": [
+        "achievements.dll"
+      ]
+    },
+    {
+      "repo": "iamdopamine/Meritline",
+      "name": "Meritline",
       "paths": [
         "achievements.dll"
       ]
