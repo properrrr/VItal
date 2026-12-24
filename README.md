@@ -41,8 +41,19 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your runner and automatically checks again when you open it.
 
-## New in v2.3.2
+## New in v2.3.4 — Smarter Mod Detection
 
+- **Automatic mod identity detection** — distinguishes different mods that use the same filename by comparing SHA-256 fingerprints against published release assets.
+- **Smarter replacement detection** — recognizes when a previously verified mod has been swapped out, and corrects the name, repository, version and artwork when the new identity is verified.
+- **Improved detection of mods with identical or similar filenames** — includes support for projects such as Meritline and SumoNoir Achievements that both use `Achievements.dll`.
+- **Rate-limit-friendly discovery** — reuses verified fingerprints and cached results, limits additional GitHub lookups and skips extra discovery when API allowance is low.
+- **Safer matching** — ambiguous or unverifiable replacements are flagged for review instead of being assigned an incorrect update.
+
+[View the v2.3.4 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.4)
+
+### Recent improvements
+
+- **Artwork refresh (v2.3.3)** — refreshed mod icons are picked up automatically, and existing icons remain visible if a refresh fails. The VItal header branding has also been refined.
 - **Dark mode** — switch between light and midnight dark themes; your preference is remembered.
 - **Optional GitHub sign-in** — connect your own GitHub account for a higher API request allowance. No account is required to use VItal.
 - **Smarter fork detection** — recognizes custom mod builds and checks the original repository first. Verified forks are remembered, and completed searches for unchanged custom builds are cached to reduce API requests.
@@ -50,12 +61,11 @@ VItal remembers your runner and automatically checks again when you open it.
 - **Clearer version comparisons** — the simplified `Version matches` status means version numbers agree, even if the exact build channel cannot be verified.
 - **More reliable refreshes** — keeps cached mod artwork and previously verified version information when GitHub is unavailable, avoids unnecessary API requests, and improves window resizing.
 
-[View the v2.3.2 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.2)
-
 ## Features
 
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
 - GitHub release checks with optional prereleases, project icons and repository matching.
+- Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
 - Installed version detection using file metadata, embedded version banners (including length-prefixed Rust strings), release hashes and supported installer manifests.
 - aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
 - Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
@@ -95,6 +105,8 @@ VItal automatically tries to identify mods, but some projects have unusual filen
 - For contributors, submit a [pull request](https://github.com/properrrr/VItal/pulls) updating [`mod-registry.json`](mod-registry.json). Use the official GitHub `owner/repository` and literal installed filenames or runner-relative paths. Do not include game files, binaries or personal information.
 
 Starting with **v2.3.0**, VItal uses automatic package discovery and a remotely maintained mod registry as a fallback. Approved registry associations become available to users when their cached registry refreshes, without requiring a new EXE. Version checks still use the mod's published releases and reliable local evidence; registry entries do not set version numbers.
+
+Starting with **v2.3.4**, multiple projects can share a registered filename. VItal uses verified fingerprints to distinguish them rather than assuming they belong to the same repository. For previously verified replacements, bounded GitHub discovery can also find alternatives outside the registry. Not every mod publishes enough evidence for automatic identification; manual review may still be needed. For shared filenames, use v2.3.4 or newer.
 
 **Community contributions are welcome and appreciated!**
 
