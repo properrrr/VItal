@@ -42,7 +42,15 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
-## New in v2.3.5 — Runner Profiles
+## New in v2.3.6 — UI Improvements
+
+- **More Mods by Proper ↗** — explore my other GitHub projects directly from VItal using the new button above the light/dark mode toggle.
+- **Refined footer layout** — aligned buttons and improved spacing, with a single-line label in both themes.
+- Existing runner profiles, mod detection and update checks remain unchanged. The new link does not use GitHub API quota.
+
+[View the v2.3.6 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.6)
+
+### Runner Profiles (v2.3.5)
 
 - **Multiple runner installations** — save, switch between, rename and remove runner profiles from the new dropdown. Removing a profile does not delete runner or mod files.
 - **Automatic runner naming** — uses local executable metadata, recognized filenames and folder names, including VODKA and VODKA Continued. No additional GitHub requests are required for naming; ambiguous names can be edited manually.
@@ -108,7 +116,7 @@ VItal works without a GitHub account. If you check for updates frequently and en
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode and GitHub sign-in.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode, GitHub sign-in and a More Mods by Proper button.
 
 ## Missing a mod? Help improve VItal
 
@@ -133,7 +141,7 @@ For other bugs and feature requests, [open an issue](https://github.com/properrr
 
 **Made by Proper**
 
-[More projects](https://github.com/properrrr)
+[More Mods by Proper ↗](https://github.com/properrrr?tab=repositories)
 
 <sub>Unofficial community utility. Not affiliated with Rockstar Games, Take-Two Interactive, or the developers of third-party mods and runners.</sub>
 
