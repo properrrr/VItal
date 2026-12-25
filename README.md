@@ -16,7 +16,7 @@ With GTA VI mods being updated daily — sometimes even hourly — keeping track
 
 **That's where VItal comes in.**
 
-Simply select your runner folder and let VItal discover your installed mods, check their versions against GitHub and community version metadata, and show you when updates are available.
+Add your runner folders once and switch between installations from a single dropdown. VItal discovers the mods in the selected runner, compares their versions against GitHub and community version metadata, and shows you when updates are available.
 
 No more digging through bookmarked repositories or manually checking every mod for updates.
 
@@ -36,12 +36,24 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 1. Download the latest **VItal EXE** from [Releases](https://github.com/properrrr/VItal/releases/latest).
 2. Run the EXE from a folder of your choice. No setup or administrator privileges are required.
-3. Click **Select runner…** and choose your runner folder (for example, your VODKA directory).
-4. Click **Check for updates**. Click a yellow update button to visit the mod's latest release or independent listing.
+3. Click **Add runner…** and choose your runner folder (for example, your VODKA directory). VItal assigns a profile name automatically; use **Rename** to customize it.
+4. Add any other installations and switch between them using the runner dropdown. VItal checks the selected runner automatically.
+5. Click the green **Check for updates** button to refresh manually. Click a yellow update button to visit the mod's latest release or independent listing.
 
-VItal remembers your runner and automatically checks again when you open it.
+VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
-## New in v2.3.4 — Smarter Mod Detection
+## New in v2.3.5 — Runner Profiles
+
+- **Multiple runner installations** — save, switch between, rename and remove runner profiles from the new dropdown. Removing a profile does not delete runner or mod files.
+- **Automatic runner naming** — uses local executable metadata, recognized filenames and folder names, including VODKA and VODKA Continued. No additional GitHub requests are required for naming; ambiguous names can be edited manually.
+- **Separate mod lists** — each runner keeps its own installed versions, verified identities and saved repository associations. Switching automatically scans only the selected folder.
+- **Shared GitHub caches** — recent release metadata, artwork and discovery information can be reused across profiles, reducing repeat API requests. Manual checks can refresh release metadata.
+- **Improved interface** — a brighter green **Check for updates** button in light and dark mode. Yellow update buttons remain unchanged.
+- **Automatic profile migration** — your existing runner becomes a saved profile, and VItal remembers your last selection.
+
+[View the v2.3.5 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.5)
+
+### Smarter Mod Detection (v2.3.4)
 
 - **Automatic mod identity detection** — distinguishes different mods that use the same filename by comparing SHA-256 fingerprints against published release assets.
 - **Smarter replacement detection** — recognizes when a previously verified mod has been swapped out, and corrects the name, repository, version and artwork when the new identity is verified.
@@ -63,6 +75,7 @@ VItal remembers your runner and automatically checks again when you open it.
 
 ## Features
 
+- Saved runner profiles with automatic local naming, quick switching and separate installed mod lists.
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
 - GitHub release checks with optional prereleases, project icons and repository matching.
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
@@ -95,7 +108,7 @@ VItal works without a GitHub account. If you check for updates frequently and en
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes dark mode and GitHub sign-in.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode and GitHub sign-in.
 
 ## Missing a mod? Help improve VItal
 
