@@ -42,7 +42,17 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
-## New in v2.3.6 — UI Improvements
+## New in v2.3.7 — Sortable Columns
+
+- **Clickable column headers** — sort by mod name, installed version, latest version, status or local file.
+- **Version-aware sorting** — recognized versions are sorted numerically, including prereleases; unknown versions stay at the bottom when sorting by version.
+- **Three-click sorting** — click once for ascending order, again for descending order, and a third time to restore the default ordering. Header arrows indicate the active direction in both light and dark mode.
+- **Updates first by default** — available updates remain prioritized when VItal opens. Your selected sort order is retained during refreshes and runner switching.
+- Sorting is performed locally and does not add GitHub API requests.
+
+[View the v2.3.7 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.7)
+
+### UI Improvements (v2.3.6)
 
 - **More Mods by Proper ↗** — explore my other GitHub projects directly from VItal using the new button above the light/dark mode toggle.
 - **Refined footer layout** — aligned buttons and improved spacing, with a single-line label in both themes.
@@ -83,6 +93,7 @@ VItal remembers your profiles and the last selected runner. Existing single-runn
 
 ## Features
 
+- Clickable column sorting with updates-first default and version-aware ordering.
 - Saved runner profiles with automatic local naming, quick switching and separate installed mod lists.
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
 - GitHub release checks with optional prereleases, project icons and repository matching.
@@ -116,7 +127,7 @@ VItal works without a GitHub account. If you check for updates frequently and en
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode, GitHub sign-in and a More Mods by Proper button.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode, GitHub sign-in, a More Mods by Proper button and sortable column headers.
 
 ## Missing a mod? Help improve VItal
 
