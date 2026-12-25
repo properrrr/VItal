@@ -20,8 +20,18 @@ Add your runner folders once and switch between installations from a single drop
 
 No more digging through bookmarked repositories or manually checking every mod for updates.
 
+## Light & Dark Theme Preview
+
+### Light theme
+
 <p align="center">
-  <img src="assets/vital-screenshot.webp" alt="VItal by Proper showing installed mods, version comparisons and a yellow Update Available button" width="1000">
+  <img src="assets/vital-light.webp" alt="VItal v2.3.7 in light mode" width="1000">
+</p>
+
+### Dark theme
+
+<p align="center">
+  <img src="assets/vital-dark.webp" alt="VItal v2.3.7 in dark mode" width="1000">
 </p>
 
 ## What is VItal?
@@ -127,7 +137,7 @@ VItal works without a GitHub account. If you check for updates frequently and en
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support. The screenshot above shows an earlier layout; the current release also includes runner profiles, a green check button, dark mode, GitHub sign-in, a More Mods by Proper button and sortable column headers.
+**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support.
 
 ## Missing a mod? Help improve VItal
 
