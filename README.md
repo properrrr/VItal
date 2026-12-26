@@ -83,21 +83,20 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 ## Latest Patch Notes
 
+### [v2.4.2 — Improved Version Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.2)
+
+- Fixed an issue that made the **Installed** column show **Unknown** for Homestead 0.4.1.
+- VItal now reads large DLL and ASI data sections in small chunks. It can scan up to 64 MiB per file for embedded versions without making extra GitHub requests.
+
 ### [v2.4.1 — Expanded Mod Detection & GTAHub Support](https://github.com/properrrr/VItal/releases/tag/v2.4.1)
 
 - Added [optional GTAHub checks](#optional-gtahub-checks) with automatic discovery, per-runner repository links and prerelease support.
 - VItal reuses GTAHub release results during each scan and limits requests and wait times.
 
-
 ### [v2.4.0 — International Language Support](https://github.com/properrrr/VItal/releases/tag/v2.4.0)
 
 - Added [10 interface languages](#supported-languages) with automatic Windows language detection.
 - Switch languages during a scan in either theme without restarting VItal or using extra GitHub requests.
-
-### [v2.3.7 — Sortable Columns](https://github.com/properrrr/VItal/releases/tag/v2.3.7)
-
-- Click a column header once to sort ascending, twice for descending, and a third time to put available updates first again.
-- Version columns sort numerically and keep unknown versions at the bottom. Your sort order carries over when you refresh or switch runners.
 
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
@@ -109,7 +108,7 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 - GitHub release checks with optional prereleases, project icons and repository matching.
 - [Optional GTAHub checks](#optional-gtahub-checks) for additional mods, with manual repository links for each runner.
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
-- Installed version detection using file metadata, embedded version banners (including length-prefixed Rust strings), release hashes and supported installer manifests.
+- VItal identifies installed versions using file metadata, release hashes, supported installer manifests and embedded version banners. It reads banners in small chunks so it can detect versions in larger mods such as Homestead.
 - aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
 - Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
 - Clear separation of mods, dependencies and other files, with an **Updates available** filter.
