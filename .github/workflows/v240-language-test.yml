@@ -1,5 +1,6 @@
 name: VItal v2.4.0 test build
 on:
+  workflow_dispatch:
   push:
     branches: [v2.4.0-language-test]
 permissions:
