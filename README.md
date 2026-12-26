@@ -83,20 +83,20 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 ## Latest Patch Notes
 
+### [v2.4.4 — Version Detection Hotfix](https://github.com/properrrr/VItal/releases/tag/v2.4.4)
+
+- Fixed a case where **Installed** still showed **Unknown** after an update. VItal now checks supported installer records locally and ignores outdated results for affected packages.
+- If a patch file has an unexpected size, select the mod to see the filename and the expected and actual sizes.
+
 ### [v2.4.3 — Enhanced Mod Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.3)
 
-- Fixed **Unknown** installed versions for Real Car Logos (Carswap) v2.0 and VISF-VISE-Port v1.2.0.
+- Improved detection for multi-file packages and mods that list both the original and port versions.
 - VItal now recognizes Windows-style paths inside release ZIPs, improving version matching for other mods without extra GitHub API requests.
 
 ### [v2.4.2 — Improved Version Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.2)
 
-- Fixed an issue that made the **Installed** column show **Unknown** for Homestead 0.4.1.
+- Fixed a scanning limit that caused some larger mods to show **Unknown** in the **Installed** column.
 - VItal now reads large DLL and ASI data sections in small chunks. It can scan up to 64 MiB per file for embedded versions without making extra GitHub requests.
-
-### [v2.4.1 — Expanded Mod Detection & GTAHub Support](https://github.com/properrrr/VItal/releases/tag/v2.4.1)
-
-- Added [optional GTAHub checks](#optional-gtahub-checks) with automatic discovery, per-runner repository links and prerelease support.
-- VItal reuses GTAHub release results during each scan and limits requests and wait times.
 
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
