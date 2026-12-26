@@ -83,6 +83,11 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 ## Latest Patch Notes
 
+### [v2.4.3 — Enhanced Mod Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.3)
+
+- Fixed **Unknown** installed versions for Real Car Logos (Carswap) v2.0 and VISF-VISE-Port v1.2.0.
+- VItal now recognizes Windows-style paths inside release ZIPs, improving version matching for other mods without extra GitHub API requests.
+
 ### [v2.4.2 — Improved Version Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.2)
 
 - Fixed an issue that made the **Installed** column show **Unknown** for Homestead 0.4.1.
@@ -92,11 +97,6 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 - Added [optional GTAHub checks](#optional-gtahub-checks) with automatic discovery, per-runner repository links and prerelease support.
 - VItal reuses GTAHub release results during each scan and limits requests and wait times.
-
-### [v2.4.0 — International Language Support](https://github.com/properrrr/VItal/releases/tag/v2.4.0)
-
-- Added [10 interface languages](#supported-languages) with automatic Windows language detection.
-- Switch languages during a scan in either theme without restarting VItal or using extra GitHub requests.
 
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
@@ -110,7 +110,7 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
 - VItal identifies installed versions using file metadata, release hashes, supported installer manifests and embedded version banners. It reads banners in small chunks so it can detect versions in larger mods such as Homestead.
 - aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
-- Bounded partial downloads for supported large release archives, instead of downloading entire mod packs to identify versions.
+- VItal recognizes Windows-style paths in ZIP files and can check supported large archives by downloading only the parts it needs.
 - Clear separation of mods, dependencies and other files, with an **Updates available** filter.
 - Persistent yellow update notices and manual repository links when a mod is not recognized.
 - Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application; updates replace the versioned EXE and retire verified rollback copies after successful startup.
