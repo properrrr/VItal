@@ -8,7 +8,7 @@ A lightweight, standalone GTA VI mod update checker for Windows.
 
 [**Download the latest release →**](https://github.com/properrrr/VItal/releases/latest)
 
-Windows x64 · Portable · No installer required
+Windows x64 · Portable · No installer required · [10 languages](#supported-languages)
 
 </div>
 
@@ -19,6 +19,27 @@ With GTA VI mods being updated daily — sometimes even hourly — keeping track
 Add your runner folders once and switch between installations from a single dropdown. VItal discovers the mods in the selected runner, compares their versions against GitHub and community version metadata, and shows you when updates are available.
 
 No more digging through bookmarked repositories or manually checking every mod for updates.
+
+## Supported Languages
+
+On first launch, VItal uses your Windows display language if supported and defaults to English otherwise. Use the **Language** dropdown in the lower-left corner to switch instantly. VItal remembers your choice.
+
+| Language | In the dropdown |
+| --- | --- |
+| English | English |
+| Polish | Polski |
+| Brazilian Portuguese | Português (Brasil) |
+| Spanish | Español |
+| German | Deutsch |
+| French | Français |
+| Russian | Русский |
+| Simplified Chinese | 简体中文 |
+| Vietnamese | Tiếng Việt |
+| Turkish | Türkçe |
+
+Translations are built into the app and work offline. Mod names, runner names, filenames, version numbers and repository links stay unchanged. Some technical messages still appear in English.
+
+[Suggest a translation correction or request a language](https://github.com/properrrr/VItal/issues/new)
 
 ## Light & Dark Theme Preview
 
@@ -52,54 +73,24 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
-## New in v2.3.7 — Sortable Columns
+## Latest Patch Notes
 
-- **Clickable column headers** — sort by mod name, installed version, latest version, status or local file.
-- **Version-aware sorting** — recognized versions are sorted numerically, including prereleases; unknown versions stay at the bottom when sorting by version.
-- **Three-click sorting** — click once for ascending order, again for descending order, and a third time to restore the default ordering. Header arrows indicate the active direction in both light and dark mode.
-- **Updates first by default** — available updates remain prioritized when VItal opens. Your selected sort order is retained during refreshes and runner switching.
-- Sorting is performed locally and does not add GitHub API requests.
+### [v2.4.0 — International Language Support](https://github.com/properrrr/VItal/releases/tag/v2.4.0)
 
-[View the v2.3.7 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.7)
+- Added [10 interface languages](#supported-languages) with automatic Windows language detection.
+- Switch languages during a scan in either theme without restarting VItal or using extra GitHub requests.
 
-### UI Improvements (v2.3.6)
+### [v2.3.7 — Sortable Columns](https://github.com/properrrr/VItal/releases/tag/v2.3.7)
 
-- **More Mods by Proper ↗** — explore my other GitHub projects directly from VItal using the new button above the light/dark mode toggle.
-- **Refined footer layout** — aligned buttons and improved spacing, with a single-line label in both themes.
-- Existing runner profiles, mod detection and update checks remain unchanged. The new link does not use GitHub API quota.
+- Click a column header once to sort ascending, twice for descending, and a third time to put available updates first again.
+- Version columns sort numerically and keep unknown versions at the bottom. Your sort order carries over when you refresh or switch runners.
 
-[View the v2.3.6 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.6)
+### [v2.3.6 — UI Improvements](https://github.com/properrrr/VItal/releases/tag/v2.3.6)
 
-### Runner Profiles (v2.3.5)
+- Added **More Mods by Proper ↗** above the theme toggle so you can explore other projects.
+- Adjusted footer spacing to keep button labels on one line in both themes.
 
-- **Multiple runner installations** — save, switch between, rename and remove runner profiles from the new dropdown. Removing a profile does not delete runner or mod files.
-- **Automatic runner naming** — uses local executable metadata, recognized filenames and folder names, including VODKA and VODKA Continued. No additional GitHub requests are required for naming; ambiguous names can be edited manually.
-- **Separate mod lists** — each runner keeps its own installed versions, verified identities and saved repository associations. Switching automatically scans only the selected folder.
-- **Shared GitHub caches** — recent release metadata, artwork and discovery information can be reused across profiles, reducing repeat API requests. Manual checks can refresh release metadata.
-- **Improved interface** — a brighter green **Check for updates** button in light and dark mode. Yellow update buttons remain unchanged.
-- **Automatic profile migration** — your existing runner becomes a saved profile, and VItal remembers your last selection.
-
-[View the v2.3.5 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.5)
-
-### Smarter Mod Detection (v2.3.4)
-
-- **Automatic mod identity detection** — distinguishes different mods that use the same filename by comparing SHA-256 fingerprints against published release assets.
-- **Smarter replacement detection** — recognizes when a previously verified mod has been swapped out, and corrects the name, repository, version and artwork when the new identity is verified.
-- **Improved detection of mods with identical or similar filenames** — includes support for projects such as Meritline and SumoNoir Achievements that both use `Achievements.dll`.
-- **Rate-limit-friendly discovery** — reuses verified fingerprints and cached results, limits additional GitHub lookups and skips extra discovery when API allowance is low.
-- **Safer matching** — ambiguous or unverifiable replacements are flagged for review instead of being assigned an incorrect update.
-
-[View the v2.3.4 release →](https://github.com/properrrr/VItal/releases/tag/v2.3.4)
-
-### Recent improvements
-
-- **Artwork refresh (v2.3.3)** — refreshed mod icons are picked up automatically, and existing icons remain visible if a refresh fails. The VItal header branding has also been refined.
-- **Dark mode** — switch between light and midnight dark themes; your preference is remembered.
-- **Optional GitHub sign-in** — connect your own GitHub account for a higher API request allowance. No account is required to use VItal.
-- **Smarter fork detection** — recognizes custom mod builds and checks the original repository first. Verified forks are remembered, and completed searches for unchanged custom builds are cached to reduce API requests.
-- **Live mod status** — the header highlights available updates, fully up-to-date results, incomplete checks and GitHub rate limits.
-- **Clearer version comparisons** — the simplified `Version matches` status means version numbers agree, even if the exact build channel cannot be verified.
-- **More reliable refreshes** — keeps cached mod artwork and previously verified version information when GitHub is unavailable, avoids unnecessary API requests, and improves window resizing.
+[View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
 
