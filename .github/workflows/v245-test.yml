@@ -1,0 +1,44 @@
+name: VItal v2.4.5 test build
+on:
+  workflow_dispatch:
+  push:
+    branches: [v2.4.5-source-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Recover verified v2.4.4 source and overlay version detection changes
+        run: |
+          curl --fail --location --silent --show-error 'https://github.com/properrrr/VItal/releases/download/v2.4.4/VItal-v2.4.4-source.zip' -o base.zip
+          echo 'f115f263a1f8614df89613d1c90c2fc3a25ecddd94bf56d390641be352d9dab7  base.zip' | sha256sum -c
+          mkdir -p build-source
+          unzip -q base.zip -d build-source
+          patch --batch -d build-source -p1 < v245.patch
+          cd build-source
+          gofmt -w *.go
+          python3 make_resources.py
+      - name: Test and compile
+        working-directory: build-source
+        run: |
+          CGO_ENABLED=0 go test -c -o ../local-test && go test -v ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c -o /tmp/vital-tests.exe
+          mkdir -p ../release
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o ../release/VItal-v2.4.5.exe .
+          (cd ../release && sha256sum VItal-v2.4.5.exe > VItal-v2.4.5.exe.sha256)
+          zip -q -9 ../release/VItal-v2.4.5-source.zip *
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VItal-v2.4.5-test
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-fixture-test
+          path: local-test

@@ -1,0 +1,449 @@
+diff -ruN base244/README.md v245/README.md
+--- base244/README.md	2026-12-26 00:28:30.000000000 -0500
++++ v245/README.md	2026-12-26 01:03:01.378010459 -0500
+@@ -1,7 +1,11 @@
+-# VItal by Proper v2.4.4 — Mod Update Checker
++# VItal by Proper v2.4.5 — Mod Update Checker
+ 
+ A portable, standalone native Windows x64 mod update checker for GTA VI runner installations. No mod installation, mod auto-update or mod removal engine. **VItal never changes game or mod files.** VItal itself can be updated with permission. It runs as the current user, not as administrator.
+ 
++## v2.4.5 — Companion scripts
++
++Matching companion scripts appear in Dependencies. VItal compares generated scripts to installed templates and checks release files using ZIP bytes already fetched. Select the plugin for details. Unverified standalone scripts stay visible.
++
+ ## v2.4.4 — Local Carswap identification
+ 
+ Matches complete installer records against bundled signatures before checking the release feed. A size mismatch requires package review.
+@@ -127,7 +131,7 @@
+ 
+ - The application checks its own public GitHub release feed every time it starts, independently of its mod scan. The header includes a manual **Check VItal updates** button. Only stable, numerically newer releases are considered.
+ - The official publisher is `properrrr/VItal`. A missing or unavailable release feed does not prevent normal mod checking.
+-- Publish a public GitHub release with tag `v2.4.4` and link the versioned executable asset `VItal-v2.4.4.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.4.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
++- Publish a public GitHub release with tag `v2.4.5` and link the versioned executable asset `VItal-v2.4.5.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.5.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
+ - When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version under its latest versioned filename (custom names are retained). It does not run an installer or require elevation. The previous EXE is temporarily preserved next to it with a unique .previous-...exe filename, then removed after successful GUI startup if its hash matches the updater helper. Matching backups from prior updates can also be cleaned up while their helper still exists; unverified backups are left alone. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
+ - Only the fixed publisher's HTTPS GitHub release assets are eligible for automatic application updates. The app updater never treats a mod repository as a trusted VItal update source. A release without a valid asset/checksum offers its official release page instead. Checksums protect download integrity but are not an independent publisher signature; the program is unsigned.
+ - The update replaces the old executable with the latest versioned filename when the original uses the official VItal-vX.Y.Z.exe naming convention. Existing shortcuts pointing at an older filename may need updating. Custom filenames stay unchanged. A conflicting destination is never overwritten. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.
+diff -ruN base244/app.manifest v245/app.manifest
+--- base244/app.manifest	2026-12-26 00:28:30.000000000 -0500
++++ v245/app.manifest	2026-12-26 01:03:01.376178592 -0500
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+ <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+-  <assemblyIdentity version="2.4.4.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
++  <assemblyIdentity version="2.4.5.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
+   <description>VItal Mod Manager</description>
+   <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*"/></dependentAssembly></dependency>
+   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
+diff -ruN base244/checker.go v245/checker.go
+--- base244/checker.go	2026-12-26 00:28:30.000000000 -0500
++++ v245/checker.go	2026-12-26 01:03:34.454098850 -0500
+@@ -3,6 +3,7 @@
+ import (
+ 	"archive/zip"
+ 	"bufio"
++ "bytes"
+ 	"context"
+ 	"crypto/sha256"
+ 	"encoding/json"
+@@ -22,6 +23,7 @@
+ )
+ 
+ type Row struct {
++ Proof *companionProof
+ 	Hub                                                                      string
+ 	HubManual                                                                bool
+ 	Rel, Name, Kind, Repo, Source, Installed, Latest, Status, Link, Evidence string
+@@ -445,7 +447,8 @@
+ 		rows = append(rows, r)
+ 	}
+ 	sort.Slice(rows, func(i, j int) bool { return strings.ToLower(rows[i].Rel) < strings.ToLower(rows[j].Rel) })
+-	return rows, strings.Join(warnings, "; ")
++	groupGenerated(root,rows,mappings)
++ return rows, strings.Join(warnings, "; ")
+ }
+ 
+ var numericVersion = regexp.MustCompile(`(?i)^v?([0-9]+(?:\.[0-9]+){1,3})(?:-([a-z]+)(?:[.-]?([0-9]+))?)?(?:\+[a-z0-9.-]+)?$`)
+@@ -674,6 +677,8 @@
+ }
+ 
+ type checkBudget struct {
++ readers map[*zip.Reader]*rangeZipReader
++ proof *companionProof
+ 	hub                                hubScan
+ 	bytes                              int64
+ 	assets                             map[string][]byte
+@@ -741,6 +746,9 @@
+ 			}
+ 			if len(data) > 0 {
+ 				if _, ok := matchAsset(a, data, r.LocalHash, aliases); ok {
++ if !isScript(r.Rel)&&strings.HasSuffix(strings.ToLower(a.Name),".zip"){
++ if z,e:=zip.NewReader(bytes.NewReader(data),int64(len(data)));e==nil{b.proof=readProof(z,r,rel.Tag)}
++ }
+ 					if rel.Tag == r.Latest {
+ 						return rel.Tag, true
+ 					}
+@@ -855,7 +863,8 @@
+ 		b.matchCarSwap(ctx, root, &r, rs, cfg.Deep)
+ 	} else {
+ 		// Direct SHA-256 comparison is always attempted. Small ZIPs are bounded.
+-		tag, matched := b.match(ctx, r, rs, cfg.Deep && (r.Meta == "" || !r.Confirmed))
++		b.proof=nil
++ tag, matched := b.match(ctx, r, rs, cfg.Deep && (r.Meta == "" || !r.Confirmed))
+ 		partial := rangeMatch{}
+ 		if !matched && cfg.Deep && (r.Meta == "" || !r.Confirmed) {
+ 			partial = b.matchLarge(ctx, r, rs)
+@@ -865,7 +874,8 @@
+ 			r.Confirmed = true
+ 			if tag != "" {
+ 				r.Installed = tag
+-				r.Evidence = "Release binary SHA-256 match"
++ r.Proof=b.proof
++ r.Evidence = "Release binary SHA-256 match"
+ 				if partial.matched {
+ 					r.Evidence = "Large release ZIP: binary SHA-256 match (package not verified)"
+ 				}
+@@ -1182,7 +1192,16 @@
+ 			a.scanProgress.Checked = checked
+ 			a.mu.Unlock()
+ 		}
+-		if len(a.cache) > 750 {
++		if ctx.Err()==nil{
++ a.mu.Lock()
++ finalRows:=append([]Row(nil),a.rows...)
++ a.mu.Unlock()
++ reconcileScripts(root,finalRows)
++ a.mu.Lock()
++ a.rows=finalRows
++ a.mu.Unlock()
++ }
++ if len(a.cache) > 750 {
+ 			a.cache = map[string]CachedResult{}
+ 		}
+ 		for k, v := range a.cache {
+diff -ruN base244/companions.go v245/companions.go
+--- base244/companions.go	1969-12-31 19:00:00.000000000 -0500
++++ v245/companions.go	2026-12-26 01:03:41.478721718 -0500
+@@ -0,0 +1,185 @@
++package main
++
++import (
++ "archive/zip"
++ "bytes"
++ "fmt"
++ "io"
++ "os"
++ "path"
++ "regexp"
++ "strings"
++)
++
++// Only keep evidence from an archive whose primary binary matched. Never
++// request a release, fetch additional ZIP blocks or extract files here.
++type companionProof struct {
++ Tag,Repo,Binary string
++ Scripts map[string]string
++ Partial bool
++}
++
++func readProof(z *zip.Reader, r Row, tag string) *companionProof {
++ if z==nil || len(z.File)>5000 || isScript(r.Rel) || !validSHA(r.LocalHash){return nil}
++ p:=&companionProof{tag,r.Repo,r.LocalHash,map[string]string{},false}
++ main:=strings.TrimPrefix(strings.ToLower(r.Rel),"bin/")
++ found:=false
++ limit:=uint64(8<<20)
++ for _,f:=range z.File {
++  if f.FileInfo().IsDir(){continue}
++  raw:=strings.ReplaceAll(f.Name,"\\","/")
++  n:=canonicalArchivePath(raw)
++  if n=="" {
++   switch strings.ToLower(path.Ext(raw)){case ".dll",".asi",".lua",".luau":return nil
++   case ".md",".txt",".pdf":continue}
++   // Non-code payloads may be required and were not verified.
++   if path.Ext(raw)!="" {p.Partial=true}
++   continue
++  }
++  if !f.Mode().IsRegular(){return nil}
++  if !isScript(n){
++   if found || n!=main && n!=path.Base(main){return nil}
++   found=true
++   continue
++  }
++  if !strings.Contains(n,"/") || len(p.Scripts)>=64 {return nil}
++  if _,dup:=p.Scripts[n];dup{return nil}
++  p.Scripts[n]=""
++  if f.UncompressedSize64==0 || f.UncompressedSize64>2<<20 || f.UncompressedSize64>limit {p.Partial=true;continue}
++  limit-=f.UncompressedSize64
++  rd,e:=f.Open();if e!=nil{p.Partial=true;continue}
++  data,e:=io.ReadAll(io.LimitReader(rd,int64(f.UncompressedSize64)+1));rd.Close()
++  if e!=nil || uint64(len(data))!=f.UncompressedSize64{p.Partial=true;continue}
++  p.Scripts[n]=hash(data)
++ }
++ if !found||len(p.Scripts)==0{return nil}
++ return p
++}
++
++// Only inspect blocks already in the range cache. A miss returns an error
++// before the network callback can run. Scans use a single worker.
++func (b *checkBudget) cachedProof(r Row,tag string,z *zip.Reader) *companionProof{
++ rr:=b.readers[z]
++ if rr==nil{return nil}
++ left:=rr.remaining;rr.remaining=0
++ defer func(){rr.remaining=left}()
++ return readProof(z,r,tag)
++}
++
++var generatedField=regexp.MustCompile(`"@[A-Z][A-Z0-9_]{0,48}_(ADDRESS|SESSION)@"`)
++var generatedValue=regexp.MustCompile(`^"(0x[0-9a-fA-F]{1,16}|[0-9a-fA-F]{16})"`)
++
++func generatedMatch(template,live []byte) bool{
++ if len(template)<100 || len(template)>256<<10 || len(live)>256<<10{return false}
++ template=bytes.ReplaceAll(template,[]byte("\r\n"),[]byte("\n"))
++ live=bytes.ReplaceAll(live,[]byte("\r\n"),[]byte("\n"))
++ fields:=generatedField.FindAllIndex(template,9)
++ if len(fields)==0||len(fields)>8{return false}
++ off:=0
++ for _,f:=range fields{
++  prefix:=template[off:f[0]]
++  if !bytes.HasPrefix(live,prefix){return false}
++  live=live[len(prefix):]
++  val:=generatedValue.Find(live)
++  if val==nil||bytes.HasSuffix(template[f[0]:f[1]],[]byte(`_ADDRESS@"`))!=bytes.HasPrefix(val,[]byte(`"0x`)){return false}
++  live=live[len(val):];off=f[1]
++ }
++ return bytes.Equal(live,template[off:])
++}
++func companionText(root,rel string) []byte{
++ f,e:=target(root,rel);if e!=nil{return nil}
++ st,e:=os.Lstat(f);if e!=nil||!st.Mode().IsRegular()||st.Size()>256<<10{return nil}
++ rd,e:=os.Open(f);if e!=nil{return nil};defer rd.Close()
++ v,e:=io.ReadAll(io.LimitReader(rd,(256<<10)+1));if e!=nil{return nil};return v
++}
++func canGroup(child,parent Row)bool{
++ return !child.Update && child.Hub=="" && child.IdentityGroup=="" && child.Source!="User-confirmed repository" &&
++ !disabledPath(child.Rel) && (child.Repo==""||strings.EqualFold(child.Repo,parent.Repo)) &&
++ (child.Kind=="mod"||child.Kind=="other") && !child.Fork
++}
++func asCompanion(child *Row,parent Row){
++ child.Kind="dependency"
++ child.Name=parent.Name+" / "+path.Base(child.Rel)
++ child.Status="Package helper / local only"
++ child.Repo=parent.Repo;child.Link="";child.Evidence=parent.Rel
++ child.Latest="—";child.Candidates=nil;child.DirectoryID=""
++}
++func scriptIndex(rows []Row)map[string]int{
++ m:=map[string]int{}
++ for i,r:=range rows{if isScript(r.Rel){m[strings.ToLower(r.Rel)]=i}}
++ return m
++}
++func binPrefix(rel string)string{if strings.HasPrefix(strings.ToLower(rel),"bin/"){return "bin/"};return ""}
++
++// Runtime copies in scripts/ may differ from an installed UI template only
++// at narrowly typed session placeholders. No script is evaluated.
++func groupGenerated(root string,rows []Row,mappings map[string]string){
++ idx:=scriptIndex(rows)
++ owners:=map[int][]int{}
++ templates:=map[int]int{}
++ for i,r:=range rows{
++  if r.Kind!="mod"||isScript(r.Rel)||disabledPath(r.Rel){continue}
++  stem:=strings.TrimSuffix(strings.ToLower(r.Rel),path.Ext(strings.ToLower(r.Rel)))
++  for _,ext:=range []string{".lua",".luau"}{
++   for _,name:=range []string{path.Base(stem),strings.ReplaceAll(path.Base(stem),"-","_")}{
++    t,ok:=idx[stem+"/ui/"+name+ext];if !ok{continue}
++    j,ok:=idx[binPrefix(r.Rel)+"scripts/"+name+ext];if !ok || !canGroup(rows[j],r){continue}
++    if len(owners[j])>0&&owners[j][len(owners[j])-1]==i{continue}
++    owners[j]=append(owners[j],i);templates[j]=t
++   }
++  }
++ }
++ for j,ids:=range owners{
++  if len(ids)!=1 || hubSaved(Settings{Runner:root,Mappings:mappings,UseHub:true},rows[j])!="" {continue}
++  r:=rows[ids[0]]
++  template:=companionText(root,rows[templates[j]].Rel)
++  if generatedMatch(template,companionText(root,rows[j].Rel)){asCompanion(&rows[j],r)}
++ }
++}
++
++func reconcileScripts(root string,rows []Row){
++ idx:=scriptIndex(rows)
++ owners:=map[string]int{}
++ for _,r:=range rows{
++  if r.Proof!=nil && r.Kind=="mod"{for n:=range r.Proof.Scripts{owners[binPrefix(r.Rel)+n]++}}
++ }
++ for i:=range rows{
++  r:=&rows[i]
++  if r.Kind!="mod"||isScript(r.Rel){continue}
++  if r.Status=="Binary current / verify package"{r.Status="Plugin up to date"}
++  p:=r.Proof
++  if p==nil||p.Tag!=r.Installed||!strings.EqualFold(p.Repo,r.Repo)||len(p.Scripts)==0||len(p.Scripts)>64||!validSHA(p.Binary)||r.LocalHash!=p.Binary{continue}
++  f,e:=target(root,r.Rel);if e!=nil{continue}
++  h,e:=fileHash(f);if e!=nil||h!=p.Binary{continue}
++  current:=r.Installed==r.Latest && (r.Status=="Up to date"||r.Status=="Plugin up to date") && !r.Update
++  complete:=!p.Partial
++  matched:=0
++  issue:=""
++  for name,want:=range p.Scripts{
++   rel:=binPrefix(r.Rel)+name
++   j,ok:=idx[rel]
++   if !ok||owners[rel]!=1||!validSHA(want)||!canGroup(rows[j],*r){complete=false;continue}
++   child:=&rows[j]
++   got:=discoveryHash(root,child.Rel)
++   if got==""{complete=false;continue}
++   if got!=want{
++    complete=false
++    if current {
++     issue=child.Rel
++     child.Kind="mod";child.Status="Script differs from release"
++     child.Evidence=r.Rel+" | "+p.Tag
++     child.Link=r.Link;child.Repo=r.Repo;child.Latest=p.Tag
++    }
++    continue
++   }
++   matched++
++   asCompanion(child,*r)
++  }
++  if current{
++   r.Status="Plugin up to date"
++   if complete{r.Status="Up to date"}
++   if issue!=""{r.Status="Check companion script";r.Evidence=issue+" | "+r.Evidence}
++   if matched>0{r.Evidence+=fmt.Sprintf(" | %d/%d scripts",matched,len(p.Scripts))}
++  }
++ }
++}
+diff -ruN base244/companions_test.go v245/companions_test.go
+--- base244/companions_test.go	1969-12-31 19:00:00.000000000 -0500
++++ v245/companions_test.go	2026-12-26 01:03:21.453181043 -0500
+@@ -0,0 +1,89 @@
++package main
++import(
++ "archive/zip"
++ "bytes"
++ "context"
++ "os"
++ "strings"
++ "testing"
++)
++func TestGeneratedCompanions(t *testing.T){
++ for _,name:=range []string{"vi-stance","test-hud"}{
++ root:=t.TempDir()
++ stem:=strings.ReplaceAll(name,"-","_")
++ template:=strings.Repeat("-- test\n",20)+"local A=\"@HUD_ADDRESS@\"\nlocal B=\"@HUD_SESSION@\""
++ if file:=os.Getenv("VITAL_UI_TEMPLATE");file!=""&&name=="vi-stance"{
++ raw,e:=os.ReadFile(file);if e!=nil{t.Fatal(e)}
++ template=string(raw)
++ }
++ live:=generatedField.ReplaceAllStringFunc(template,func(x string)string{
++ if strings.Contains(x,"_ADDRESS"){return `"0x7a1bfe80"`}
++ return `"01abcdef01234567"`
++ })
++ local(t,root,"plugins/"+name+".asi","plugin")
++ local(t,root,"plugins/"+name+"/ui/"+stem+".luau",template)
++ rel:="scripts/"+stem+".luau"
++ for _,tc:=range []struct{val string;maps map[string]string;kind string}{
++ {live,nil,"dependency"},{live+" changed",nil,"mod"},{live,map[string]string{rel:"other/independent"},"mod"},{"return true",nil,"mod"},
++ }{
++ local(t,root,rel,tc.val)
++ rows,_:=scan(root,tc.maps)
++ found:=false
++ for _,r:=range rows{if r.Rel==rel{found=true;if r.Kind!=tc.kind{t.Fatalf("%s got %s wanted %s",rel,r.Kind,tc.kind)}}}
++ if !found{t.Fatal(rel)}
++ }
++ }
++}
++func companionZIP(t *testing.T)[]byte{
++ var buf bytes.Buffer
++ w:=zip.NewWriter(&buf)
++ for _,pair:=range [][2]string{{"Pack/plugins/alpha.asi","binary"},{"Pack/scripts/hud.lua","return 1"}}{
++ f,e:=w.Create(pair[0]);if e!=nil{t.Fatal(e)};f.Write([]byte(pair[1]))
++ }
++ if e:=w.Close();e!=nil{t.Fatal(e)}
++ return buf.Bytes()
++}
++func TestCompanionRows(t *testing.T){
++ raw:=companionZIP(t)
++ a:=Asset{Name:"Pack.zip",URL:"https://github.com/dev/alpha/releases/download/v1.0/Pack.zip",Size:int64(len(raw))}
++ for _,prefix:=range []string{"","bin/"}{
++ root:=t.TempDir()
++ local(t,root,prefix+"plugins/alpha.asi","binary")
++ local(t,root,prefix+"scripts/hud.lua","return 1")
++ b:=&checkBudget{repo:map[string][]Release{"dev/alpha":{{Tag:"v1.0",Assets:[]Asset{a}}},assets:map[string][]byte{a.URL:raw},bytes:1000}
++ r:=checkRow(context.Background(),root,Row{Rel:prefix+"plugins/alpha.asi",Name:"Alpha",Kind:"mod",Repo:"dev/alpha",Confirmed:true},nil,Settings{Deep:true},b)
++ if r.Proof==nil||b.bytes!=1000||len(b.repo)!=1{t.Fatal("missing proof or new requests",r)}
++ script:=Row{Rel:prefix+"scripts/hud.lua",Kind:"mod"}
++ rows:=[]Row{r,script}
++ reconcileScripts(root,rows)
++ if rows[0].Status!="Up to date"||rows[1].Kind!="dependency"{t.Fatal(rows)}
++ rows=[]Row{r}
++ reconcileScripts(root,rows)
++ if rows[0].Status!="Plugin up to date"{t.Fatal(rows)}
++ rows=[]Row{r,script};rows[1].Repo="someone/else"
++ reconcileScripts(root,rows)
++ if rows[1].Kind!="mod"{t.Fatal(rows)}
++ rows=[]Row{r,script,r}
++ reconcileScripts(root,rows)
++ if rows[1].Kind!="mod"{t.Fatal(rows)}
++ local(t,root,script.Rel,"changed")
++ rows=[]Row{r,script}
++ reconcileScripts(root,rows)
++ if rows[0].Status!="Check companion script"||rows[1].Status!="Script differs from release"||rows[1].Kind!="mod"{t.Fatal(rows)}
++ rows=[]Row{r,script};rows[0].Update=true;rows[0].Status="↑ UPDATE AVAILABLE"
++ reconcileScripts(root,rows)
++ if !rows[0].Update||rows[0].Status!="↑ UPDATE AVAILABLE"{t.Fatal(rows)}
++ }
++}
++func TestCompanionRangeNoRequests(t *testing.T){
++ raw:=companionZIP(t);budget:=int64(1000000);calls:=0
++ rr:=&rangeZipReader{size:int64(len(raw)),remaining:budget,shared:&budget,blocks:map[int64][]byte{},fetch:func(off,count int64)([]byte,error){calls++;return raw[off:off+count],nil}}
++ z,e:=zip.NewReader(rr,rr.size);if e!=nil{t.Fatal(e)}
++ b:=checkBudget{readers:map[*zip.Reader]*rangeZipReader{z:rr}}
++ before:=calls;left:=rr.remaining
++ r:=Row{Rel:"plugins/alpha.asi",LocalHash:hash([]byte("binary"))}
++ if p:=b.cachedProof(r,"v1",z);p==nil||p.Partial||p.Scripts["scripts/hud.lua"]==""{t.Fatal(p)}
++ rr.blocks=map[int64][]byte{}
++ if p:=b.cachedProof(r,"v1",z);p==nil||!p.Partial{t.Fatal(p)}
++ if calls!=before||rr.remaining!=left{t.Fatal("companion scan triggered a download")}
++}
+diff -ruN base244/locales.tsv v245/locales.tsv
+--- base244/locales.tsv	2026-12-25 15:08:02.000000000 -0500
++++ v245/locales.tsv	2026-12-26 01:03:01.378721063 -0500
+@@ -128,3 +128,7 @@
+ Check GTAHub|Sprawdzaj GTAHub|Consultar GTAHub|Consultar GTAHub|GTAHub prüfen|Vérifier GTAHub|Проверять GTAHub|检查 GTAHub|Kiểm tra GTAHub|GTAHub'ı denetle
+ GTAHub check failed|Błąd sprawdzania GTAHub|Falha ao consultar GTAHub|Error al consultar GTAHub|GTAHub-Prüfung fehlgeschlagen|Échec de la vérification GTAHub|Ошибка проверки GTAHub|GTAHub 检查失败|Kiểm tra GTAHub thất bại|GTAHub denetimi başarısız
+ Repository URL (GitHub / GTAHub)|Adres repozytorium (GitHub / GTAHub)|URL do repositório (GitHub / GTAHub)|URL del repositorio (GitHub / GTAHub)|Repository-URL (GitHub / GTAHub)|URL du dépôt (GitHub / GTAHub)|URL репозитория (GitHub / GTAHub)|仓库网址（GitHub / GTAHub）|URL kho mã (GitHub / GTAHub)|Depo URL'si (GitHub / GTAHub)
++
++Plugin up to date|Wtyczka aktualna|Plugin atualizado|Complemento actualizado|Plugin aktuell|Plugin à jour|Плагин актуален|插件已是最新|Plugin đã cập nhật|Eklenti güncel
++Check companion script|Sprawdź powiązany skrypt|Verifique o script auxiliar|Revisar script auxiliar|Begleitskript prüfen|Vérifier le script associé|Проверьте связанный скрипт|检查配套脚本|Kiểm tra tập lệnh đi kèm|Yardımcı betiği kontrol et
++Script differs from release|Skrypt różni się od wydania|Script diferente da versão publicada|El script difiere de la versión publicada|Skript weicht vom Release ab|Le script diffère de la version publiée|Скрипт отличается от релиза|脚本与发布版本不同|Tập lệnh khác bản phát hành|Betik yayımlanan sürümden farklı
+diff -ruN base244/range_zip.go v245/range_zip.go
+--- base244/range_zip.go	2026-12-26 00:15:42.000000000 -0500
++++ v245/range_zip.go	2026-12-26 01:03:01.370751725 -0500
+@@ -138,7 +138,9 @@
+ 		b.ranges[key] = nil
+ 		return nil, fail("ZIP range index unavailable or too large")
+ 	}
+-	b.ranges[key] = z
++	if b.readers==nil{b.readers=map[*zip.Reader]*rangeZipReader{}}
++ b.readers[z]=rr
++ b.ranges[key] = z
+ 	return z, nil
+ }
+ func zipNamedFile(z *zip.Reader, name string) *zip.File {
+@@ -225,6 +227,7 @@
+ 				latestChecked = true
+ 			}
+ 			if hit {
++ if !isScript(r.Rel){b.proof=b.cachedProof(r,rel.Tag,z)}
+ 				found[rel.Tag] = true
+ 			}
+ 		}
+diff -ruN base244/utilities.go v245/utilities.go
+--- base244/utilities.go	2026-12-26 00:28:30.000000000 -0500
++++ v245/utilities.go	2026-12-26 01:03:01.375941181 -0500
+@@ -16,7 +16,7 @@
+ 	"time"
+ )
+ 
+-const version = "2.4.4"
++const version = "2.4.5"
+ 
+ type Asset struct {
+ 	Name, Digest string
