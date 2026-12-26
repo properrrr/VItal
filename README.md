@@ -16,7 +16,7 @@ With GTA VI mods being updated daily — sometimes even hourly — keeping track
 
 **That's where VItal comes in.**
 
-Add your runner folders once and switch between installations from a single dropdown. VItal discovers the mods in the selected runner, compares their versions against GitHub and community version metadata, and shows you when updates are available.
+Add your runner folders once and switch between installations from a single dropdown. VItal discovers the mods in the selected runner, checks for updates on GitHub, and highlights newer releases. You can also enable [GTAHub checks](#optional-gtahub-checks) for mods hosted there.
 
 No more digging through bookmarked repositories or manually checking every mod for updates.
 
@@ -57,11 +57,9 @@ Translations are built into the app and work offline. Mod names, runner names, f
 
 ## What is VItal?
 
-VItal scans your runner for installed mods, plugins and scripts, identifies their repositories, and compares your installed versions with the latest published releases on GitHub or reported versions from the aVIary registry.
+VItal compares installed mods, plugins and scripts with published releases. **GitHub is the default source.** PortWatch suggests GitHub repositories, and the aVIary registry provides fallback version information for matching files.
 
-When an update is available, a yellow **UPDATE AVAILABLE** button takes you to the GitHub release page or the independent mod listing. You decide when and how to install the mod.
-
-**GitHub is the primary release source.** PortWatch supplies GitHub repository suggestions. The public aVIary registry supplies metadata-only fallback version checks, without contacting unsupported repository hosts or downloading their mod binaries.
+When an update is available, click the yellow **UPDATE AVAILABLE** button to open the project's releases or directory listing. You decide when and how to install the mod.
 
 ## Getting started
 
@@ -73,7 +71,23 @@ When an update is available, a yellow **UPDATE AVAILABLE** button takes you to t
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
+## Optional GTAHub checks
+
+For mods hosted on GTAHub, such as Homestead, enable **Check GTAHub** beside the language selector. This setting is **off by default**. Turning it on refreshes the selected runner, and VItal remembers your choice.
+
+- **Automatic matching** — VItal checks eligible mods without a GitHub match. Name searches skip forks, mirrors and archived projects. A name match alone prompts you to review the repository.
+- **Manual linking** — Select a mod, paste its GTAHub repository URL into the repository field and click **Save link**. VItal saves the link for that runner.
+- **Prereleases** — Enable **Include prereleases** to compare preview builds as well as stable releases.
+
+GTAHub searches can send the mod name derived from its filename. VItal requests public repository and release metadata only. It never sends GitHub credentials or installed files to GTAHub, and it never downloads mod binaries from GTAHub. These requests use no GitHub API quota. VItal's own updates still come exclusively from this GitHub repository.
+
 ## Latest Patch Notes
+
+### [v2.4.1 — Expanded Mod Detection & GTAHub Support](https://github.com/properrrr/VItal/releases/tag/v2.4.1)
+
+- Added [optional GTAHub checks](#optional-gtahub-checks) with automatic discovery, per-runner repository links and prerelease support.
+- VItal reuses GTAHub release results during each scan and limits requests and wait times.
+
 
 ### [v2.4.0 — International Language Support](https://github.com/properrrr/VItal/releases/tag/v2.4.0)
 
@@ -85,11 +99,6 @@ VItal remembers your profiles and the last selected runner. Existing single-runn
 - Click a column header once to sort ascending, twice for descending, and a third time to put available updates first again.
 - Version columns sort numerically and keep unknown versions at the bottom. Your sort order carries over when you refresh or switch runners.
 
-### [v2.3.6 — UI Improvements](https://github.com/properrrr/VItal/releases/tag/v2.3.6)
-
-- Added **More Mods by Proper ↗** above the theme toggle so you can explore other projects.
-- Adjusted footer spacing to keep button labels on one line in both themes.
-
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
@@ -98,6 +107,7 @@ VItal remembers your profiles and the last selected runner. Existing single-runn
 - Saved runner profiles with automatic local naming, quick switching and separate installed mod lists.
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
 - GitHub release checks with optional prereleases, project icons and repository matching.
+- [Optional GTAHub checks](#optional-gtahub-checks) for additional mods, with manual repository links for each runner.
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
 - Installed version detection using file metadata, embedded version banners (including length-prefixed Rust strings), release hashes and supported installer manifests.
 - aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
@@ -128,8 +138,6 @@ VItal works without a GitHub account. If you check for updates frequently and en
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
 
-**v2.2.5 was the first source-available, GitHub-only release.** It supersedes earlier builds with multi-provider support.
-
 ## Missing a mod? Help improve VItal
 
 VItal automatically tries to identify mods, but some projects have unusual filenames or packaging. If a mod isn't showing, points to the wrong repository, or reports an incorrect version:
@@ -137,9 +145,9 @@ VItal automatically tries to identify mods, but some projects have unusual filen
 - **[Submit a missing mod report](https://github.com/properrrr/VItal/issues/new?template=missing-mod.yml)** — include the mod name, official GitHub repository, installed filename(s), runner and VItal version. No coding required.
 - For contributors, submit a [pull request](https://github.com/properrrr/VItal/pulls) updating [`mod-registry.json`](mod-registry.json). Use the official GitHub `owner/repository` and literal installed filenames or runner-relative paths. Do not include game files, binaries or personal information.
 
-Starting with **v2.3.0**, VItal uses automatic package discovery and a remotely maintained mod registry as a fallback. Approved registry associations become available to users when their cached registry refreshes, without requiring a new EXE. Version checks still use the mod's published releases and reliable local evidence; registry entries do not set version numbers.
+VItal uses automatic package discovery and a remotely maintained mod registry as a fallback. Approved registry associations become available to users when their cached registry refreshes, without requiring a new EXE. Version checks still use the mod's published releases and reliable local evidence; registry entries do not set version numbers.
 
-Starting with **v2.3.4**, multiple projects can share a registered filename. VItal uses verified fingerprints to distinguish them rather than assuming they belong to the same repository. For previously verified replacements, bounded GitHub discovery can also find alternatives outside the registry. Not every mod publishes enough evidence for automatic identification; manual review may still be needed. For shared filenames, use v2.3.4 or newer.
+Multiple projects can share a registered filename. VItal uses verified fingerprints to distinguish them rather than assuming they belong to the same repository. For previously verified replacements, bounded GitHub discovery can also find alternatives outside the registry. Not every mod publishes enough evidence for automatic identification; manual review may still be needed.
 
 **Community contributions are welcome and appreciated!**
 
