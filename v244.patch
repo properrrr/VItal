@@ -1,0 +1,187 @@
+diff -ru base243/README.md v244/README.md
+--- base243/README.md	2026-12-26 00:15:42.000000000 -0500
++++ v244/README.md	2026-12-26 00:27:50.791383508 -0500
+@@ -1,7 +1,11 @@
+-# VItal by Proper v2.4.3 — Mod Update Checker
++# VItal by Proper v2.4.4 — Mod Update Checker
+ 
+ A portable, standalone native Windows x64 mod update checker for GTA VI runner installations. No mod installation, mod auto-update or mod removal engine. **VItal never changes game or mod files.** VItal itself can be updated with permission. It runs as the current user, not as administrator.
+ 
++## v2.4.4 — Local Carswap identification
++
++Matches complete installer records against bundled signatures before checking the release feed. A size mismatch requires package review.
++
+ ## v2.4.3 — Package matching
+ 
+ Recognizes Windows paths in release ZIPs, includes the Real Car Logos v2.0 patch list and reads VISF-VISE-Port startup versions.
+@@ -123,7 +127,7 @@
+ 
+ - The application checks its own public GitHub release feed every time it starts, independently of its mod scan. The header includes a manual **Check VItal updates** button. Only stable, numerically newer releases are considered.
+ - The official publisher is `properrrr/VItal`. A missing or unavailable release feed does not prevent normal mod checking.
+-- Publish a public GitHub release with tag `v2.4.3` and link the versioned executable asset `VItal-v2.4.3.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.3.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
++- Publish a public GitHub release with tag `v2.4.4` and link the versioned executable asset `VItal-v2.4.4.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.4.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
+ - When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version under its latest versioned filename (custom names are retained). It does not run an installer or require elevation. The previous EXE is temporarily preserved next to it with a unique .previous-...exe filename, then removed after successful GUI startup if its hash matches the updater helper. Matching backups from prior updates can also be cleaned up while their helper still exists; unverified backups are left alone. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
+ - Only the fixed publisher's HTTPS GitHub release assets are eligible for automatic application updates. The app updater never treats a mod repository as a trusted VItal update source. A release without a valid asset/checksum offers its official release page instead. Checksums protect download integrity but are not an independent publisher signature; the program is unsigned.
+ - The update replaces the old executable with the latest versioned filename when the original uses the official VItal-vX.Y.Z.exe naming convention. Existing shortcuts pointing at an older filename may need updating. Custom filenames stay unchanged. A conflicting destination is never overwritten. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.
+diff -ru base243/app.manifest v244/app.manifest
+--- base243/app.manifest	2026-12-26 00:15:42.000000000 -0500
++++ v244/app.manifest	2026-12-26 00:27:50.789705201 -0500
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+ <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+-  <assemblyIdentity version="2.4.3.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
++  <assemblyIdentity version="2.4.4.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
+   <description>VItal Mod Manager</description>
+   <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*"/></dependentAssembly></dependency>
+   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
+diff -ru base243/carswap_version.go v244/carswap_version.go
+--- base243/carswap_version.go	2026-12-25 15:08:02.000000000 -0500
++++ v244/carswap_version.go	2026-12-26 00:27:50.805880790 -0500
+@@ -146,6 +146,28 @@
+ 	}
+ 	return patches, nil
+ }
++// A complete installer ledger can identify the release even when GitHub
++// omits the corresponding asset. Keep live size checks separate.
++func localCarRelease(local map[string]installedPatch) (string,string) {
++ var known map[string]packageSignature
++ if json.Unmarshal(bundledCarSignatures,&known)!=nil{return "",""}
++ tag,issue:="",""
++ for version,s:=range known{
++ if len(local)!=len(s.Patches)||!validPatchSignatures(s.Patches){continue}
++ matched:=true
++ mismatch:=""
++ for _,p:=range s.Patches{
++ l,ok:=local[strings.ToLower(p.Out)]
++ if !ok||!strings.EqualFold(l.sha,p.SHA){matched=false;break}
++ if l.size!=p.Bytes && mismatch==""{mismatch=fmt.Sprintf("%s: expected %d bytes, found %d",p.Out,p.Bytes,l.size)}
++ }
++ if !matched{continue}
++ if tag!=""{return "",""}
++ tag,issue=version,mismatch
++ }
++ return tag,issue
++}
++
+ func matchesCarPackage(local map[string]installedPatch, remote []patchSignature) bool {
+ 	if len(local) != len(remote) || !validPatchSignatures(remote) {
+ 		return false
+@@ -211,7 +233,20 @@
+ 		r.Status = "Version unknown / installer record"
+ 		return
+ 	}
+-	ordered := append([]Release(nil), rs...)
++	if tag,issue:=localCarRelease(local);tag!="" {
++ r.Update=false
++ if issue!=""{
++ r.Status="Package version unknown"
++ r.Evidence="Installer record "+tag+" | "+issue
++ return
++ }
++ r.Installed=tag
++ r.Confirmed=true
++ r.Evidence="Installer patch hashes + installed file sizes match release"
++ markStatus(r,true)
++ return
++ }
++ ordered := append([]Release(nil), rs...)
+ 	sort.SliceStable(ordered, func(i, j int) bool {
+ 		if ordered[i].Tag == r.Latest {
+ 			return ordered[j].Tag != r.Latest
+diff -ru base243/carswap_version_test.go v244/carswap_version_test.go
+--- base243/carswap_version_test.go	2026-12-26 00:15:42.000000000 -0500
++++ v244/carswap_version_test.go	2026-12-26 00:27:50.806169407 -0500
+@@ -222,3 +222,40 @@
+ 		t.Fatal(e, len(ps))
+ 	}
+ }
++
++func TestCarLedgerLocal(t *testing.T){
++ var all map[string]packageSignature
++ if e:=json.Unmarshal(bundledCarSignatures,&all);e!=nil{t.Fatal(e)}
++ ps:=all["v2.0"].Patches
++ if len(ps)!=41{t.Fatal(len(ps))}
++ entries:=map[string]installedPatch{}
++ for _,p:=range ps{entries[p.Out]=installedPatch{p.Out,p.SHA,p.Bytes}}
++ if tag,issue:=localCarRelease(entries);tag!="v2.0"||issue!=""{t.Fatal(tag,issue)}
++ p:=ps[0]
++ entries[p.Out]=installedPatch{p.Out,p.SHA,1}
++ if tag,issue:=localCarRelease(entries);tag!="v2.0"||!strings.Contains(issue,p.Out){t.Fatal(tag,issue)}
++ entries[p.Out]=installedPatch{p.Out,strings.Repeat("0",64),p.Bytes}
++ if tag,_:=localCarRelease(entries);tag!=""{t.Fatal(tag)}
++}
++func TestPrivateCarLedger(t *testing.T){
++ ledger:=os.Getenv("VITAL_LEDGER");if ledger==""{t.Skip()}
++ raw,e:=os.ReadFile(ledger);if e!=nil{t.Fatal(e)}
++ dll,e:=os.ReadFile(os.Getenv("VITAL_LOADER"));if e!=nil{t.Fatal(e)}
++ root:=t.TempDir()
++ local(t,root,"mods/carswap.dll",string(dll))
++ local(t,root,"mods/carswap/logos-sauvegarde/liste.json",string(raw))
++ var all map[string]packageSignature
++ json.Unmarshal(bundledCarSignatures,&all)
++ for _,p:=range all["v2.0"].Patches{
++ local(t,root,"mods/carswap/"+p.Out,"")
++ if e:=os.Truncate(filepath.Join(root,"mods","carswap",p.Out),p.Bytes);e!=nil{t.Fatal(e)}
++ }
++ rows,_:=scan(root,nil)
++ if len(rows)!=1||rows[0].Installed!="v2.0"{t.Fatal(rows)}
++ for _,tag:=range []string{"v2.0","v2.1"}{
++ b:=&checkBudget{repo:map[string][]Release{carSwapRepo:{{Tag:tag}}},errors:map[string]error{},icons:map[string][]byte{carSwapRepo:nil}}
++ r:=checkRow(context.Background(),root,rows[0],nil,Settings{},b)
++ t.Log(r.Installed,r.Latest,r.Status)
++ if r.Installed!="v2.0"||r.Update!=(tag=="v2.1"){t.Fatal(r)}
++ }
++}
+diff -ru base243/checker.go v244/checker.go
+--- base243/checker.go	2026-12-25 15:08:02.000000000 -0500
++++ v244/checker.go	2026-12-26 00:27:50.806169407 -0500
+@@ -364,6 +364,16 @@
+ 		if r.Kind == "mod" && strings.EqualFold(r.Repo, carSwapRepo) && strings.EqualFold(path.Base(rel), "carswap.dll") {
+ 			r.LocalHash, _ = fileHash(f)
+ 			r.Fingerprint += carPackageFingerprint(root, r)
++ r.Installed="Unknown"
++ r.Meta=""
++ r.Evidence=""
++ if patches,err:=installedCarPatches(root,r);err==nil{
++ if tag,issue:=localCarRelease(patches);tag!=""&&issue==""{
++ r.Installed=tag
++ r.Meta=tag
++ r.Evidence="Installer patch hashes + installed file sizes match release"
++ }
++ }
+ 		}
+ 		all[key] = r
+ 	}
+diff -ru base243/update_notice.go v244/update_notice.go
+--- base243/update_notice.go	2026-12-25 15:08:02.000000000 -0500
++++ v244/update_notice.go	2026-12-26 00:27:50.793010342 -0500
+@@ -48,7 +48,7 @@
+ func carPackageFingerprint(root string, r Row) string {
+ 	patches, e := installedCarPatches(root, r)
+ 	if e != nil {
+-		return "|carswap:unverified"
++		return "|carswap-local-v2:unverified"
+ 	}
+ 	// JSON sorts map keys, making the signature independent of ledger order.
+ 	sig := make(map[string]string, len(patches))
+@@ -56,7 +56,7 @@
+ 		sig[name] = fmt.Sprintf("%s:%d", p.sha, p.size)
+ 	}
+ 	b, _ := json.Marshal(sig)
+-	return "|carswap:" + hash(b)
++	return "|carswap-local-v2:" + hash(b)
+ }
+ 
+ // A bounded asset request can fail even when the release feed itself works.
+diff -ru base243/utilities.go v244/utilities.go
+--- base243/utilities.go	2026-12-26 00:15:42.000000000 -0500
++++ v244/utilities.go	2026-12-26 00:27:50.789537313 -0500
+@@ -16,7 +16,7 @@
+ 	"time"
+ )
+ 
+-const version = "2.4.3"
++const version = "2.4.4"
+ 
+ type Asset struct {
+ 	Name, Digest string
