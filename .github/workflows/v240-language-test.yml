@@ -1,0 +1,39 @@
+name: VItal v2.4.0 test build
+on:
+  push:
+    branches: [v2.4.0-language-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Recover verified v2.3.7 source and overlay localization changes
+        run: |
+          curl --fail --location --silent --show-error 'https://github.com/properrrr/VItal/releases/download/v2.3.7/VItal-v2.3.7-source.zip' -o base.zip
+          echo 'f23b32c40d50a5fa1b71939dd1409f7283fe7a15c3db3eb07db313283d6abbec  base.zip' | sha256sum -c
+          mkdir -p build-source
+          unzip -q base.zip -d build-source
+          cp v240-test/* build-source/
+          cd build-source
+          gofmt -w *.go
+          python3 make_resources.py
+      - name: Test and compile
+        working-directory: build-source
+        run: |
+          go test -v ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c -o /tmp/vital-tests.exe
+          mkdir -p ../release
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o ../release/VItal-v2.4.0.exe .
+          (cd ../release && sha256sum VItal-v2.4.0.exe > VItal-v2.4.0.exe.sha256)
+          zip -q -9 ../release/VItal-v2.4.0-source.zip *
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VItal-v2.4.0-test
+          path: release/
+          if-no-files-found: error
