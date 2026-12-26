@@ -1,0 +1,199 @@
+diff -ru orig242/README.md next/README.md
+--- orig242/README.md	2026-12-25 20:55:07.000000000 -0500
++++ next/README.md	2026-12-26 00:14:53.253345693 -0500
+@@ -1,7 +1,11 @@
+-# VItal by Proper v2.4.2 — Mod Update Checker
++# VItal by Proper v2.4.3 — Mod Update Checker
+ 
+ A portable, standalone native Windows x64 mod update checker for GTA VI runner installations. No mod installation, mod auto-update or mod removal engine. **VItal never changes game or mod files.** VItal itself can be updated with permission. It runs as the current user, not as administrator.
+ 
++## v2.4.3 — Package matching
++
++Recognizes Windows paths in release ZIPs, includes the Real Car Logos v2.0 patch list and reads VISF-VISE-Port startup versions.
++
+ ## v2.4.2 — Installed version detection
+ 
+ VItal now scans eligible DLL and ASI data sections in overlapping chunks. This fixes missing version banners in large sections such as Homestead 0.4.1. Files over 64 MiB and ambiguous banners still return Unknown. No extra network requests are required.
+@@ -119,7 +123,7 @@
+ 
+ - The application checks its own public GitHub release feed every time it starts, independently of its mod scan. The header includes a manual **Check VItal updates** button. Only stable, numerically newer releases are considered.
+ - The official publisher is `properrrr/VItal`. A missing or unavailable release feed does not prevent normal mod checking.
+-- Publish a public GitHub release with tag `v2.4.2` and link the versioned executable asset `VItal-v2.4.2.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.2.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
++- Publish a public GitHub release with tag `v2.4.3` and link the versioned executable asset `VItal-v2.4.3.exe` (repeat the convention for every next release). The GitHub-provided SHA-256 asset digest is used when available. Attach the matching `VItal-v2.4.3.exe.sha256` file as a fallback. A bare hexadecimal SHA-256 digest or a standard sha256sum line for that EXE is accepted.
+ - When a verified newer release is found, VItal asks permission. If accepted, it downloads the versioned EXE into memory (up to 64 MiB), verifies its size and SHA-256 and checks that it is a Windows x64 GUI executable. It then stages the file next to the running application, starts a copy of the current executable as an update helper, closes VItal, replaces it, and relaunches the new version under its latest versioned filename (custom names are retained). It does not run an installer or require elevation. The previous EXE is temporarily preserved next to it with a unique .previous-...exe filename, then removed after successful GUI startup if its hash matches the updater helper. Matching backups from prior updates can also be cleaned up while their helper still exists; unverified backups are left alone. If replacement or immediate process launch fails, the helper attempts to restore the original. If the app folder is not writable, auto-update fails safely; use a writable folder or download manually.
+ - Only the fixed publisher's HTTPS GitHub release assets are eligible for automatic application updates. The app updater never treats a mod repository as a trusted VItal update source. A release without a valid asset/checksum offers its official release page instead. Checksums protect download integrity but are not an independent publisher signature; the program is unsigned.
+ - The update replaces the old executable with the latest versioned filename when the original uses the official VItal-vX.Y.Z.exe naming convention. Existing shortcuts pointing at an older filename may need updating. Custom filenames stay unchanged. A conflicting destination is never overwritten. Runner settings and cached mod mappings are kept in AppData. There is no automatic modification of game files.
+diff -ru orig242/app.manifest next/app.manifest
+--- orig242/app.manifest	2026-12-25 20:55:07.000000000 -0500
++++ next/app.manifest	2026-12-26 00:14:53.251241006 -0500
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+ <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+-  <assemblyIdentity version="2.4.2.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
++  <assemblyIdentity version="2.4.3.0" processorArchitecture="amd64" name="VItal.ModManager" type="win32"/>
+   <description>VItal Mod Manager</description>
+   <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*"/></dependentAssembly></dependency>
+   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
+diff -ru orig242/binary_version.go next/binary_version.go
+--- orig242/binary_version.go	2026-12-25 20:55:07.000000000 -0500
++++ next/binary_version.go	2026-12-26 00:14:57.728177721 -0500
+@@ -50,6 +50,9 @@
+ // search requires the installed mod's identity directly next to the version.
+ const bannerVersionPattern = `[vV]?[0-9]+(?:\.[0-9]+){1,3}(?:-[A-Za-z]+(?:[.-]?[0-9]+)?)?(?:\+[A-Za-z0-9.-]+)?`
+ 
++// The port logs the upstream framework first. Only the named port's startup
++// record identifies the installed port, even in concatenated Rust literals.
++var visfPort = regexp.MustCompile(`VISF [0-9]+\.[0-9]+\.[0-9]+ \(VISF-VISE-Port (` + bannerVersionPattern + `)\) loaded[,;]`)
+ var vibrantBanner = regexp.MustCompile(`(?i)^VIbrant\s+(` + bannerVersionPattern + `)(?:-vise)?\s+-\s+Emergency Lighting Enhancement by Proper(?:\s+-\s+.*)?$`)
+ 
+ type textRun struct {
+@@ -157,6 +160,13 @@
+ 	fullLiteral := regexp.MustCompile(`(?i)^\s*(?:` + strings.Join(parts, "|") + `)[\s:=-]+(?:(?:version|ver)\s*[:=]?\s*)?(` + bannerVersionPattern + `)[ \t]*(?:[(:\[])?[ \t]*$`)
+ 	for block := range blocks {
+ 		data := block.data
++ if strings.EqualFold(path.Base(rel),"visf.dll") {
++ matches:=visfPort.FindAllSubmatch(data,33)
++ for _,m:=range matches {
++ add(string(m[1]))
++ }
++ if len(matches)>32 {return ""}
++ }
+ 		for i := 0; i+3 < len(data); i++ {
+ 			n := int(data[i])
+ 			if n < 8 || n > 127 || i+1+n+2 > len(data) {
+@@ -196,7 +206,8 @@
+ 					return
+ 				}
+ 			}
+-			if m := generic.FindStringSubmatch(s); len(m) > 0 {
++			if strings.EqualFold(path.Base(rel),"visf.dll") && visfPort.MatchString(s){return}
++ if m := generic.FindStringSubmatch(s); len(m) > 0 {
+ 				add(m[1])
+ 			}
+ 			// Some builds store their name and version as adjacent NUL-terminated
+diff -ru orig242/binary_version_test.go next/binary_version_test.go
+--- orig242/binary_version_test.go	2026-12-25 20:55:07.000000000 -0500
++++ next/binary_version_test.go	2026-12-26 00:14:53.314726752 -0500
+@@ -62,6 +62,7 @@
+ func TestRealModBinaryFixtures(t *testing.T) {
+ 	for _, c := range []struct{ env, rel, repo, ver string }{
+ 		{"VITAL_VIBRANT_FIXTURE", "plugins/VIbrant.asi", "properrrr/VIbrant", "0.15.8-rp115"},
++{"VITAL_VISF_FIXTURE", "mods/visf.dll", "", "1.2.0"},
+ 		{"VITAL_HOMESTEAD_041_FIXTURE", "mods/homestead.dll", "", "0.4.1"},
+ 		{"VITAL_HOMESTEAD_FIXTURE", "mods/homestead.dll", "", "0.2.0-rc.24"},
+ 		{"VITAL_STANCE_FIXTURE", "plugins/vi-stance.asi", "", "0.8.8-proper.4"},
+@@ -160,3 +161,11 @@
+ 		t.Fatal("truncated section")
+ 	}
+ }
++
++func TestPortStartup(t *testing.T){
++ a:="VISF 0.1.25 (VISF-VISE-Port 1.2.0) loaded;"
++ b:="VISF 0.1.25 (VISF-VISE-Port 1.3.0) loaded;"
++ for _,c:=range []struct{raw,want string}{{a,"1.2.0"},{a+a,"1.2.0"},{a+b,""},{"VISF-VISE-Port 1.2.0",""}}{
++ if got:=bannerFromSections([][]byte{[]byte(c.raw+"\x00")},"mods/visf.dll","");got!=c.want{t.Fatalf("%q got %q",c.raw,got)}
++ }
++}
+diff -ru orig242/carswap-release-signatures.json next/carswap-release-signatures.json
+--- orig242/carswap-release-signatures.json	2026-12-25 15:08:02.000000000 -0500
++++ next/carswap-release-signatures.json	2026-12-26 00:14:53.305457133 -0500
+@@ -1 +1 @@
+-{"v1.8":{"asset":"Vrais-Logos-Voitures-1.8.zip","size":328522924,"digest":"sha256:bec85ad9b2cb26711a5217d15bf0a62e02d60a753b9940e4abea0d42a0497118","patches":[{"out":"marques_ambulance.carpatch","bytes":13454704,"sha":"a75a899f8a3617f15f4e405523e14d8f3826a566d88539c2983c2ce414e92430"},{"out":"marques_bus.carpatch","bytes":11010736,"sha":"161e9282a10cd27e2a06d7274c5b2b0cd5bbc0d76b1295d425172259d8761a52"},{"out":"marques_classic.carpatch","bytes":164748264,"sha":"d22e1084565a36e833c6ee19317ed5042410c7df8e6297687783922d2c5fe4ba"},{"out":"marques_compact.carpatch","bytes":29348000,"sha":"45a1fe564e1193e8cd035850c09d744c4e0a131cdbef4bf78a392d23fd535102"},{"out":"marques_convertible.carpatch","bytes":38917888,"sha":"683d4b78d36c1b279dc17d6d3065dd1130f2a11efefd9f05aa82ca2b6c0c089c"},{"out":"marques_coupe.carpatch","bytes":140904592,"sha":"b624c29e3307c7462a12bf9c62ba15207ad46f8df2e9e5dec21ce9c416b67372"},{"out":"marques_custom.carpatch","bytes":44460768,"sha":"4329cab8f71971d53249aaa8020d529c329eb136511f4586c58415f6ffc9c2c5"},{"out":"marques_electric.carpatch","bytes":27061216,"sha":"ce09debe829f53d12ccc6e685afdb80f215de2dd70d30928393f86bcac8bd731"},{"out":"marques_fiches.carpatch","bytes":50085976,"sha":"9487e43161ef1bb66171baa4ca90929200fe68623935d6c4686bcc5a09f00eaf"},{"out":"marques_hyper.carpatch","bytes":54218304,"sha":"4a8b76c7b9ef5f62d0bd46b0428c00f6109926f028119dfbb40bb8465ea57f6a"},{"out":"logos_planches.carpatch","bytes":36444608,"sha":"433b7f9882664232b4d62f3e2b877b20cec89d890779fabae81cdfe3023fb641"},{"out":"logos_stickers_0.carpatch","bytes":34976192,"sha":"7c5c538b1864a15520b57009348d63e08d2b91f2644c9e6b96e9a151fddff10c"},{"out":"logos_stickers_1.carpatch","bytes":33354432,"sha":"9a2433a0e598dae9dc4af3b413279697ae33928069bf884257669aa113a1087f"},{"out":"marques_luxury.carpatch","bytes":60535808,"sha":"98304a75cd7b172944d24871ce49f27769f074e1e80842e0640e8c72453f0533"},{"out":"marques_military.carpatch","bytes":21521696,"sha":"6bca8f8388e2b4b99cbf120bc0209f13349825a05ba271685a528aedc8f78f0a"},{"out":"addons_modele.carpatch","bytes":191812720,"sha":"f01dabbdd1c24b8d8afe52c5ada1e2f57d1d7e04a5838288cb403e1aaee76963"},{"out":"marques_motorbikes.carpatch","bytes":582984,"sha":"d391dfca46585db9ada2879c7b4d4a497d40c88beb1b220e6486800d437f4d7a"},{"out":"marques_muscle.carpatch","bytes":281065280,"sha":"19408c4ae2fa1d11dde1fd301975ecc95929bd1bbf8045dee204e3a83b7151c3"},{"out":"noms_american.carpatch","bytes":2989360,"sha":"185e11bcf3e2517396ba9d50783bcaf0eb4ab592e920254c25a6be348effeae0"},{"out":"noms_brazilian.carpatch","bytes":3216880,"sha":"d5ff420e8e4f0bd0fc8ddc5a4378eff5ab56c73508e86a5d13da208158435f3e"},{"out":"noms_chinesesimp.carpatch","bytes":3157424,"sha":"c087a3a9776b7ef67ce3ab32b874782bfe5f656ab4ad1c4dbc0bb5150d9652dd"},{"out":"noms_chinesetrad.carpatch","bytes":3200128,"sha":"2de47cfa8c615dc94dc5ec57e8197bdb13ea63762230d94efe0cf7a4fa7ebdc8"},{"out":"noms_french.carpatch","bytes":3418512,"sha":"6fe2b375666ad02f031c4d0a8dbc61b6814634db55c3bbbdbc80cef817cf41ab"},{"out":"noms_german.carpatch","bytes":3425088,"sha":"37d766a08051fed7cc18f810230e57317848aa3d49e96b6cfdd50c8ce548406a"},{"out":"noms_italian.carpatch","bytes":3313408,"sha":"e372a429042eb4d3029a4ee45d139c98458f7b11d567cbbc74f6b8bf7a1eec59"},{"out":"noms_japanese.carpatch","bytes":3654416,"sha":"25c09a3c6e1ebc4c1da038d1dce9d48c0a95ef6f13e0e4e2f6f5b47b613d8a45"},{"out":"noms_korean.carpatch","bytes":3515296,"sha":"6d3cb5b9b270346285e5d5c179f0340fa19580133b564f86bfffe9ff99bc2f3a"},{"out":"noms_mexican.carpatch","bytes":3247408,"sha":"8b2e3d7d21650cc5ac578c50b0159105ab94918b4e96a487e26de046e4c320d1"},{"out":"noms_polish.carpatch","bytes":3387776,"sha":"1c5d7566a1443b94a86f3769bf812b4c99125c59cff978445dd45631a89efdfb"},{"out":"noms_russian.carpatch","bytes":3910992,"sha":"cfcbf63a2c8c8eae26f49230f7a2b97d934b6f4d88f593844b71feaa0bf0c9a6"},{"out":"noms_spanish.carpatch","bytes":3332576,"sha":"b8323b80d38c39ea5ffc118243e9850d147adea9f87bf6f634f4cda160d27b41"},{"out":"marques_off-road.carpatch","bytes":76479280,"sha":"b281f14521617279b16199d9a977a8aa72d5232e8da57e603aa4aee6df802f90"},{"out":"marques_pickup.carpatch","bytes":362226376,"sha":"119ac84a3b3fe559451f99024cd7a8688b17b10cbb439a858b927626bdf99ee9"},{"out":"marques_sedan.carpatch","bytes":433995744,"sha":"83b6e455f8b8201a938ee4aeb166b4d475dab36a2734a0fdb7315ddcd0426c4d"},{"out":"marques_sport-classic.carpatch","bytes":86980904,"sha":"a125324971fcd94c3bf3c0aef4e39e56c7ffe9ea4d97679ec16eabceb456dbe4"},{"out":"marques_super.carpatch","bytes":46141584,"sha":"4702654eb73f240f147baa79541bad925deb7c291a68855ae1a36e084a8b416d"},{"out":"marques_suv.carpatch","bytes":337927520,"sha":"998c9c5ed38a1dc88929552b2f4764189858189322be9cbedad30eba67c7ed20"},{"out":"marques_trucks.carpatch","bytes":104973840,"sha":"a704385b4e113df634e0d77d2258f51a963afd2422a3cc4a4d3d319423ea4c17"},{"out":"marques_vans.carpatch","bytes":131986136,"sha":"5b1a3a80699189bec4b896d79b9e7ca3996ec5a50517e0cf34932c8f12ddf5fa"}]},"v1.7":{"asset":"Vrais-Logos-Voitures-1.7.zip","size":318848170,"digest":"sha256:d86df184e6d18bbd22597e15004a0dc45fa37bb9a78a99ba6da1ff7c11080402","patches":[{"out":"marques_ambulance.carpatch","bytes":13454704,"sha":"a75a899f8a3617f15f4e405523e14d8f3826a566d88539c2983c2ce414e92430"},{"out":"marques_bus.carpatch","bytes":11010736,"sha":"161e9282a10cd27e2a06d7274c5b2b0cd5bbc0d76b1295d425172259d8761a52"},{"out":"marques_classic.carpatch","bytes":164748264,"sha":"d22e1084565a36e833c6ee19317ed5042410c7df8e6297687783922d2c5fe4ba"},{"out":"marques_compact.carpatch","bytes":29348000,"sha":"45a1fe564e1193e8cd035850c09d744c4e0a131cdbef4bf78a392d23fd535102"},{"out":"marques_convertible.carpatch","bytes":38917888,"sha":"683d4b78d36c1b279dc17d6d3065dd1130f2a11efefd9f05aa82ca2b6c0c089c"},{"out":"marques_coupe.carpatch","bytes":140904592,"sha":"b624c29e3307c7462a12bf9c62ba15207ad46f8df2e9e5dec21ce9c416b67372"},{"out":"marques_custom.carpatch","bytes":44460768,"sha":"4329cab8f71971d53249aaa8020d529c329eb136511f4586c58415f6ffc9c2c5"},{"out":"marques_electric.carpatch","bytes":27061216,"sha":"ce09debe829f53d12ccc6e685afdb80f215de2dd70d30928393f86bcac8bd731"},{"out":"marques_fiches.carpatch","bytes":29524184,"sha":"91b164fef9b251aa3e5a32fe19ff52897a9432552b2a6db6f0fdddd1e2198c27"},{"out":"marques_hyper.carpatch","bytes":54218304,"sha":"4a8b76c7b9ef5f62d0bd46b0428c00f6109926f028119dfbb40bb8465ea57f6a"},{"out":"logos_planches.carpatch","bytes":36046272,"sha":"9b928d76fa3c321c79c78d9ec15a476a399419e1e2d0d2432fd51f1fe4afe4f7"},{"out":"logos_stickers_0.carpatch","bytes":24709344,"sha":"d2ff17d9a36e6346881cae842acc6039f511adc90281a2b75eb37f18a2ee41d3"},{"out":"logos_stickers_1.carpatch","bytes":24583552,"sha":"7a97e4e99fdda0f3ba76d72549bc9d8f34e6273385d477d65d9419a27b856a6f"},{"out":"marques_luxury.carpatch","bytes":60535808,"sha":"98304a75cd7b172944d24871ce49f27769f074e1e80842e0640e8c72453f0533"},{"out":"marques_military.carpatch","bytes":21521696,"sha":"6bca8f8388e2b4b99cbf120bc0209f13349825a05ba271685a528aedc8f78f0a"},{"out":"addons_modele.carpatch","bytes":191812720,"sha":"f01dabbdd1c24b8d8afe52c5ada1e2f57d1d7e04a5838288cb403e1aaee76963"},{"out":"marques_motorbikes.carpatch","bytes":582984,"sha":"d391dfca46585db9ada2879c7b4d4a497d40c88beb1b220e6486800d437f4d7a"},{"out":"marques_muscle.carpatch","bytes":281065280,"sha":"19408c4ae2fa1d11dde1fd301975ecc95929bd1bbf8045dee204e3a83b7151c3"},{"out":"noms_american.carpatch","bytes":2989296,"sha":"886b4ab7db21f62e106dacb2e8e02e9d6b72c44d565bbf7578777536d6b3986d"},{"out":"noms_brazilian.carpatch","bytes":3216848,"sha":"b8cbb659ff8bdd26235b70ae1713f3804b74eb168a01cf0aeebb594edfb2fb20"},{"out":"noms_chinesesimp.carpatch","bytes":3157376,"sha":"a47afd35fd829c7c1599549231651cd6e7a10bfc2cf7d722befe5bde0abe377e"},{"out":"noms_chinesetrad.carpatch","bytes":3200080,"sha":"0c14595f036beccaf4c797178f88c87240887e2d03b00187a46edb8a4d172ada"},{"out":"noms_french.carpatch","bytes":3418464,"sha":"ebe835622ea55ec69a7e37b8474362023aac645f86cfa953bbc88ffebcd0b09a"},{"out":"noms_german.carpatch","bytes":3425024,"sha":"6bd1bd187baf582340850600caf7365b44c34019c61484ed04224fb61e3e0497"},{"out":"noms_italian.carpatch","bytes":3313312,"sha":"bc69de56c75cc0657fad34930aea5779e6796f3c0173400f5c3bddfe929b32cc"},{"out":"noms_japanese.carpatch","bytes":3654384,"sha":"a5d4cea10845ecd0a6357edb8c7120c4f9546fc2c1bb4b6093a0e36d0ba99333"},{"out":"noms_korean.carpatch","bytes":3515200,"sha":"035c75c9c41d3aa7cc3f6316151fd70f2fa0221240db421d443e1bfbbba92806"},{"out":"noms_mexican.carpatch","bytes":3247344,"sha":"53df4e5f3ad96d27208ddd093c7f8b6ced4cb6c0a8bd37c7c703413b8e2563ae"},{"out":"noms_polish.carpatch","bytes":3387728,"sha":"5310fa5582c4e95188064f7680b834230d2eb816c053e57f35d4fb0ce1126446"},{"out":"noms_russian.carpatch","bytes":3910944,"sha":"0f9713607c87e68e3f19abb6e2f866e2bc4abf9c622fa84bba33b4520e60bdb9"},{"out":"noms_spanish.carpatch","bytes":3332512,"sha":"fd63f3c1decbcc4556045313920c31002d50790eff4884956b701c3d9c7953fd"},{"out":"marques_off-road.carpatch","bytes":76479280,"sha":"b281f14521617279b16199d9a977a8aa72d5232e8da57e603aa4aee6df802f90"},{"out":"marques_pickup.carpatch","bytes":362226376,"sha":"119ac84a3b3fe559451f99024cd7a8688b17b10cbb439a858b927626bdf99ee9"},{"out":"marques_sedan.carpatch","bytes":433995744,"sha":"83b6e455f8b8201a938ee4aeb166b4d475dab36a2734a0fdb7315ddcd0426c4d"},{"out":"marques_sport-classic.carpatch","bytes":86980904,"sha":"a125324971fcd94c3bf3c0aef4e39e56c7ffe9ea4d97679ec16eabceb456dbe4"},{"out":"marques_super.carpatch","bytes":46141584,"sha":"4702654eb73f240f147baa79541bad925deb7c291a68855ae1a36e084a8b416d"},{"out":"marques_suv.carpatch","bytes":337927520,"sha":"998c9c5ed38a1dc88929552b2f4764189858189322be9cbedad30eba67c7ed20"},{"out":"marques_trucks.carpatch","bytes":104973840,"sha":"a704385b4e113df634e0d77d2258f51a963afd2422a3cc4a4d3d319423ea4c17"},{"out":"marques_vans.carpatch","bytes":131986136,"sha":"5b1a3a80699189bec4b896d79b9e7ca3996ec5a50517e0cf34932c8f12ddf5fa"}]}}
+\ No newline at end of file
++{"v1.8":{"asset":"Vrais-Logos-Voitures-1.8.zip","size":328522924,"digest":"sha256:bec85ad9b2cb26711a5217d15bf0a62e02d60a753b9940e4abea0d42a0497118","patches":[{"out":"marques_ambulance.carpatch","bytes":13454704,"sha":"a75a899f8a3617f15f4e405523e14d8f3826a566d88539c2983c2ce414e92430"},{"out":"marques_bus.carpatch","bytes":11010736,"sha":"161e9282a10cd27e2a06d7274c5b2b0cd5bbc0d76b1295d425172259d8761a52"},{"out":"marques_classic.carpatch","bytes":164748264,"sha":"d22e1084565a36e833c6ee19317ed5042410c7df8e6297687783922d2c5fe4ba"},{"out":"marques_compact.carpatch","bytes":29348000,"sha":"45a1fe564e1193e8cd035850c09d744c4e0a131cdbef4bf78a392d23fd535102"},{"out":"marques_convertible.carpatch","bytes":38917888,"sha":"683d4b78d36c1b279dc17d6d3065dd1130f2a11efefd9f05aa82ca2b6c0c089c"},{"out":"marques_coupe.carpatch","bytes":140904592,"sha":"b624c29e3307c7462a12bf9c62ba15207ad46f8df2e9e5dec21ce9c416b67372"},{"out":"marques_custom.carpatch","bytes":44460768,"sha":"4329cab8f71971d53249aaa8020d529c329eb136511f4586c58415f6ffc9c2c5"},{"out":"marques_electric.carpatch","bytes":27061216,"sha":"ce09debe829f53d12ccc6e685afdb80f215de2dd70d30928393f86bcac8bd731"},{"out":"marques_fiches.carpatch","bytes":50085976,"sha":"9487e43161ef1bb66171baa4ca90929200fe68623935d6c4686bcc5a09f00eaf"},{"out":"marques_hyper.carpatch","bytes":54218304,"sha":"4a8b76c7b9ef5f62d0bd46b0428c00f6109926f028119dfbb40bb8465ea57f6a"},{"out":"logos_planches.carpatch","bytes":36444608,"sha":"433b7f9882664232b4d62f3e2b877b20cec89d890779fabae81cdfe3023fb641"},{"out":"logos_stickers_0.carpatch","bytes":34976192,"sha":"7c5c538b1864a15520b57009348d63e08d2b91f2644c9e6b96e9a151fddff10c"},{"out":"logos_stickers_1.carpatch","bytes":33354432,"sha":"9a2433a0e598dae9dc4af3b413279697ae33928069bf884257669aa113a1087f"},{"out":"marques_luxury.carpatch","bytes":60535808,"sha":"98304a75cd7b172944d24871ce49f27769f074e1e80842e0640e8c72453f0533"},{"out":"marques_military.carpatch","bytes":21521696,"sha":"6bca8f8388e2b4b99cbf120bc0209f13349825a05ba271685a528aedc8f78f0a"},{"out":"addons_modele.carpatch","bytes":191812720,"sha":"f01dabbdd1c24b8d8afe52c5ada1e2f57d1d7e04a5838288cb403e1aaee76963"},{"out":"marques_motorbikes.carpatch","bytes":582984,"sha":"d391dfca46585db9ada2879c7b4d4a497d40c88beb1b220e6486800d437f4d7a"},{"out":"marques_muscle.carpatch","bytes":281065280,"sha":"19408c4ae2fa1d11dde1fd301975ecc95929bd1bbf8045dee204e3a83b7151c3"},{"out":"noms_american.carpatch","bytes":2989360,"sha":"185e11bcf3e2517396ba9d50783bcaf0eb4ab592e920254c25a6be348effeae0"},{"out":"noms_brazilian.carpatch","bytes":3216880,"sha":"d5ff420e8e4f0bd0fc8ddc5a4378eff5ab56c73508e86a5d13da208158435f3e"},{"out":"noms_chinesesimp.carpatch","bytes":3157424,"sha":"c087a3a9776b7ef67ce3ab32b874782bfe5f656ab4ad1c4dbc0bb5150d9652dd"},{"out":"noms_chinesetrad.carpatch","bytes":3200128,"sha":"2de47cfa8c615dc94dc5ec57e8197bdb13ea63762230d94efe0cf7a4fa7ebdc8"},{"out":"noms_french.carpatch","bytes":3418512,"sha":"6fe2b375666ad02f031c4d0a8dbc61b6814634db55c3bbbdbc80cef817cf41ab"},{"out":"noms_german.carpatch","bytes":3425088,"sha":"37d766a08051fed7cc18f810230e57317848aa3d49e96b6cfdd50c8ce548406a"},{"out":"noms_italian.carpatch","bytes":3313408,"sha":"e372a429042eb4d3029a4ee45d139c98458f7b11d567cbbc74f6b8bf7a1eec59"},{"out":"noms_japanese.carpatch","bytes":3654416,"sha":"25c09a3c6e1ebc4c1da038d1dce9d48c0a95ef6f13e0e4e2f6f5b47b613d8a45"},{"out":"noms_korean.carpatch","bytes":3515296,"sha":"6d3cb5b9b270346285e5d5c179f0340fa19580133b564f86bfffe9ff99bc2f3a"},{"out":"noms_mexican.carpatch","bytes":3247408,"sha":"8b2e3d7d21650cc5ac578c50b0159105ab94918b4e96a487e26de046e4c320d1"},{"out":"noms_polish.carpatch","bytes":3387776,"sha":"1c5d7566a1443b94a86f3769bf812b4c99125c59cff978445dd45631a89efdfb"},{"out":"noms_russian.carpatch","bytes":3910992,"sha":"cfcbf63a2c8c8eae26f49230f7a2b97d934b6f4d88f593844b71feaa0bf0c9a6"},{"out":"noms_spanish.carpatch","bytes":3332576,"sha":"b8323b80d38c39ea5ffc118243e9850d147adea9f87bf6f634f4cda160d27b41"},{"out":"marques_off-road.carpatch","bytes":76479280,"sha":"b281f14521617279b16199d9a977a8aa72d5232e8da57e603aa4aee6df802f90"},{"out":"marques_pickup.carpatch","bytes":362226376,"sha":"119ac84a3b3fe559451f99024cd7a8688b17b10cbb439a858b927626bdf99ee9"},{"out":"marques_sedan.carpatch","bytes":433995744,"sha":"83b6e455f8b8201a938ee4aeb166b4d475dab36a2734a0fdb7315ddcd0426c4d"},{"out":"marques_sport-classic.carpatch","bytes":86980904,"sha":"a125324971fcd94c3bf3c0aef4e39e56c7ffe9ea4d97679ec16eabceb456dbe4"},{"out":"marques_super.carpatch","bytes":46141584,"sha":"4702654eb73f240f147baa79541bad925deb7c291a68855ae1a36e084a8b416d"},{"out":"marques_suv.carpatch","bytes":337927520,"sha":"998c9c5ed38a1dc88929552b2f4764189858189322be9cbedad30eba67c7ed20"},{"out":"marques_trucks.carpatch","bytes":104973840,"sha":"a704385b4e113df634e0d77d2258f51a963afd2422a3cc4a4d3d319423ea4c17"},{"out":"marques_vans.carpatch","bytes":131986136,"sha":"5b1a3a80699189bec4b896d79b9e7ca3996ec5a50517e0cf34932c8f12ddf5fa"}]},"v1.7":{"asset":"Vrais-Logos-Voitures-1.7.zip","size":318848170,"digest":"sha256:d86df184e6d18bbd22597e15004a0dc45fa37bb9a78a99ba6da1ff7c11080402","patches":[{"out":"marques_ambulance.carpatch","bytes":13454704,"sha":"a75a899f8a3617f15f4e405523e14d8f3826a566d88539c2983c2ce414e92430"},{"out":"marques_bus.carpatch","bytes":11010736,"sha":"161e9282a10cd27e2a06d7274c5b2b0cd5bbc0d76b1295d425172259d8761a52"},{"out":"marques_classic.carpatch","bytes":164748264,"sha":"d22e1084565a36e833c6ee19317ed5042410c7df8e6297687783922d2c5fe4ba"},{"out":"marques_compact.carpatch","bytes":29348000,"sha":"45a1fe564e1193e8cd035850c09d744c4e0a131cdbef4bf78a392d23fd535102"},{"out":"marques_convertible.carpatch","bytes":38917888,"sha":"683d4b78d36c1b279dc17d6d3065dd1130f2a11efefd9f05aa82ca2b6c0c089c"},{"out":"marques_coupe.carpatch","bytes":140904592,"sha":"b624c29e3307c7462a12bf9c62ba15207ad46f8df2e9e5dec21ce9c416b67372"},{"out":"marques_custom.carpatch","bytes":44460768,"sha":"4329cab8f71971d53249aaa8020d529c329eb136511f4586c58415f6ffc9c2c5"},{"out":"marques_electric.carpatch","bytes":27061216,"sha":"ce09debe829f53d12ccc6e685afdb80f215de2dd70d30928393f86bcac8bd731"},{"out":"marques_fiches.carpatch","bytes":29524184,"sha":"91b164fef9b251aa3e5a32fe19ff52897a9432552b2a6db6f0fdddd1e2198c27"},{"out":"marques_hyper.carpatch","bytes":54218304,"sha":"4a8b76c7b9ef5f62d0bd46b0428c00f6109926f028119dfbb40bb8465ea57f6a"},{"out":"logos_planches.carpatch","bytes":36046272,"sha":"9b928d76fa3c321c79c78d9ec15a476a399419e1e2d0d2432fd51f1fe4afe4f7"},{"out":"logos_stickers_0.carpatch","bytes":24709344,"sha":"d2ff17d9a36e6346881cae842acc6039f511adc90281a2b75eb37f18a2ee41d3"},{"out":"logos_stickers_1.carpatch","bytes":24583552,"sha":"7a97e4e99fdda0f3ba76d72549bc9d8f34e6273385d477d65d9419a27b856a6f"},{"out":"marques_luxury.carpatch","bytes":60535808,"sha":"98304a75cd7b172944d24871ce49f27769f074e1e80842e0640e8c72453f0533"},{"out":"marques_military.carpatch","bytes":21521696,"sha":"6bca8f8388e2b4b99cbf120bc0209f13349825a05ba271685a528aedc8f78f0a"},{"out":"addons_modele.carpatch","bytes":191812720,"sha":"f01dabbdd1c24b8d8afe52c5ada1e2f57d1d7e04a5838288cb403e1aaee76963"},{"out":"marques_motorbikes.carpatch","bytes":582984,"sha":"d391dfca46585db9ada2879c7b4d4a497d40c88beb1b220e6486800d437f4d7a"},{"out":"marques_muscle.carpatch","bytes":281065280,"sha":"19408c4ae2fa1d11dde1fd301975ecc95929bd1bbf8045dee204e3a83b7151c3"},{"out":"noms_american.carpatch","bytes":2989296,"sha":"886b4ab7db21f62e106dacb2e8e02e9d6b72c44d565bbf7578777536d6b3986d"},{"out":"noms_brazilian.carpatch","bytes":3216848,"sha":"b8cbb659ff8bdd26235b70ae1713f3804b74eb168a01cf0aeebb594edfb2fb20"},{"out":"noms_chinesesimp.carpatch","bytes":3157376,"sha":"a47afd35fd829c7c1599549231651cd6e7a10bfc2cf7d722befe5bde0abe377e"},{"out":"noms_chinesetrad.carpatch","bytes":3200080,"sha":"0c14595f036beccaf4c797178f88c87240887e2d03b00187a46edb8a4d172ada"},{"out":"noms_french.carpatch","bytes":3418464,"sha":"ebe835622ea55ec69a7e37b8474362023aac645f86cfa953bbc88ffebcd0b09a"},{"out":"noms_german.carpatch","bytes":3425024,"sha":"6bd1bd187baf582340850600caf7365b44c34019c61484ed04224fb61e3e0497"},{"out":"noms_italian.carpatch","bytes":3313312,"sha":"bc69de56c75cc0657fad34930aea5779e6796f3c0173400f5c3bddfe929b32cc"},{"out":"noms_japanese.carpatch","bytes":3654384,"sha":"a5d4cea10845ecd0a6357edb8c7120c4f9546fc2c1bb4b6093a0e36d0ba99333"},{"out":"noms_korean.carpatch","bytes":3515200,"sha":"035c75c9c41d3aa7cc3f6316151fd70f2fa0221240db421d443e1bfbbba92806"},{"out":"noms_mexican.carpatch","bytes":3247344,"sha":"53df4e5f3ad96d27208ddd093c7f8b6ced4cb6c0a8bd37c7c703413b8e2563ae"},{"out":"noms_polish.carpatch","bytes":3387728,"sha":"5310fa5582c4e95188064f7680b834230d2eb816c053e57f35d4fb0ce1126446"},{"out":"noms_russian.carpatch","bytes":3910944,"sha":"0f9713607c87e68e3f19abb6e2f866e2bc4abf9c622fa84bba33b4520e60bdb9"},{"out":"noms_spanish.carpatch","bytes":3332512,"sha":"fd63f3c1decbcc4556045313920c31002d50790eff4884956b701c3d9c7953fd"},{"out":"marques_off-road.carpatch","bytes":76479280,"sha":"b281f14521617279b16199d9a977a8aa72d5232e8da57e603aa4aee6df802f90"},{"out":"marques_pickup.carpatch","bytes":362226376,"sha":"119ac84a3b3fe559451f99024cd7a8688b17b10cbb439a858b927626bdf99ee9"},{"out":"marques_sedan.carpatch","bytes":433995744,"sha":"83b6e455f8b8201a938ee4aeb166b4d475dab36a2734a0fdb7315ddcd0426c4d"},{"out":"marques_sport-classic.carpatch","bytes":86980904,"sha":"a125324971fcd94c3bf3c0aef4e39e56c7ffe9ea4d97679ec16eabceb456dbe4"},{"out":"marques_super.carpatch","bytes":46141584,"sha":"4702654eb73f240f147baa79541bad925deb7c291a68855ae1a36e084a8b416d"},{"out":"marques_suv.carpatch","bytes":337927520,"sha":"998c9c5ed38a1dc88929552b2f4764189858189322be9cbedad30eba67c7ed20"},{"out":"marques_trucks.carpatch","bytes":104973840,"sha":"a704385b4e113df634e0d77d2258f51a963afd2422a3cc4a4d3d319423ea4c17"},{"out":"marques_vans.carpatch","bytes":131986136,"sha":"5b1a3a80699189bec4b896d79b9e7ca3996ec5a50517e0cf34932c8f12ddf5fa"}]},"v2.0":{"asset":"Vrais-Logos-Voitures-2.0.zip","size":299319229,"digest":"sha256:a4709807c72d40d0a6c7869ec70d026c8a0c69a82642f2898b6ecb57c3113907","patches":[{"out":"marques_ambulance.carpatch","bytes":13454704,"sha":"a75a899f8a3617f15f4e405523e14d8f3826a566d88539c2983c2ce414e92430"},{"out":"marques_bus.carpatch","bytes":30215696,"sha":"2e00205cd846a4101029e1f31edd76ddef354e532f89cabace583e5a837948df"},{"out":"marques_classic.carpatch","bytes":165398168,"sha":"91c4ab679eee81a212c45b8e504eb9b112bf9545c6c24941bb650f581473294e"},{"out":"marques_compact.carpatch","bytes":30091408,"sha":"3db642c718ce54b893d8f417d78cdc7602164f6ba4e56436e1ecef9051793653"},{"out":"marques_convertible.carpatch","bytes":38861968,"sha":"93c584046a4a1bb3721725e2b04101247813b0323f056fcd95df5387fa6a4783"},{"out":"marques_coupe.carpatch","bytes":140983304,"sha":"1492fbc2d8494e7717472bb841c28302adfb02218c7227d26b3ee8132beb3f7f"},{"out":"marques_custom.carpatch","bytes":43239208,"sha":"b59b2eb0b43a88a50d5d954a094f9370f1866783502d5adb6f3a51d6a4dbb6cd"},{"out":"marques_electric.carpatch","bytes":27064256,"sha":"3b8ec18ea28972629775ddb108b087ca0ef009dd69a2c95a0e79a17419810629"},{"out":"marques_fiches.carpatch","bytes":47103880,"sha":"8575b076e46e7d53234486e4fe0f0ae9e69835f0d69998199b562fd1f4ed8761"},{"out":"marques_hyper.carpatch","bytes":54341856,"sha":"df5ae4264c9adfc8b41facf56b3c4f15f03e4a7bcacb7204cf66e229263d038f"},{"out":"logos_planches.carpatch","bytes":37299488,"sha":"5cdca48df275567d39294e33d6ab8b38766bab03d61ac04dbe66b54c76c5c05c"},{"out":"logos_stickers_0.carpatch","bytes":35016160,"sha":"ec64f57761e86dee63bd29229a4433faa6ca711d9f2e9765d6f36fcc5c77b24b"},{"out":"logos_stickers_1.carpatch","bytes":33574624,"sha":"fa74167043a01f0fec31fa99bab200ffcba7c4754b445887c0db6575c0bc0617"},{"out":"marques_luxury.carpatch","bytes":60535808,"sha":"98304a75cd7b172944d24871ce49f27769f074e1e80842e0640e8c72453f0533"},{"out":"marques_military.carpatch","bytes":21521696,"sha":"6bca8f8388e2b4b99cbf120bc0209f13349825a05ba271685a528aedc8f78f0a"},{"out":"addons_modele.carpatch","bytes":191721624,"sha":"4f18658cd89e78a70f98ac3a51e50b6d5a4ffe267c896c56b263f51b8348c94d"},{"out":"marques_motorbikes.carpatch","bytes":582984,"sha":"d391dfca46585db9ada2879c7b4d4a497d40c88beb1b220e6486800d437f4d7a"},{"out":"marques_muscle.carpatch","bytes":281177864,"sha":"49aa3d21478d969403fee7e1ae310f2cfd74b4d460b0300009b818e637e3c152"},{"out":"noms_american.carpatch","bytes":3028256,"sha":"fd4de08e53c6e95f410eaaf748c876857161dc024eb6c1ac915d34a54d24d460"},{"out":"noms_brazilian.carpatch","bytes":3352720,"sha":"ed65f2d423d29ad1ddcddc702ed01c30cda3442bd07dd1e9c732241ed54ec240"},{"out":"noms_chinesesimp.carpatch","bytes":3189728,"sha":"f5a5573fa84ab0c6582a77298034998e43b54dd2923e127bb32988820461f399"},{"out":"noms_chinesetrad.carpatch","bytes":3248528,"sha":"fe23eff4003c16e1dfc192c92af8e90b8fc970b88d0e2431ab5b2d6fd0c4ef64"},{"out":"noms_french.carpatch","bytes":3633264,"sha":"6e22e2252d3698bb1225a73e349c3628570148b87fa1137024675c1eb5c5c712"},{"out":"noms_german.carpatch","bytes":3617392,"sha":"6c00e45d1e8157cdb7ba8ba566e00d2f8956550d46ff0f51a3d1f695fd8fd535"},{"out":"noms_italian.carpatch","bytes":3482064,"sha":"5340104d22cba73e3c4604f63e44effec74761e39ac8479162dadd4cdd43e4f0"},{"out":"noms_japanese.carpatch","bytes":4004224,"sha":"5182d71d050049b9a32b5ca56b04d5375851c059354520335ffe4fcb348ac70d"},{"out":"noms_korean.carpatch","bytes":3782752,"sha":"51fef2d7d43b555d8868d3133a32428c2103920a7684c366247da2b86e85ffeb"},{"out":"noms_mexican.carpatch","bytes":3406592,"sha":"edbc8de07ff7d8819a14bf20f2d3ab143ddef3db78adde087b485958b7905f24"},{"out":"noms_polish.carpatch","bytes":3545872,"sha":"fc4376ac698d4b165a73f72cbb4dc7f1c4b9afcb8e48673fa9f86bae48459c81"},{"out":"noms_russian.carpatch","bytes":4186624,"sha":"abd744d0968ac6afaa246d1abe444d4e5dad1c7b4bb5c6d5b6b9cdc50b98fb23"},{"out":"noms_spanish.carpatch","bytes":3509920,"sha":"b060d32b8176394dd3c8e6b4415be8526995f1edfac8be15f7f15ed01ff1313b"},{"out":"marques_off-road.carpatch","bytes":77298368,"sha":"1737e43d0ab1caf6b19e5096e9a1fdadb37bdf4b1f15dad70cb96c2e5cb425a1"},{"out":"marques_pickup.carpatch","bytes":379779112,"sha":"d20d7af2868b537ecd3227c49f5b01e4023f1441172b793c13788e3c04154ada"},{"out":"marques_police.carpatch","bytes":12850800,"sha":"dd4c4987b14dd1c149ec064762add18be670c67824204886f4d0916d35549258"},{"out":"marques_sedan.carpatch","bytes":435169360,"sha":"2391aaba4c0b0506882e4bf2317c61c9f7c7cc5fc9c6bc8f8c690a73deacb118"},{"out":"marques_sport-classic.carpatch","bytes":87639288,"sha":"844c6be1fd7bdab4b656b23a2f3ae21a2707774731ea5b08c84122b9244b02de"},{"out":"marques_super.carpatch","bytes":46198416,"sha":"25ee640b2a7ced695f1a672806d1b154747f25e79031787aa7c10551475b291b"},{"out":"marques_suv.carpatch","bytes":338399424,"sha":"369442b664ae4b25f08f3eeed48728b424747803a11310b72999569de39d901e"},{"out":"marques_trucks.carpatch","bytes":119332192,"sha":"3a7fadfad0117b1e39bbc0d0df4632c3e427f9dcba6dd338eb80f6e2711eec3a"},{"out":"marques_utility.carpatch","bytes":12925200,"sha":"b73a2dd61db88878bcd6650624ea228d005e5290ffea955cac9b218070b74c75"},{"out":"marques_vans.carpatch","bytes":172968944,"sha":"d2b4227848bb94a95931b083eeee59a75c6d846d6befcd954732669995211679"}]}}
+\ No newline at end of file
+diff -ru orig242/carswap_version_test.go next/carswap_version_test.go
+--- orig242/carswap_version_test.go	2026-12-25 15:08:02.000000000 -0500
++++ next/carswap_version_test.go	2026-12-26 00:14:53.314726752 -0500
+@@ -172,3 +172,27 @@
+ 	}
+ 	t.Logf("Live GitHub read only %d bytes of %d-byte archive", int64(4<<20)-b.bytes, a.Size)
+ }
++
++func TestWindowsZipPaths(t *testing.T){
++ for _,name:=range []string{`pack\mods\test.dll`,`..\test.dll`,`C:\test.dll`,`\test.dll`,`folder\..\test.dll`}{
++ var buf bytes.Buffer
++ w:=zip.NewWriter(&buf);f,_:=w.Create(name);f.Write([]byte("test"));w.Close()
++ z,_:=zip.NewReader(bytes.NewReader(buf.Bytes()),int64(buf.Len()))
++ want:=strings.HasPrefix(name,"pack")
++ _,got:=matchAsset(Asset{Name:"test.zip"},buf.Bytes(),hash([]byte("test")),[]string{"test.dll"})
++ if got!=want || (zipNamedFile(z,"test.dll")!=nil)!=want {t.Fatal(name)}
++ }
++}
++func TestUserCarZIP(t *testing.T){
++ p:=os.Getenv("VITAL_CAR_ZIP");if p==""{t.Skip()}
++ z,e:=zip.OpenReader(p);if e!=nil{t.Fatal(e)};defer z.Close()
++ f:=zipNamedFile(&z.Reader,"logos.pak");if f==nil{t.Fatal("missing manifest")}
++ rd,e:=f.Open();if e!=nil{t.Fatal(e)};defer rd.Close()
++ ps,e:=readPackageSignatures(rd);if e!=nil{t.Fatal(e)}
++ localSet:=map[string]installedPatch{}
++ for _,p:=range ps{localSet[strings.ToLower(p.Out)]=installedPatch{p.Out,p.SHA,p.Bytes}}
++ rel:=realCarRelease(t,"v2.0")
++ b:=&checkBudget{}
++ known,e:=b.carPackageSignature(context.Background(),rel,rel.Assets[0],false)
++ if e!=nil||len(ps)!=41||!matchesCarPackage(localSet,known){t.Fatal(e,len(ps))}
++}
+diff -ru orig242/discovery.go next/discovery.go
+--- orig242/discovery.go	2026-12-25 15:08:02.000000000 -0500
++++ next/discovery.go	2026-12-26 00:14:53.306160971 -0500
+@@ -192,10 +192,11 @@
+ 	}
+ 	var expanded uint64
+ 	for _, f := range z.File {
+-		if !f.Mode().IsRegular() || !discoveryPath(f.Name) {
++ entry := strings.ReplaceAll(f.Name, `\`, "/") // Validate after separator conversion. Never clean traversal components.
++		if !f.Mode().IsRegular() || !discoveryPath(entry) {
+ 			continue
+ 		}
+-		name := canonicalArchivePath(f.Name)
++		name := canonicalArchivePath(entry)
+ 		if name == "" {
+ 			p.Complete = false
+ 			continue
+diff -ru orig242/github.go next/github.go
+--- orig242/github.go	2026-12-25 15:08:02.000000000 -0500
++++ next/github.go	2026-12-26 00:14:53.306250056 -0500
+@@ -98,7 +98,8 @@
+ 	matched := ""
+ 	var expanded uint64
+ 	for _, f := range z.File {
+-		if !isAlias(f.Name) || !relOK(f.Name) || !f.Mode().IsRegular() {
++ entry := strings.ReplaceAll(f.Name, `\`, "/") // Validate after separator conversion. Never clean traversal components.
++		if !isAlias(entry) || !relOK(entry) || !f.Mode().IsRegular() {
+ 			continue
+ 		}
+ 		if f.UncompressedSize64 > 32<<20 {
+@@ -118,7 +119,7 @@
+ 			if matched != "" {
+ 				return "", false
+ 			}
+-			matched = f.Name
++			matched = entry
+ 		}
+ 	}
+ 	return matched, matched != ""
+diff -ru orig242/range_zip.go next/range_zip.go
+--- orig242/range_zip.go	2026-12-25 15:08:02.000000000 -0500
++++ next/range_zip.go	2026-12-26 00:14:53.305914263 -0500
+@@ -144,7 +144,8 @@
+ func zipNamedFile(z *zip.Reader, name string) *zip.File {
+ 	var match *zip.File
+ 	for _, f := range z.File {
+-		if f.FileInfo().IsDir() || !f.Mode().IsRegular() || !relOK(f.Name) || !strings.EqualFold(path.Base(f.Name), name) {
++ entry := strings.ReplaceAll(f.Name, `\`, "/") // Validate after separator conversion. Never clean traversal components.
++		if f.FileInfo().IsDir() || !f.Mode().IsRegular() || !relOK(entry) || !strings.EqualFold(path.Base(entry), name) {
+ 			continue
+ 		}
+ 		if match != nil {
+diff -ru orig242/utilities.go next/utilities.go
+--- orig242/utilities.go	2026-12-25 20:55:07.000000000 -0500
++++ next/utilities.go	2026-12-26 00:14:53.251495911 -0500
+@@ -16,7 +16,7 @@
+ 	"time"
+ )
+ 
+-const version = "2.4.2"
++const version = "2.4.3"
+ 
+ type Asset struct {
+ 	Name, Digest string
