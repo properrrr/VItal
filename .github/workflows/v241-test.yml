@@ -1,0 +1,40 @@
+name: VItal v2.4.1 test build
+on:
+  workflow_dispatch:
+  push:
+    branches: [v2.4.1-source-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Recover verified v2.4.0 source and overlay localization changes
+        run: |
+          curl --fail --location --silent --show-error 'https://github.com/properrrr/VItal/releases/download/v2.4.0/VItal-v2.4.0-source.zip' -o base.zip
+          echo 'c68982d25ecd937e82c747d5ef18f58c6950fc214fb2b43145dd5cf91a012529  base.zip' | sha256sum -c
+          mkdir -p build-source
+          unzip -q base.zip -d build-source
+          cp v241-test/* build-source/
+          cd build-source
+          gofmt -w *.go
+          python3 make_resources.py
+      - name: Test and compile
+        working-directory: build-source
+        run: |
+          VITAL_HUB_SMOKE=1 go test -v ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c -o /tmp/vital-tests.exe
+          mkdir -p ../release
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o ../release/VItal-v2.4.1.exe .
+          (cd ../release && sha256sum VItal-v2.4.1.exe > VItal-v2.4.1.exe.sha256)
+          zip -q -9 ../release/VItal-v2.4.1-source.zip *
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VItal-v2.4.1-test
+          path: release/
+          if-no-files-found: error
