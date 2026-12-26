@@ -311,7 +311,7 @@ diff -ruN base244/companions.go v245/companions.go
 +}
 diff -ruN base244/companions_test.go v245/companions_test.go
 --- base244/companions_test.go	1969-12-31 19:00:00.000000000 -0500
-+++ v245/companions_test.go	2026-12-26 01:03:21.453181043 -0500
++++ v245/companions_test.go	2026-12-26 01:04:31.878139463 -0500
 @@ -0,0 +1,89 @@
 +package main
 +import(
@@ -365,7 +365,7 @@ diff -ruN base244/companions_test.go v245/companions_test.go
 + root:=t.TempDir()
 + local(t,root,prefix+"plugins/alpha.asi","binary")
 + local(t,root,prefix+"scripts/hud.lua","return 1")
-+ b:=&checkBudget{repo:map[string][]Release{"dev/alpha":{{Tag:"v1.0",Assets:[]Asset{a}}},assets:map[string][]byte{a.URL:raw},bytes:1000}
++ b:=&checkBudget{repo:map[string][]Release{"dev/alpha":{{Tag:"v1.0",Assets:[]Asset{a}}}},assets:map[string][]byte{a.URL:raw},bytes:1000}
 + r:=checkRow(context.Background(),root,Row{Rel:prefix+"plugins/alpha.asi",Name:"Alpha",Kind:"mod",Repo:"dev/alpha",Confirmed:true},nil,Settings{Deep:true},b)
 + if r.Proof==nil||b.bytes!=1000||len(b.repo)!=1{t.Fatal("missing proof or new requests",r)}
 + script:=Row{Rel:prefix+"scripts/hud.lua",Kind:"mod"}
