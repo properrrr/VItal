@@ -83,6 +83,12 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 ## Latest Patch Notes
 
+### [v2.4.6 — Security & Update Improvements](https://github.com/properrrr/VItal/releases/tag/v2.4.6)
+
+- Starting with v2.4.6, VItal checks the publisher’s signature and the EXE’s SHA-256 checksum before installing future app updates. You still choose when to update.
+- If you’re upgrading from v2.4.5, use **Check VItal updates**. That first upgrade uses the existing checksum check. No extra setup is needed.
+- Improved memory handling for Windows version information and images, and updated the Go compiler and standard library.
+
 ### [v2.4.5 — Smarter Mod Detection & Quality of Life](https://github.com/properrrr/VItal/releases/tag/v2.4.5)
 
 - VItal now lists verified companion scripts under **Dependencies**, reducing duplicate entries in **Installed mods**. Independent scripts stay visible.
@@ -92,11 +98,6 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 - Fixed a case where **Installed** still showed **Unknown** after an update. VItal now checks supported installer records locally and ignores outdated results for affected packages.
 - If a patch file has an unexpected size, select the mod to see the filename and the expected and actual sizes.
-
-### [v2.4.3 — Enhanced Mod Detection](https://github.com/properrrr/VItal/releases/tag/v2.4.3)
-
-- Improved detection for multi-file packages and mods that list both the original and port versions.
-- VItal now recognizes Windows-style paths inside release ZIPs, improving version matching for other mods without extra GitHub API requests.
 
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
@@ -114,7 +115,7 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 - Separate views for installed mods, dependencies and other files, with an **Updates available** filter.
 - VItal matches companion scripts to their plugins using local templates and cached release data. These checks make no extra GitHub API requests.
 - Persistent yellow update notices and manual repository links when a mod is not recognized.
-- Automatic checks for VItal's own updates, with a prompt before downloading and restarting the application; updates replace the versioned EXE and retire verified rollback copies after successful startup.
+- VItal checks for app updates automatically and asks before downloading and restarting. It blocks updates with invalid signatures, mismatched checksums or older version numbers.
 - Midnight navy progress bars for mod scans (current mod, completed count and percentage) and VItal's own update checks and downloads.
 
 ## Optional GitHub authentication
@@ -132,7 +133,7 @@ VItal works without a GitHub account. If you check for updates frequently and en
 - **VItal is a checker, not a mod installer.** It never installs, updates, removes or executes your game mods. Follow each mod author's instructions.
 - Version detection is best-effort. An unknown version, ambiguous repository or custom build is not treated as a confirmed update. Directory-reported versions can lag official releases; enable **Include prereleases** for release candidates. You can select a mod, enter its correct repository URL and click **Save link**.
 - VItal uses public release and catalog data. It may query unmatched filenames to discover repositories and read bounded release assets for version matching; installed files are not uploaded. Settings and cache live in your Windows AppData folder.
-- VItal itself is currently an unsigned portable application. Download it only from this repository and verify the provided SHA-256 checksum if desired.
+- VItal’s publisher signature applies to in-app updates. The Windows EXE has no Authenticode signature. Download VItal only from [this repository’s releases](https://github.com/properrrr/VItal/releases/latest). If Windows Defender flags a file, leave it blocked and [report the detection name and VItal version](https://github.com/properrrr/VItal/issues/new).
 
 ## Source and verification
 
