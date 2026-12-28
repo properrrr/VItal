@@ -127,6 +127,21 @@
           "sha256": "87660d3abab282159d0907ddbace3944d44aeee1495e733c1aa4ab9e84e6f494"
         }
       ]
+    },
+    {
+      "repo": "0x-denzel/LeonidaFPV",
+      "name": "LeonidaFPV",
+      "paths": [
+        "leonidafpv.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.3.0",
+          "sha256": "b0377918c9b7f9cf82cd051f0e28f0265a3423b30f53a217e5843b2e785ee028"
+        }
+      ]
     }
   ]
 }
