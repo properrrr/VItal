@@ -1,0 +1,49 @@
+name: Refresh mod fingerprints
+
+on:
+  schedule:
+    - cron: '23 3,9,15,21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mod-registry.json'
+      - 'tools/collect_fingerprints.py'
+      - 'tools/registry_fingerprint.py'
+      - 'tools/test_collect_fingerprints.py'
+      - '.github/workflows/registry-fingerprints.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vital-registry
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'properrrr/VItal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test fingerprint rules
+        run: python3 -B tools/test_collect_fingerprints.py
+      - name: Check public releases
+        run: python3 -B tools/collect_fingerprints.py
+      - name: Publish only the registry if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- mod-registry.json; then
+            echo 'No new fingerprints.'
+            exit 0
+          fi
+          # GitHub rejects this update if someone edited the registry in the meantime.
+          base64 -w 0 mod-registry.json | gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/mod-registry.json" \
+            -f branch=main -f sha="$(git rev-parse HEAD:mod-registry.json)" \
+            -f message="Refresh registered mod version fingerprints" \
+            -F content=@- --jq '.commit.html_url'

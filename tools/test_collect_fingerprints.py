@@ -1,0 +1,78 @@
+import hashlib
+import io
+import json
+import struct
+import unittest
+import zipfile
+import contextlib
+
+from collect_fingerprints import update, asset_url
+
+
+class Collection(unittest.TestCase):
+    def setUp(self):
+        self.mod = {"repo": "dev/example", "paths": ["example.asi"]}
+        self.files = {}
+
+    def release(self, tag, files):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for path, content in files.items():
+                z.writestr(path, content)
+        data = buf.getvalue()
+        link = f"https://github.com/{self.mod['repo']}/releases/download/{tag}/mod.zip"
+        self.files[link] = data
+        return {"tag_name": tag, "assets": [{"name": "mod.zip", "browser_download_url": link,
+                "size": len(data), "digest": "sha256:"+hashlib.sha256(data).hexdigest()}]}
+
+    def download(self, url, limit):
+        data = self.files[url]
+        return io.BytesIO(data), len(data), hashlib.sha256(data).hexdigest()
+
+    def apply(self, releases):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return update(self.mod, releases, self.download)
+
+    def test_shared_and_idempotent(self):
+        feed = [self.release(t, {r"runner\plugins\Example.ASI": b"same"}) for t in ("v1", "v2")]
+        self.assertEqual(self.apply(feed), 0)
+        self.files.clear()
+        self.assertEqual(self.apply(feed), 0)
+        records = self.mod["fingerprints"]
+        self.assertEqual(len(records), 2)
+        self.assertEqual(records[0]["sha256"], records[1]["sha256"])
+        self.assertNotEqual(records[0]["tag"], records[1]["tag"])
+
+    def test_reject_variants_and_unsafe_names(self):
+        self.assertEqual(self.apply([self.release("v1", {"a/example.asi": "1", "b/example.asi": "2"}),
+                                     self.release("v2", {"../example.asi": "3"})]), 2)
+        self.assertNotIn("fingerprints", self.mod)
+
+    def test_bad_digest(self):
+        r = self.release("v1", {"example.asi": "test"})
+        r["assets"][0]["digest"] = "sha256:"+"0"*64
+        self.assertEqual(self.apply([r]), 1)
+        self.assertNotIn("fingerprints", self.mod)
+
+    def test_loader(self):
+        self.mod = {"repo": "robin00795/gta6-real-car-logos", "paths": ["carswap.dll"]}
+        manifest = json.dumps({"patches": [{"out":"x.carpatch","sha":"a"*64,"bytes":10}]}).encode()
+        pak = struct.pack("<8sQ", b"LOGOPAK1",len(manifest))+manifest
+        self.assertEqual(self.apply([self.release("v1", {"carswap.dll":"loader","logos.pak":pak})]), 0)
+        self.assertEqual(self.mod["fingerprints"][0]["kind"], "carswap-v1")
+
+    def test_reject_external_asset(self):
+        with self.assertRaises(ValueError):
+            asset_url("dev/example", "v1", {"browser_download_url":"https://other.example/package.zip"})
+
+    def test_direct_asset(self):
+        r = self.release("v1", {"x":"y"})
+        a = r["assets"][0]
+        a["name"] = "example.asi"
+        a["browser_download_url"] = a["browser_download_url"].replace("mod.zip","example.asi")
+        self.assertEqual(self.apply([r]), 0)
+        self.assertEqual(self.mod["fingerprints"][0]["sha256"], a["digest"][7:])
+
+
+if __name__ == "__main__":
+    unittest.main()
