@@ -71,6 +71,12 @@ When an update is available, click the yellow **UPDATE AVAILABLE** button to ope
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
 
+## Finding mods on GitHub
+
+Keep **Match unknown versions (bounded downloads)** enabled to let VItal search GitHub READMEs for unmatched filenames. For example, VItal can find [Volumetric Drift Smoke](https://github.com/robin00795/gta6-volumetric-drift-smoke) by searching for `fumee_drift.asi`. The search sends the filename to GitHub and keeps the folder path and file contents on your PC.
+
+A README match suggests a repository. VItal checks release files separately to verify the installed version. If multiple projects mention the same file, select the mod, paste the correct repository URL and click **Save link**. The link stays local to the selected runner.
+
 ## Optional GTAHub checks
 
 For mods hosted on GTAHub, such as Homestead, enable **Check GTAHub** beside the language selector. This setting is **off by default**. Turning it on refreshes the selected runner, and VItal remembers your choice.
@@ -83,6 +89,11 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 
 ## Latest Patch Notes
 
+### [v2.4.7 — Smarter Automatic Mod Discovery](https://github.com/properrrr/VItal/releases/tag/v2.4.7)
+
+- VItal can now find a mod by its exact filename in a GitHub README, even when the repository has a different name.
+- Discovery searches up to two unmatched filenames per scan and caches completed searches for 24 hours. Your saved links still take priority.
+
 ### [v2.4.6 — Security & Update Improvements](https://github.com/properrrr/VItal/releases/tag/v2.4.6)
 
 - Starting with v2.4.6, VItal checks the publisher’s signature and the EXE’s SHA-256 checksum before installing future app updates. You still choose when to update.
@@ -94,11 +105,6 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 - VItal now lists verified companion scripts under **Dependencies**, reducing duplicate entries in **Installed mods**. Independent scripts stay visible.
 - **Plugin up to date** means VItal verified the plugin but couldn’t confirm the entire package. If you see **Check companion script**, select the mod to see which script differs from the release.
 
-### [v2.4.4 — Version Detection Hotfix](https://github.com/properrrr/VItal/releases/tag/v2.4.4)
-
-- Fixed a case where **Installed** still showed **Unknown** after an update. VItal now checks supported installer records locally and ignores outdated results for affected packages.
-- If a patch file has an unexpected size, select the mod to see the filename and the expected and actual sizes.
-
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
@@ -106,6 +112,7 @@ GTAHub searches can send the mod name derived from its filename. VItal requests 
 - Clickable column sorting with updates-first default and version-aware ordering.
 - Saved runner profiles with automatic local naming, quick switching and separate installed mod lists.
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
+- [Automatic GitHub discovery](#finding-mods-on-github) using filenames, README mentions and release files.
 - GitHub release checks with optional prereleases, project icons and repository matching.
 - [Optional GTAHub checks](#optional-gtahub-checks) for additional mods, with manual repository links for each runner.
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
