@@ -6,6 +6,38 @@
       "name": "VISE",
       "paths": [
         "vise_core.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.2.0",
+          "sha256": "bbb8b306ed886cd30922f2fbd83bc285bdf7997b7f33a95a947345b541e2b18e"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.1.0",
+          "sha256": "f4a7cef12fe1a80e9cb891ea060601c2d2c4e4107c10557b3222b7dc42fcf3bc"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.0.1",
+          "sha256": "a46853ccd54bc81ce37c2fac0bb235ad809aa6d951b38be413b601768fa4e23f"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.0.0",
+          "sha256": "71f0794d0aa2331f3cbb7f66f0a421468daa30ed2d7996f1db744b4101d3ac98"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v0.9.10",
+          "sha256": "1f0f980ab49d5ff4bcabae4640a5522fea93af3e78b51cf9c56e7c9fad50cbee"
+        }
       ]
     },
     {
@@ -13,6 +45,38 @@
       "name": "VICEHUSTLING",
       "paths": [
         "scripts/drug_dealer.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "scripts/drug_dealer.luau",
+          "tag": "1.7.1",
+          "sha256": "1418bd156fdda3607c2fda225dc0d7e1af9b27383838afd19d7b4cfffae9da0d"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/drug_dealer.luau",
+          "tag": "1.7.0",
+          "sha256": "1418bd156fdda3607c2fda225dc0d7e1af9b27383838afd19d7b4cfffae9da0d"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/drug_dealer.luau",
+          "tag": "1.6.1",
+          "sha256": "1418bd156fdda3607c2fda225dc0d7e1af9b27383838afd19d7b4cfffae9da0d"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/drug_dealer.luau",
+          "tag": "1.6.0",
+          "sha256": "812be9c6eb1522a8783bee9c8128b13ef88ea5e18e6d71fa9af47b31216000db"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/drug_dealer.luau",
+          "tag": "1.5.0",
+          "sha256": "ef522b356c2f41145b60c49882a7fae96f896680e5512594506934d7be6fa82d"
+        }
       ]
     },
     {
@@ -51,6 +115,12 @@
           "path": "carswap.dll",
           "tag": "v1.7",
           "sha256": "f822f768f0afb9af7bcc7d4bb0a050bbba8eedddde5cfc2aede950a878dab928"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v1.9",
+          "sha256": "dd769f29e68d54c4db411d5a506b904115814aa5ea07a1fdbbde52b5b049f3a8"
         }
       ]
     },
@@ -59,6 +129,38 @@
       "name": "VIbrant",
       "paths": [
         "vibrant.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "v0.15.9",
+          "sha256": "4d41da31a0e33993366a24cefb0da16e87050cf8df21ada4e31ead381107de56"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "v0.15.8",
+          "sha256": "9fe6c77d0728bce481a7a10382902dad193f1ffa95195f4033befabd2f3fa589"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "0.15.7",
+          "sha256": "cf6c485d221f4464b26190f4f9b5986565fd3b01c0f938060c761d0d5268a441"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "0.15.6",
+          "sha256": "04a286ef3ce728a0b768621c166e12ba19efd0c6d4f6c57843ead235704ca928"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "0.15.5",
+          "sha256": "d20b032b786de3a0211f26386db5b20c0acf27d97d9ae660f73c534c94ffb9f2"
+        }
       ]
     },
     {
@@ -73,6 +175,30 @@
           "path": "vanity.asi",
           "tag": "v0.5.1",
           "sha256": "6f04dde89f621329b6c68242320e6cdecd911d9f1de11e270e9c87986a86ad88"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.5.0",
+          "sha256": "41bd9887779b70986aaecabd9d2b0d471df19c704631e66699e2c1fce0c46626"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.4.3",
+          "sha256": "a221a8ccf5b180b32f2bcfdcb6b21fadcec8b7355f734e3106bf305687a9a758"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.4.2",
+          "sha256": "21be891cf01d596215bc6f3ab615eed02a05b0aa8d3502b537e6eaa0f33321bd"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.4.1",
+          "sha256": "c1486878aca79182196f3e63b117d5e2770f327db6d0f08be18a4b20034c995e"
         }
       ]
     },
@@ -81,6 +207,38 @@
       "name": "SumoNoir Achievements",
       "paths": [
         "achievements.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.2.1",
+          "sha256": "6c5e386fe6d20d7d93411f0e4e4fa3e1e5be2be3148bbf46f53e1a508e4dfd83"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.2.0",
+          "sha256": "94c71b8af22d12e646711d6f0393858861db40ce66957f572eeabf21513e64d1"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.1.1",
+          "sha256": "ea5b36c716af125cf62c2328c4dce7a9b8b65ffb90ebd865756828fbf2a51958"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.1.0",
+          "sha256": "f26211c073f4ac34e452f640e9deab5024c06100c63424a7f7d1ad1ab87ba79a"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.0.0",
+          "sha256": "f4b55881b9fc6877bf959b21b0db5147e1ce941045875eb327a37ff41c059403"
+        }
       ]
     },
     {
@@ -88,6 +246,38 @@
       "name": "Meritline",
       "paths": [
         "achievements.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.8.2",
+          "sha256": "e8226de22c314f9dbaf525babbc6b3b957990633fb528a5cd54a057ff430edfc"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.8.1",
+          "sha256": "93df5614c835f810275beed791f01b8a5df6479954f24ed4369f67a7d797d3ab"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.8.0",
+          "sha256": "735c390f4d75cf5be82946d962d828e93c1963ea77648937d00abf8d9a65c7fa"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.7.0",
+          "sha256": "c427442ee025c72097449f17ba18a1e033beaed2bb46117d1950f33fcb03933d"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.6.1",
+          "sha256": "9266216319207aa76782ecf179b7e5fb8429e861f577cbe8525c77b445b3779e"
+        }
       ]
     },
     {
@@ -111,6 +301,20 @@
       "paths": [
         "true_hulls_splash.asi",
         "scripts/true_hulls.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "scripts/true_hulls.luau",
+          "tag": "v1.0.0",
+          "sha256": "499eb28d5b930df9e87dbe9a9e0e931cdb318549f94eaa0a63cbe6d039119457"
+        },
+        {
+          "kind": "file",
+          "path": "true_hulls_splash.asi",
+          "tag": "v1.0.0",
+          "sha256": "f1b04b801fa5ce2b5a0dd73222decf1469a63cbbf71692993a41c3dfea2feaea"
+        }
       ]
     },
     {
@@ -125,6 +329,24 @@
           "path": "parking-garage.asi",
           "tag": "v0.3.5",
           "sha256": "87660d3abab282159d0907ddbace3944d44aeee1495e733c1aa4ab9e84e6f494"
+        },
+        {
+          "kind": "file",
+          "path": "parking-garage.asi",
+          "tag": "v0.3.4",
+          "sha256": "646016591cd0e575369b96b4dd07615aea910ad168747798ab3ecead46302042"
+        },
+        {
+          "kind": "file",
+          "path": "parking-garage.asi",
+          "tag": "v0.3.3",
+          "sha256": "84f3a1996977395e3c28c304648a528b4ce78f11f7e89bdb98750448e56e7b48"
+        },
+        {
+          "kind": "file",
+          "path": "parking-garage.asi",
+          "tag": "v0.2.1",
+          "sha256": "b49705c6c5166cf313bc4846d9df66e91d035c87dea656aa9654f5011ea58e34"
         }
       ]
     },
@@ -140,6 +362,30 @@
           "path": "leonidafpv.dll",
           "tag": "v1.3.0",
           "sha256": "b0377918c9b7f9cf82cd051f0e28f0265a3423b30f53a217e5843b2e785ee028"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.2.0",
+          "sha256": "fa3f5560ca7e7d82eea168d44137af5d72d1c962853e8a4cc68119a79230650d"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.1.1",
+          "sha256": "c2ff8cd92bb0e11bbe93b66e278c47ce5cfb790cd791a1a66e9eb9d4f3c05231"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.1.0",
+          "sha256": "abaf4e17c14bb42b8e8c5cbf8f7ae498d1f80647f3b46d513eb7c3ae1deebe92"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.0.0",
+          "sha256": "04b7d1dec45f6c8190d5d82d5c4ce477f81a04e18a70dc7f740fc232459eb064"
         }
       ]
     }
