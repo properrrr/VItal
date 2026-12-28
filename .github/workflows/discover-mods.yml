@@ -1,0 +1,68 @@
+name: Review new mods
+
+on:
+  schedule:
+    - cron: '47 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: Review action (scan never registers mods)
+        type: choice
+        options: [scan, approve, dismiss, refresh]
+        default: scan
+        required: true
+      ids:
+        description: Pending file IDs from tools/mod-review.md, separated by commas
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/discover-mods.yml'
+      - 'tools/discover_mods.py'
+      - 'tools/test_discover_mods.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vital-discovery
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'properrrr/VItal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test review rules
+        run: python3 -B tools/test_discover_mods.py
+      - name: Inspect release data and prepare review
+        env:
+          DECISION: ${{ github.event_name == 'workflow_dispatch' && inputs.decision || 'scan' }}
+          REVIEW_IDS: ${{ inputs.ids }}
+        run: |
+          python3 -B tools/discover_mods.py
+          echo '[Open the review queue](https://github.com/properrrr/VItal/blob/main/tools/mod-review.md)' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save queue and explicitly approved changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVE: ${{ github.event_name == 'workflow_dispatch' && inputs.decision == 'approve' }}
+        run: |
+          set -euo pipefail
+          git add -- tools/mod-review.md
+          if [[ "$APPROVE" == true ]]; then
+            git add -- mod-registry.json
+          else
+            git diff --exit-code -- mod-registry.json
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update VItal mod review queue"
+          gh auth setup-git
+          git push origin HEAD:main
