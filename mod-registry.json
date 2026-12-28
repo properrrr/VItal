@@ -401,6 +401,24 @@
           "path": "autojacketrestore.dll",
           "tag": "v1.1.2",
           "sha256": "241af732b9977511dfb255fe874c9df68ff4d20385ff1b5ef2a2910dc96b0278"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.1.1",
+          "sha256": "52f1a216b856c260d275b301c6cf776d48d40fcc320ebfe1e520f3477a551aa8"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.1.0",
+          "sha256": "37cc700a01858cbb2f6e18baf9645ee10aa4ae1ae181c600028a9a279e060976"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.0.0",
+          "sha256": "8bf4892f25f14e4759d52373f39e4616e2e8e4491a303ab0e7699196abca5cfd"
         }
       ]
     },
@@ -431,6 +449,18 @@
           "path": "quicksave.dll",
           "tag": "v0.2.2",
           "sha256": "ecea834fdf14a6c9984ffd6e3611df0e41d3ceb59eeb458b81ace67ee5f1178f"
+        },
+        {
+          "kind": "file",
+          "path": "quicksave.dll",
+          "tag": "v0.2.1",
+          "sha256": "15f1df585ee3d4e4799230238f9911cd3b6c9d418a82b167cde0f4cf060242ad"
+        },
+        {
+          "kind": "file",
+          "path": "quicksave.dll",
+          "tag": "v0.2.0",
+          "sha256": "39b000035a14177a514808140521da44dc4c7ff1e48af98b89b5121280f8dcc2"
         }
       ]
     },
