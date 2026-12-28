@@ -4,7 +4,7 @@
 
 **Less time checking. More time playing.**
 
-A lightweight, standalone GTA VI mod update checker for Windows.
+A portable GTA VI mod update and compatibility checker for Windows.
 
 [**Download the latest release →**](https://github.com/properrrr/VItal/releases/latest)
 
@@ -12,13 +12,30 @@ Windows x64 · Portable · No installer required · [10 languages](#supported-la
 
 </div>
 
-With GTA VI mods being updated daily — sometimes even hourly — keeping track of what you have installed, which versions you're running, and where to find the latest releases can quickly become a headache.
+GTA VI mods can change daily, sometimes hourly. Add your runner folders once and VItal will check the selected installation against [GitHub, GTAHub, Codefloe and GitLab](#update-sources). Click a yellow **UPDATE AVAILABLE** button to open the release page.
 
-**That's where VItal comes in.**
+**New in [v2.5.0](https://github.com/properrrr/VItal/releases/tag/v2.5.0)** · Check for potential conflicts, find shared hotkeys and search your installed mods. VItal leaves your game and mod files untouched.
 
-Add your runner folders once and switch between installations from a single dropdown. VItal finds mods in the selected runner, checks [GitHub, GTAHub, Codefloe and GitLab](#update-sources), and highlights available updates.
+## Check mod compatibility
 
-No more digging through bookmarked repositories or manually checking every mod for updates.
+Run **Check for updates**, then select **Compatibility** to see which mods need attention and why. The number on the button counts affected mods. Select **← Back to mods** to return to the installed list.
+
+- **Red warnings** flag potential conflicts and missing dependencies.
+- **Orange warnings** flag shared hotkeys, duplicate files, matching filenames in `mods` and `bin/mods`, and native 32-bit modules. VItal also checks standard VODKA locations for missing VISE components.
+
+A mod can be up to date and still have a compatibility warning. Check the listed files and the author's instructions before changing anything. These checks run locally without extra GitHub API requests. They can't confirm how a mod will behave in game.
+
+## Search and share your mod list
+
+Press **Ctrl+F** to search the current view by mod name, filename, repository, version, status or key binding. Try `F8` in **Key bindings** to see which mods use it. Press **Esc** in the search box to clear the search.
+
+| Choose a view | What you'll see |
+| --- | --- |
+| **Key bindings** | Shortcuts found in supported local configuration files. Hard-coded defaults may be missing. |
+| **Disabled mods** | Files in recognized disabled folders or with `.off` or `.disabled` suffixes. |
+| **Unverified mods** | Mods whose update status needs a closer look. |
+
+Use **Copy list** or press **Ctrl+C** with the table focused to copy the visible results. Review the relative filenames, versions, shortcuts and warnings before sharing.
 
 ## Supported Languages
 
@@ -65,12 +82,14 @@ When an update is available, click the yellow **UPDATE AVAILABLE** button to ope
 
 1. Download the latest **VItal EXE** from [Releases](https://github.com/properrrr/VItal/releases/latest).
 2. Run the EXE from a folder of your choice. No setup or administrator privileges are required.
-3. Click **Add runner…** and choose your runner folder (for example, your VODKA directory). VItal assigns a profile name automatically; use **Rename** to customize it.
+3. Click **Add runner…** and choose a suggested runner or browse to your folder. Use **Rename** to change the suggested profile name.
 4. Add any other installations and switch between them using the runner dropdown. VItal checks the selected runner automatically.
 5. Open **Update sources ▾** beside **Language** to choose which sites to check.
 6. Click the green **Check for updates** button to refresh manually. Click a yellow update button to visit the mod's latest release or independent listing.
 
 VItal remembers your profiles and the last selected runner. Existing single-runner settings are migrated automatically. Cancel or finish an active scan before switching.
+
+If you moved or deleted a runner folder, select its saved entry and confirm the name and path before removing it. This removes only the profile from VItal's list.
 
 ## Finding mods on GitHub
 
@@ -90,6 +109,12 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 
 ## Latest Patch Notes
 
+### [v2.5.0 — The Compatibility Update](https://github.com/properrrr/VItal/releases/tag/v2.5.0)
+
+- Added [compatibility checks](#check-mod-compatibility) with color-coded warnings, details for each affected mod and a **Back to mods** button.
+- Added [live search and Copy list](#search-and-share-your-mod-list), plus views for key bindings, disabled mods and unverified mods.
+- Improved mod identification, runner discovery and translations. You can now remove saved runners even after their folders are gone.
+
 ### [v2.4.8 — Expanded Mod Discovery & Update Sources](https://github.com/properrrr/VItal/releases/tag/v2.4.8)
 
 - Added automatic Codefloe and GitLab discovery and an **Update sources** menu beside **Language**.
@@ -102,15 +127,12 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 - VItal can now find a mod by its exact filename in a GitHub README, even when the repository has a different name.
 - Discovery searches up to two unmatched filenames per scan and caches completed searches for 24 hours. Your saved links still take priority.
 
-### [v2.4.6 — Security & Update Improvements](https://github.com/properrrr/VItal/releases/tag/v2.4.6)
-
-- Starting with v2.4.6, VItal checks the publisher’s signature and the EXE’s SHA-256 checksum before installing future app updates. You still choose when to update.
-- Improved memory handling for Windows version information and images, and updated the Go compiler and standard library.
-
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
 
+- [Compatibility warnings](#check-mod-compatibility) for conflicts, missing dependencies, duplicate files and shared hotkeys.
+- [Search and filters](#search-and-share-your-mod-list) with keyboard shortcuts and a shareable list of results.
 - Clickable column sorting with updates-first default and version-aware ordering.
 - Saved runner profiles with automatic local naming, quick switching and separate installed mod lists.
 - Automatic discovery of `.asi`, `.dll`, `.lua` and `.luau` files in `mods`, `plugins` and `scripts`, including supported `bin` layouts.
@@ -147,6 +169,8 @@ VItal works without a GitHub account. If you check for updates frequently and en
 ## Source and verification
 
 The buildable Go source for the current version is provided as a source ZIP with the [latest release](https://github.com/properrrr/VItal/releases/latest), alongside the Windows executable and its SHA-256 checksum. The source archive includes build instructions and automated tests. The older v2.2.10 source remains available in [`src/`](src/). The published source is provided for inspection and reproducibility; no open-source licence has been selected.
+
+VItal adapts compatibility checks, runner discovery and file identification data from [Palm](https://github.com/signup098ezxs/Palm) by signup098ezxs. The source ZIP includes Palm's MIT license in `PALM-LICENSE.txt`.
 
 ## Missing a mod? Help improve VItal
 
