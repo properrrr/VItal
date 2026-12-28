@@ -95,6 +95,14 @@
       "name": "Volumetric Drift Smoke",
       "paths": [
         "fumee_drift.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fumee_drift.asi",
+          "tag": "v2.3",
+          "sha256": "b91609b8edd038d2ab899997f269d0c2f7fb303d7f4ed032d351c5a52f477c18"
+        }
       ]
     },
     {
@@ -103,6 +111,21 @@
       "paths": [
         "true_hulls_splash.asi",
         "scripts/true_hulls.luau"
+      ]
+    },
+    {
+      "repo": "codefloe:Eman/parking-garage",
+      "name": "Parking Garage",
+      "paths": [
+        "parking-garage.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "parking-garage.asi",
+          "tag": "v0.3.5",
+          "sha256": "87660d3abab282159d0907ddbace3944d44aeee1495e733c1aa4ab9e84e6f494"
+        }
       ]
     }
   ]
