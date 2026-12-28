@@ -20,6 +20,38 @@
       "name": "Real Car Logos (Carswap)",
       "paths": [
         "carswap.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v2.2",
+          "sha256": "4b731ddffb8f6cb2d4c45a943d4b46a0291ec910d72a01018a6066e663cbea50"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v2.1",
+          "sha256": "1f200d93a2ebc356ffc5866355125d3702d6860b6623313244b72603d179b4fd"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v2.0",
+          "sha256": "7eb403a1f3b6c8a5a40aafe4426f189015c3f2943c3b1727d9dcc1395186b21f"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v1.8",
+          "sha256": "ec8a9f47431b14b6727dac9a3d19db61aad228da42337bb4fd1acdc4cbf998f8"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v1.7",
+          "sha256": "f822f768f0afb9af7bcc7d4bb0a050bbba8eedddde5cfc2aede950a878dab928"
+        }
       ]
     },
     {
@@ -34,6 +66,14 @@
       "name": "VanIty",
       "paths": [
         "vanity.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.5.1",
+          "sha256": "6f04dde89f621329b6c68242320e6cdecd911d9f1de11e270e9c87986a86ad88"
+        }
       ]
     },
     {
