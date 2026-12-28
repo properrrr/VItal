@@ -49,6 +49,21 @@
       "paths": [
         "achievements.dll"
       ]
+    },
+    {
+      "repo": "robin00795/gta6-volumetric-drift-smoke",
+      "name": "Volumetric Drift Smoke",
+      "paths": [
+        "fumee_drift.asi"
+      ]
+    },
+    {
+      "repo": "andizla/true-hulls",
+      "name": "True Hulls",
+      "paths": [
+        "true_hulls_splash.asi",
+        "scripts/true_hulls.luau"
+      ]
     }
   ]
 }
