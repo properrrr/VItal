@@ -388,6 +388,66 @@
           "sha256": "04b7d1dec45f6c8190d5d82d5c4ce477f81a04e18a70dc7f740fc232459eb064"
         }
       ]
+    },
+    {
+      "repo": "kAly-59/auto-jacket-restore",
+      "name": "auto-jacket-restore",
+      "paths": [
+        "autojacketrestore.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.1.2",
+          "sha256": "241af732b9977511dfb255fe874c9df68ff4d20385ff1b5ef2a2910dc96b0278"
+        }
+      ]
+    },
+    {
+      "repo": "Koma431/GTA6-EasyFishing",
+      "name": "GTA6-EasyFishing",
+      "paths": [
+        "easyfishing.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "easyfishing.asi",
+          "tag": "v1.0.0",
+          "sha256": "7e704815c614e036b01dc5604f5f45d9712222ebd192a3791983598a8a885022"
+        }
+      ]
+    },
+    {
+      "repo": "SavageCore/larp-quicksave",
+      "name": "larp-quicksave",
+      "paths": [
+        "quicksave.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "quicksave.dll",
+          "tag": "v0.2.2",
+          "sha256": "ecea834fdf14a6c9984ffd6e3611df0e41d3ceb59eeb458b81ace67ee5f1178f"
+        }
+      ]
+    },
+    {
+      "repo": "HailLucifer666/Vice-Restoration",
+      "name": "Vice-Restoration",
+      "paths": [
+        "gtavi-restoration.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gtavi-restoration.asi",
+          "tag": "v1.0.0",
+          "sha256": "6c88427a44508a3a814490d7f45a1b370e889439bb0918239af92ded6d131f71"
+        }
+      ]
     }
   ]
 }
