@@ -172,6 +172,12 @@
           "path": "vibrant.asi",
           "tag": "0.15.5",
           "sha256": "d20b032b786de3a0211f26386db5b20c0acf27d97d9ae660f73c534c94ffb9f2"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "v0.15.10",
+          "sha256": "a976c95b2c5e77c710aea7789c731ab619bada5358ac9ccc530c7d7fd9d05a80"
         }
       ]
     },
@@ -223,6 +229,12 @@
           "path": "vanity.asi",
           "tag": "v0.5.3",
           "sha256": "04a385a3f023d06938995ac0f734f703dce5e8d38e52dfc10e6f073cf52b9864"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.6.0",
+          "sha256": "3adc6f4b6b98b495434221eecabc838fa0cbc1a58102541272d67d05f29e27c7"
         }
       ]
     },
