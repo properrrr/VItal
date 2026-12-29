@@ -541,6 +541,72 @@
           "sha256": "6c88427a44508a3a814490d7f45a1b370e889439bb0918239af92ded6d131f71"
         }
       ]
+    },
+    {
+      "repo": "embrayage/VI-Stance",
+      "name": "VI-Stance",
+      "paths": [
+        "vi-stance.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.9-alpha.1",
+          "sha256": "4420b6c9d0afc71b0ea87840ece75b1193ee33f4494b7be0c6b499e025521006"
+        },
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.8-alpha.2",
+          "sha256": "136ca368bf4814ec7354fe3abb4a2608b01c931a7da4c34edbcf141ab8ed7c1b"
+        },
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.8-alpha.1",
+          "sha256": "f0a4377826a7f7d56f914a776c9c15bc705056057344dd5e8171c028df5a75cf"
+        },
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.7-alpha.1",
+          "sha256": "cdc0e4cffdc08684e659a248bafd1b8ffa6d790a2868734dcd59e6709509a9e8"
+        }
+      ]
+    },
+    {
+      "repo": "0xAuro/NativeQuit",
+      "name": "NativeQuit",
+      "paths": [
+        "nativequit.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.5.1",
+          "sha256": "32ad2e7339db6073f90bb021615fc55d927827e445c6d973b28ce3e0cc3683e1"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.5.0",
+          "sha256": "b8aa2d4ec0fb93b21934081f88f88ed57d41b5bc64024bfa373caefd2b8fbd87"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.4.5",
+          "sha256": "5e942ca7ff3479f3b09ab88a20b758e8b1ecf80f7dd17b35c64d1e7dffe63494"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.4.4",
+          "sha256": "9041da9a76b6de6fca59232496f1acf6586118e6abe15b0b3d58dd2fec506b7f"
+        }
+      ]
     }
   ]
 }
