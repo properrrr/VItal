@@ -305,6 +305,21 @@
       ]
     },
     {
+      "repo": "properrrr/gta6-volumetric-drift-smoke",
+      "name": "Volumetric Drift Smoke - Proper NoRR (Fork)",
+      "paths": [
+        "fumee_drift_proper.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fumee_drift_proper.asi",
+          "tag": "v2.3.0-proper.1",
+          "sha256": "043c30baccc4ce1f748cee6b7c4447b33708394bdd851a3c699bf668c25f4727"
+        }
+      ]
+    },
+    {
       "repo": "robin00795/gta6-volumetric-drift-smoke",
       "name": "Volumetric Drift Smoke",
       "paths": [
