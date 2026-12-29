@@ -18,7 +18,7 @@ GTA VI mods can change daily, sometimes hourly. Add your runner folders once and
 
 ## How VItal identifies forks
 
-When an installed file’s SHA-256 matches a verified registry entry for its repository, VItal can use the published release tag. For example, Windows reports the [Proper NoRR fork of Volumetric Drift Smoke](https://github.com/properrrr/gta6-volumetric-drift-smoke) as `2.3.0.1`. VItal recognizes it as `v2.3.0-proper.1` and checks the fork for updates. The [original mod](https://github.com/robin00795/gta6-volumetric-drift-smoke) still checks robin00795’s releases.
+A fork can share the same filename as the original mod. VItal compares the installed file’s digital fingerprint (SHA-256) with known releases. When it finds a unique match, it can identify which version you have and check the right repository for updates.
 
 ## Check mod compatibility
 
