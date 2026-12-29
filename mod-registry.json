@@ -619,6 +619,45 @@
           "sha256": "5071a791032801b316546f0410171e33388c03d7a6f2163be3a55b3415ce78e1"
         }
       ]
+    },
+    {
+      "repo": "gtahub:froudump/VISF-VISE-Port",
+      "name": "VISF-VISE-Port",
+      "paths": [
+        "mods/visf.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.2.7",
+          "sha256": "f1db6d3ed237f7f230bcf4c51b1ed68c75ef9fc0bcb86cf795dfcd996346a598"
+        },
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.2.6",
+          "sha256": "1d4bce56b4ed0cfbd3634635b0018f06aae45ed4168e10b56fb534c51f500972"
+        },
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.2.5",
+          "sha256": "0b4ab379ede625b2c3eb362a606eff3893a61d08788d08baa7cfa14d139441b3"
+        },
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.2.0",
+          "sha256": "4df381813b9a57e27474e4a48bb6c55a91dda4cf1fb5b1b2de7077bbd69be48b"
+        },
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.1.0",
+          "sha256": "2b4a79c341aafc1490eb3035f0239f03cc3c42ede10765c61796ccec1296d0a5"
+        }
+      ]
     }
   ]
 }

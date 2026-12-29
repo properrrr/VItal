@@ -33,6 +33,32 @@ class Collection(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return update(self.mod, releases, self.download)
 
+    def test_gtahub_redirect(self):
+        from collect_fingerprints import Redirect, Request
+        req = Request("https://git.gtahub.st/dev/mod/releases/download/v1/mod.zip")
+        url = "https://lucia.st/git/dev/mod/v1/123/mod.zip"
+        follow = Redirect().redirect_request
+        self.assertEqual(follow(req, None, 302, "", {}, url).full_url, url)
+        for bad in (url.replace("dev/", "other/"), url.replace("/v1/", "/v2/"),
+                    url.replace("lucia.st", "example.com"), url.replace("https:", "http:")):
+            with self.assertRaises(ValueError):
+                follow(req, None, 302, "", {}, bad)
+
+    def test_gtahub_release(self):
+        item = self.release("v1", {"mods/example.asi": b"plugin"})
+        asset = item["assets"][0]
+        old = asset["browser_download_url"]
+        url = old.replace("github.com", "git.gtahub.st")
+        asset["browser_download_url"] = url
+        asset.pop("digest")
+        self.files[url] = self.files.pop(old)
+        self.mod["repo"] = "gtahub:dev/example"
+        self.assertEqual(self.apply([item]), 0)
+        self.assertEqual(self.mod["fingerprints"][0]["sha256"], hashlib.sha256(b"plugin").hexdigest())
+        for bad in (old, url.replace("/dev/", "/other/"), url.replace("/v1/", "/v2/")):
+            with self.assertRaises(ValueError):
+                asset_url(self.mod["repo"], "v1", {"browser_download_url": bad})
+
     def test_shared_and_idempotent(self):
         feed = [self.release(t, {r"runner\plugins\Example.ASI": b"same"}) for t in ("v1", "v2")]
         self.assertEqual(self.apply(feed), 0)

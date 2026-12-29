@@ -6,6 +6,8 @@
 
 Add a reviewed project and literal installed filenames or runner-relative paths to [mod-registry.json](../mod-registry.json). Use `owner/project` for GitHub, `codefloe:owner/project` for Codefloe or `gitlab:group/project` for GitLab.com. A user's **Save link** stays on their PC. The workflow only reads listed projects.
 
+For GTAHub, use `gtahub:owner/project` to collect release fingerprints. VItal 2.5.1 skips these registry entries. Enable GTAHub in **Update sources**, select the mod, paste its GTAHub project URL and choose **Save link** for the current runner.
+
 ## What the job checks
 
 - It inspects the five most recent release entries per project, including prereleases. It keeps existing fingerprints and fills missing path/tag pairs. Use a new tag when replacing an asset. To refresh a corrected asset under an existing tag, review and remove the affected record first.

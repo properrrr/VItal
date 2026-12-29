@@ -19,7 +19,7 @@ TAG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._+-]{0,95}")
 PART = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
 CAR = "robin00795/gta6-real-car-logos"
 HOSTS = {"github.com", "release-assets.githubusercontent.com",
-         "objects.githubusercontent.com", "codefloe.com", "gitlab.com"}
+         "objects.githubusercontent.com", "codefloe.com", "gitlab.com", "git.gtahub.st"}
 
 
 class Redirect(HTTPRedirectHandler):
@@ -29,6 +29,16 @@ class Redirect(HTTPRedirectHandler):
         if host in HOSTS:
             allowed.add(host)
         u = urlsplit(newurl)
+        # GTAHub redirects release files to its storage host. Require the
+        # same owner, repository, release tag and filename on both URLs.
+        if host == "git.gtahub.st" and u.netloc == "lucia.st" and not u.query and not u.fragment:
+            source = urlsplit(req.full_url).path.split("/")
+            dest = u.path.split("/")
+            if (len(source) == 7 and source[3:5] == ["releases", "download"]
+                    and len(dest) == 7 and dest[1] == "git" and dest[5].isdigit()
+                    and dest[2:5] == [source[1], source[2], source[5]]
+                    and dest[6] == source[6]):
+                allowed.add("lucia.st")
         if u.scheme != "https" or u.netloc not in allowed:
             raise ValueError("unexpected redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -62,6 +72,7 @@ def releases(repo):
         raise ValueError("invalid project")
     url = {
         "github": f"https://api.github.com/repos/{name}/releases?per_page=5",
+        "gtahub": f"https://git.gtahub.st/api/v1/repos/{name}/releases?limit=5",
         "codefloe": f"https://codefloe.com/api/v1/repos/{name}/releases?limit=5",
         "gitlab": f"https://gitlab.com/api/v4/projects/{quote(name, safe='')}/releases?per_page=5",
     }[host]
@@ -81,7 +92,12 @@ def asset_url(repo, tag, asset):
             raise ValueError("external GitLab asset")
     else:
         url = asset["browser_download_url"]
-        base = "https://codefloe.com/"+repo[9:] if repo.startswith("codefloe:") else "https://github.com/"+repo
+        if repo.startswith("gtahub:"):
+            base = "https://git.gtahub.st/" + repo.removeprefix("gtahub:")
+        elif repo.startswith("codefloe:"):
+            base = "https://codefloe.com/" + repo.removeprefix("codefloe:")
+        else:
+            base = "https://github.com/" + repo
         if not unquote(url).startswith(f"{base}/releases/download/{tag}/"):
             raise ValueError("unexpected asset path")
     u = urlsplit(url)
