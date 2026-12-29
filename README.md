@@ -8,13 +8,17 @@ A portable GTA VI mod update and compatibility checker for Windows.
 
 [**Download the latest release →**](https://github.com/properrrr/VItal/releases/latest)
 
-Windows x64 · Portable · No installer required · [10 languages](#supported-languages)
+Windows x64 · Portable · No installer required · [15 languages](#supported-languages)
 
 </div>
 
 GTA VI mods can change daily, sometimes hourly. Add your runner folders once and VItal will check the selected installation against [GitHub, GTAHub, Codefloe and GitLab](#update-sources). Click a yellow **UPDATE AVAILABLE** button to open the release page.
 
-**New in [v2.5.0](https://github.com/properrrr/VItal/releases/tag/v2.5.0)** · Check for potential conflicts, find shared hotkeys and search your installed mods. VItal leaves your game and mod files untouched.
+**New in [v2.5.1](https://github.com/properrrr/VItal/releases/tag/v2.5.1)** · VItal now supports [15 languages](#supported-languages). Deep scans also recognize more forked releases, even when the version Windows displays differs from the release tag.
+
+## How VItal identifies forks
+
+When an installed file’s SHA-256 matches a verified registry entry for its repository, VItal can use the published release tag. For example, Windows reports the [Proper NoRR fork of Volumetric Drift Smoke](https://github.com/properrrr/gta6-volumetric-drift-smoke) as `2.3.0.1`. VItal recognizes it as `v2.3.0-proper.1` and checks the fork for updates. The [original mod](https://github.com/robin00795/gta6-volumetric-drift-smoke) still checks robin00795’s releases.
 
 ## Check mod compatibility
 
@@ -53,6 +57,11 @@ On first launch, VItal uses your Windows display language if supported and defau
 | Simplified Chinese | 简体中文 |
 | Vietnamese | Tiếng Việt |
 | Turkish | Türkçe |
+| Italian | Italiano |
+| Dutch | Nederlands |
+| Japanese | 日本語 |
+| Korean | 한국어 |
+| Indonesian | Bahasa Indonesia |
 
 Translations are built into the app and work offline. Mod names, runner names, filenames, version numbers and repository links stay unchanged. Some technical messages still appear in English.
 
@@ -109,6 +118,13 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 
 ## Latest Patch Notes
 
+### [v2.5.1 — Expanded Languages & Improved Mod Detection](https://github.com/properrrr/VItal/releases/tag/v2.5.1)
+
+- Added Italian, Dutch, Japanese, Korean and Indonesian. All 15 languages work offline, and upgrading preserves your language choice.
+- Fixed deep scans showing **Compare releases** when a verified file matched a release with a different version format.
+- Improved detection of the Proper NoRR smoke fork while keeping the original mod’s update source separate.
+- Fixed stale version comparisons by refreshing affected cached results on the next scan.
+
 ### [v2.5.0 — The Compatibility Update](https://github.com/properrrr/VItal/releases/tag/v2.5.0)
 
 - Added [compatibility checks](#check-mod-compatibility) with color-coded warnings, details for each affected mod and a **Back to mods** button.
@@ -121,11 +137,6 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 - Added registry fingerprints to identify installed versions from matching files and supported installer records. New fingerprints can reach users through the daily registry refresh.
 - Fixed a cache issue that could leave newly registered mods showing **Repository not found**.
 - VItal reuses search results during a scan and pauses requests to a rate-limited optional site for the rest of that scan.
-
-### [v2.4.7 — Smarter Automatic Mod Discovery](https://github.com/properrrr/VItal/releases/tag/v2.4.7)
-
-- VItal can now find a mod by its exact filename in a GitHub README, even when the repository has a different name.
-- Discovery searches up to two unmatched filenames per scan and caches completed searches for 24 hours. Your saved links still take priority.
 
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
