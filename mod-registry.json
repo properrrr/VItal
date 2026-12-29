@@ -217,6 +217,12 @@
           "path": "vanity.asi",
           "tag": "v0.5.2",
           "sha256": "7850dd40103ff081407c12fcb73c6d5f551d0661b7f157fc633b4516168cd4de"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.5.3",
+          "sha256": "04a385a3f023d06938995ac0f734f703dce5e8d38e52dfc10e6f073cf52b9864"
         }
       ]
     },
