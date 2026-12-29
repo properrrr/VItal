@@ -617,6 +617,12 @@
           "path": "nativequit.asi",
           "tag": "v0.4.3",
           "sha256": "5071a791032801b316546f0410171e33388c03d7a6f2163be3a55b3415ce78e1"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.6.0",
+          "sha256": "8afc6cac9c364ff9af103aeedfbfb4df2c45ed6ac66a64e24ae3838fd96140e4"
         }
       ]
     },
