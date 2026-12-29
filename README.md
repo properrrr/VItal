@@ -25,7 +25,7 @@ A fork can share the same filename as the original mod. VItal compares the insta
 Run **Check for updates**, then select **Compatibility** to see which mods need attention and why. The number on the button counts affected mods. Select **← Back to mods** to return to the installed list.
 
 - **Red warnings** flag potential conflicts and missing dependencies.
-- **Orange warnings** flag shared hotkeys, duplicate files, matching filenames in `mods` and `bin/mods`, and native 32-bit modules. VItal also checks standard VODKA locations for missing VISE components.
+- **Orange warnings** flag shared hotkeys, duplicate files, matching filenames in `mods` and `bin/mods`, and native 32-bit modules. VItal also checks standard runner folders for missing components on supported installations.
 
 A mod can be up to date and still have a compatibility warning. Check the listed files and the author's instructions before changing anything. These checks run locally without extra GitHub API requests. They can't confirm how a mod will behave in game.
 
@@ -102,9 +102,9 @@ If you moved or deleted a runner folder, select its saved entry and confirm the 
 
 ## Finding mods on GitHub
 
-Keep **Match unknown versions (bounded downloads)** enabled to let VItal search GitHub READMEs for unmatched filenames. For example, VItal can find [Volumetric Drift Smoke](https://github.com/robin00795/gta6-volumetric-drift-smoke) by searching for `fumee_drift.asi`. The search sends the filename to GitHub and keeps the folder path and file contents on your PC.
+Keep **Match unknown versions (bounded downloads)** enabled so VItal can search GitHub READMEs for filenames it hasn’t matched. This helps when a mod’s filename differs from its repository name. Only the filename is sent to GitHub for this search. Your folder path and file contents stay on your PC.
 
-A README match suggests a repository. VItal checks release files separately to verify the installed version. If multiple projects mention the same file, select the mod, paste the correct repository URL and click **Save link**. The link stays local to the selected runner.
+A README match suggests a possible repository. VItal checks release files separately to verify the installed version. If several projects mention the same filename, select the mod, paste the correct repository URL and click **Save link**. VItal saves your choice locally for the selected runner.
 
 ## Update sources
 
@@ -122,7 +122,7 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 
 - Added Italian, Dutch, Japanese, Korean and Indonesian. All 15 languages work offline, and upgrading preserves your language choice.
 - Fixed deep scans showing **Compare releases** when a verified file matched a release with a different version format.
-- Improved detection of the Proper NoRR smoke fork while keeping the original mod’s update source separate.
+- Improved fork detection so VItal can check the correct repository even when a fork and the original mod share a filename.
 - Fixed stale version comparisons by refreshing affected cached results on the next scan.
 
 ### [v2.5.0 — The Compatibility Update](https://github.com/properrrr/VItal/releases/tag/v2.5.0)
@@ -151,8 +151,8 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 - GitHub release checks with optional prereleases, project icons and repository matching.
 - [Update sources](#update-sources) with independent controls for GTAHub, Codefloe and GitLab and per-runner repository links.
 - Automatic fingerprint-based identity revalidation when a mod is replaced, including competing projects that share a filename.
-- VItal identifies installed versions using registry fingerprints, file metadata, release hashes, supported installer manifests and embedded version banners. It reads banners in small chunks so it can detect versions in larger mods such as Homestead.
-- aVIary registry fallback for uniquely matched mod filenames, including Homestead, with directory-reported versions clearly labeled.
+- VItal identifies installed versions using registry fingerprints, file metadata, release hashes, supported installer manifests and embedded version banners. It reads large files in small chunks to find version banners.
+- When a filename uniquely matches an entry in the aVIary registry, VItal can use the version listed there and labels it as directory-reported.
 - VItal recognizes Windows-style paths in ZIP files and can check supported large archives by downloading only the parts it needs.
 - Separate views for installed mods, dependencies and other files, with an **Updates available** filter.
 - VItal matches companion scripts to their plugins using local templates and cached release data. These checks make no extra GitHub API requests.
