@@ -572,6 +572,12 @@
           "path": "vi-stance.asi",
           "tag": "v0.8.7-alpha.1",
           "sha256": "cdc0e4cffdc08684e659a248bafd1b8ffa6d790a2868734dcd59e6709509a9e8"
+        },
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.6-alpha.1",
+          "sha256": "1b8a73877b400826aa58704a941d4e1dbf43032abe2ef7c2d87208db05acf875"
         }
       ]
     },
@@ -605,6 +611,12 @@
           "path": "nativequit.asi",
           "tag": "v0.4.4",
           "sha256": "9041da9a76b6de6fca59232496f1acf6586118e6abe15b0b3d58dd2fec506b7f"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.4.3",
+          "sha256": "5071a791032801b316546f0410171e33388c03d7a6f2163be3a55b3415ce78e1"
         }
       ]
     }
