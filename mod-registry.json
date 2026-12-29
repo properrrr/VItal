@@ -37,6 +37,12 @@
           "path": "vise_core.dll",
           "tag": "v0.9.10",
           "sha256": "1f0f980ab49d5ff4bcabae4640a5522fea93af3e78b51cf9c56e7c9fad50cbee"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.2.1",
+          "sha256": "ef2056659feab5996bb1c9841cc847735baa4422e0e71f9a4d4e041b7d3df818"
         }
       ]
     },
@@ -121,6 +127,12 @@
           "path": "carswap.dll",
           "tag": "v1.9",
           "sha256": "dd769f29e68d54c4db411d5a506b904115814aa5ea07a1fdbbde52b5b049f3a8"
+        },
+        {
+          "kind": "carswap-v1",
+          "path": "carswap.dll",
+          "tag": "v2.3",
+          "sha256": "e35422203cbf999c6a18d4493a86a746cf8e0b5d936c1d0401bd4f8549ca2a2a"
         }
       ]
     },
@@ -199,6 +211,12 @@
           "path": "vanity.asi",
           "tag": "v0.4.1",
           "sha256": "c1486878aca79182196f3e63b117d5e2770f327db6d0f08be18a4b20034c995e"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.5.2",
+          "sha256": "7850dd40103ff081407c12fcb73c6d5f551d0661b7f157fc633b4516168cd4de"
         }
       ]
     },
@@ -386,6 +404,12 @@
           "path": "leonidafpv.dll",
           "tag": "v1.0.0",
           "sha256": "04b7d1dec45f6c8190d5d82d5c4ce477f81a04e18a70dc7f740fc232459eb064"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.3.1",
+          "sha256": "514b9983915549d430e2884809f917b8be09bb2bd3ab97fc591283d631595580"
         }
       ]
     },
@@ -419,6 +443,12 @@
           "path": "autojacketrestore.dll",
           "tag": "v1.0.0",
           "sha256": "8bf4892f25f14e4759d52373f39e4616e2e8e4491a303ab0e7699196abca5cfd"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.2.0",
+          "sha256": "4ea1bde553e8ad62baba13179cc86a1b25bd5f955f8b979339f0b567f633cfd8"
         }
       ]
     },
