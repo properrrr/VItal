@@ -836,6 +836,3680 @@
           "sha256": "81907acf23bae1f98489c77a493d889f6189bb94db1196bd177e81c8ca3a70a2"
         }
       ]
+    },
+    {
+      "repo": "0xAuro/NativeFirstPerson",
+      "name": "NativeFirstPerson",
+      "paths": [
+        "nativefirstperson.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.7.0",
+          "sha256": "74d149092078b1a878b07957ce33c3d872216e7609ca2e9c6e9e790e16d01fdd"
+        }
+      ]
+    },
+    {
+      "repo": "0xAuro/NativeTransmission",
+      "name": "NativeTransmission",
+      "paths": [
+        "nativetransmission.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.9.0",
+          "sha256": "3fb85f190d48c8577f922767d01642891983c9740df2c31805955582c98279d4"
+        }
+      ]
+    },
+    {
+      "repo": "33noah3/nModMenu",
+      "name": "nModMenu",
+      "paths": [
+        "nmodmenu.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3.4",
+          "sha256": "a18ae6701caa55a4fe12c6b2cd5e3b570c16115e9605c2b330e469622dfe3ea4"
+        }
+      ]
+    },
+    {
+      "repo": "432832189/larp-makeup-keeper",
+      "name": "larp-makeup-keeper",
+      "paths": [
+        "makeup-keeper.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "makeup-keeper.asi",
+          "tag": "v1.1.1",
+          "sha256": "1a6f102eecadedcfe478ced8082a3b2865133bda49ed93c527756a83767bf669"
+        }
+      ]
+    },
+    {
+      "repo": "4denz/gta6-custom-radio",
+      "name": "gta6-custom-radio",
+      "paths": [
+        "gta6customradio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6customradio.asi",
+          "tag": "v0.1.0",
+          "sha256": "c936872448d92e39b22c06bbd378c8c68eee14b6590ca891e74c2cd3bfc7e4c7"
+        }
+      ]
+    },
+    {
+      "repo": "admmurph/BikeStripper",
+      "name": "BikeStripper",
+      "paths": [
+        "bikestripper.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "bikestripper.dll",
+          "tag": "v1.1.0",
+          "sha256": "506893aa207c47eec090852c6651f3259335eacd44f6e7c97f541c79539c3172"
+        }
+      ]
+    },
+    {
+      "repo": "affifuddin-hazam/persistent-bodyguard",
+      "name": "persistent-bodyguard",
+      "paths": [
+        "persistentbodyguards.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "persistentbodyguards.asi",
+          "tag": "v1.2.0",
+          "sha256": "1011fabfd165a8cf6d4e4d70333d87dcc1775dfd5733989a01f52561fb30dc70"
+        }
+      ]
+    },
+    {
+      "repo": "ai-cestina/gta6-ai-cestina",
+      "name": "gta6-ai-cestina",
+      "paths": [
+        "cs_hook.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "cs_hook.dll",
+          "tag": "v1.0.2",
+          "sha256": "7da8c8b8bb4eb8c62ce14a6546c4ddb882f57c42298cb43975440ba65d012e0a"
+        }
+      ]
+    },
+    {
+      "repo": "alborlin/gta6-companion-pets",
+      "name": "gta6-companion-pets",
+      "paths": [
+        "companion-pets.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "companion-pets.dll",
+          "tag": "v1.3.0",
+          "sha256": "c7284e6bdd29ec4cc021eca4fec2b7d6c12b40485c46e31aa7d487260b178b61"
+        }
+      ]
+    },
+    {
+      "repo": "Alexr03/x3GPS",
+      "name": "x3GPS",
+      "paths": [
+        "x3gps.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.4.0",
+          "sha256": "ad4abf213475fda5bce5444667f98f45d325bb3272b4f472301d8c765c245504"
+        }
+      ]
+    },
+    {
+      "repo": "Alexr03/x3Inferno",
+      "name": "x3Inferno",
+      "paths": [
+        "x3inferno.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "x3inferno.dll",
+          "tag": "v0.1.0",
+          "sha256": "f86453bdb36a0c60c7be58a7aa43880cad4b56bc9c288c909f593fd1280af081"
+        }
+      ]
+    },
+    {
+      "repo": "Alexr03/x3Vice",
+      "name": "x3Vice",
+      "paths": [
+        "x3vice.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "x3vice.dll",
+          "tag": "v0.5.0",
+          "sha256": "88485efe3bec19ab081632c89989435730b318c3eaeb2423c24f0e40d93c1101"
+        }
+      ]
+    },
+    {
+      "repo": "alladeen321123/app-dock",
+      "name": "app-dock",
+      "paths": [
+        "vodka_apps_hub.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vodka_apps_hub.luau",
+          "tag": "v0.1.1",
+          "sha256": "4508362ed5006bcbcf8a526d9bde1ee01dc997ec11bd890094ef2893dc79a98f"
+        }
+      ]
+    },
+    {
+      "repo": "ApolloVulpez/QuicksilverVI",
+      "name": "QuicksilverVI",
+      "paths": [
+        "quicksilver.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "quicksilver.asi",
+          "tag": "v0.3.0",
+          "sha256": "5b11679f13a3a86acd85f778b3a61745e973e9088d11566c66e996c6e069d662"
+        }
+      ]
+    },
+    {
+      "repo": "Audacity6L/Audacity-6-Modloader",
+      "name": "Audacity-6-Modloader",
+      "paths": [
+        "a6modloader.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "a6modloader.dll",
+          "tag": "v1.0.1",
+          "sha256": "d528bc03886612046501aa5e1afaba175fbd290689c3ba6c0071aa0f6c26b587"
+        }
+      ]
+    },
+    {
+      "repo": "Audacity6L/Leonida-News",
+      "name": "Leonida-News",
+      "paths": [
+        "news.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "news.dll",
+          "tag": "v0.12.0",
+          "sha256": "5a599cd17e68b2d5020d0aa600b5b5c1f1abb16016df876658bc6e979fd3d17d"
+        }
+      ]
+    },
+    {
+      "repo": "Audacity6L/Remove-Honor",
+      "name": "Remove-Honor",
+      "paths": [
+        "remove_honor.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "remove_honor.dll",
+          "tag": "v0.2.0",
+          "sha256": "400d236d9d629a0c0b01ac90df0912071eb705c42481b46f845d90229a67de16"
+        }
+      ]
+    },
+    {
+      "repo": "avalondrey/touches-azerty-gta6",
+      "name": "touches-azerty-gta6",
+      "paths": [
+        "zqsd-safebinds.asi",
+        "zqsd-safebinds.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.asi",
+          "tag": "v1.0.2",
+          "sha256": "d28402c96426d61786109b43508f928d342519c2c1d7c2b9a9cccbb7c3dfafdc"
+        },
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.luau",
+          "tag": "v1.0.2",
+          "sha256": "a2d9e4cc5939f6e1d19e0d058336a17a6de06c3682dc0ac180f23d441e3194ed"
+        }
+      ]
+    },
+    {
+      "repo": "AvixWinner/open-all-interiors",
+      "name": "open-all-interiors",
+      "paths": [
+        "open_access.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "open_access.luau",
+          "tag": "v1",
+          "sha256": "98c8873d457f27a1efda8c59068a112ecd396de93c72a1773b54fc2d7f1b9a82"
+        }
+      ]
+    },
+    {
+      "repo": "bardaexe/romevi-server",
+      "name": "romevi-server",
+      "paths": [
+        "romevi.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "romevi.dll",
+          "tag": "mod-v1.0.1",
+          "sha256": "2e08eb0b2cda3d0e094626eb9dcbc74b9c2ce0c7b750552ea72d0adc04ae4e5f"
+        },
+        {
+          "kind": "file",
+          "path": "romevi.dll",
+          "tag": "mod-v1.0.2",
+          "sha256": "c87f5a4da1da4b723b107644a928de79e4c95967f2f2aa8412ce954f130d40ba"
+        }
+      ]
+    },
+    {
+      "repo": "bepesStudios/QuietStreets",
+      "name": "QuietStreets",
+      "paths": [
+        "quietstreets.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "quietstreets.asi",
+          "tag": "2.0",
+          "sha256": "a88a0a05a02c7a8491b9c680e121b24a047d16abf6f30083dc6d2fdcbc785f65"
+        }
+      ]
+    },
+    {
+      "repo": "big-dutchy/hae",
+      "name": "hae",
+      "paths": [
+        "enemy_highlight.luau",
+        "highlight-walls.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "enemy_highlight.luau",
+          "tag": "1.1.2",
+          "sha256": "4ae22367ffdb0b298616c3635ff104345df48ab71cbc5876866da4135bdeedc0"
+        },
+        {
+          "kind": "file",
+          "path": "highlight-walls.asi",
+          "tag": "1.1.2",
+          "sha256": "2db8a90783e2c72cf76c5cd7cee296638c29682b206f2272dfb2d2a282473af6"
+        }
+      ]
+    },
+    {
+      "repo": "big-dutchy/lockon-range",
+      "name": "lockon-range",
+      "paths": [
+        "lockon-range.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "lockon-range.asi",
+          "tag": "1.3.1",
+          "sha256": "fc7a1b20b126502b89fd229ec0b2adc2589f0c4b74ea8cb393f3b1901df7c6df"
+        }
+      ]
+    },
+    {
+      "repo": "bigFloofster/completionistVI",
+      "name": "completionistVI",
+      "paths": [
+        "completionist.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "completionist.luau",
+          "tag": "v1.6.0",
+          "sha256": "718f0fadb497b4d63ea4207f0870e230d6d645b63b145739b78de9bf9e05821e"
+        }
+      ]
+    },
+    {
+      "repo": "BJ-Hawk/RubbleRollback",
+      "name": "RubbleRollback",
+      "paths": [
+        "rubblerollback.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "rubblerollback.asi",
+          "tag": "v0.9.5",
+          "sha256": "ab836fcff491397fe3db7980112efb27cffa2d8c1897a5c28137cb98a7e984e4"
+        }
+      ]
+    },
+    {
+      "repo": "black-crow-dev/ModStore6",
+      "name": "ModStore6",
+      "paths": [
+        "modstore.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.2.3",
+          "sha256": "6c7eaec9afa456a73302f7de6d15ea22e57e5404756c1a633d6ba9ce7be7aa59"
+        }
+      ]
+    },
+    {
+      "repo": "BlackPaw21/Flamingo",
+      "name": "Flamingo",
+      "paths": [
+        "flamingo.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "flamingo.luau",
+          "tag": "v1.3.0",
+          "sha256": "224e7edd86d1a41eebc27312984ce1fc06b427858612cd100691d444a06d473c"
+        }
+      ]
+    },
+    {
+      "repo": "BlackPaw21/Sticky-Situation",
+      "name": "Sticky-Situation",
+      "paths": [
+        "sticky_situation.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.7.0",
+          "sha256": "f1cceb1dbb7c9e5d876529432eaef564c840038c6380b7296c940010636d5cf8"
+        },
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.8.0",
+          "sha256": "10be030376306ed5e75ab71f8697797663180b37b9ef2b5af93069281aef48e0"
+        }
+      ]
+    },
+    {
+      "repo": "bwcon/vice-city-3d",
+      "name": "vice-city-3d",
+      "paths": [
+        "vice_city_3d.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vice_city_3d.dll",
+          "tag": "v1.0.1",
+          "sha256": "e2a0bc795c15d545ba890dbb386925bc2c1c54f740589cfff7034e634c88e864"
+        }
+      ]
+    },
+    {
+      "repo": "bwcon/vice-hud-meters",
+      "name": "vice-hud-meters",
+      "paths": [
+        "hudmeters.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "hudmeters.asi",
+          "tag": "v1.3.0",
+          "sha256": "1dea10c4c650e43dbe75f039e3f11dfec499ca7d5c5f6126314d9ebebce4bd21"
+        }
+      ]
+    },
+    {
+      "repo": "bwcon/vice-mission-replay",
+      "name": "vice-mission-replay",
+      "paths": [
+        "missionreplay.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "missionreplay.asi",
+          "tag": "v1.8.1",
+          "sha256": "624eda4896416506dc3a19e2e24a0f481b10c03572881374df93512a22a64456"
+        }
+      ]
+    },
+    {
+      "repo": "c4k3ss/GTA-VI-RPC",
+      "name": "GTA-VI-RPC",
+      "paths": [
+        "vi_rpc.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.5.0",
+          "sha256": "118ce4178f00ac451e3c17fd0dd52cf6a9d8e4622af76a3e6a6d5bd490ea4778"
+        }
+      ]
+    },
+    {
+      "repo": "c4k3ss/GTA-VI-Spotify-Radio",
+      "name": "GTA-VI-Spotify-Radio",
+      "paths": [
+        "vi_radio.asi",
+        "vi_radio.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.3.5",
+          "sha256": "d67ad040871cc89c125218a319880bcdfdcbf9b2325ad7434c2ce5cd9802b7a0"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.3.5",
+          "sha256": "d67ad040871cc89c125218a319880bcdfdcbf9b2325ad7434c2ce5cd9802b7a0"
+        }
+      ]
+    },
+    {
+      "repo": "CapraCoding/PawsAndFound",
+      "name": "PawsAndFound",
+      "paths": [
+        "paws_and_found.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "paws_and_found.luau",
+          "tag": "v0.10.2",
+          "sha256": "0d7150b46a8b91624096ff8f8b726cb89dbb28891168db76b23e63d2e81bf580"
+        }
+      ]
+    },
+    {
+      "repo": "cizana9804/yt-playlist-radio-vodka",
+      "name": "yt-playlist-radio-vodka",
+      "paths": [
+        "gta6-custom-radio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6-custom-radio.asi",
+          "tag": "v1.0.0",
+          "sha256": "5a33e4d2769e4756e65d0116118d5304d4c2c8ddf986ecf69734abd8f9cf0318"
+        }
+      ]
+    },
+    {
+      "repo": "clock-worked/better-atms",
+      "name": "better-atms",
+      "paths": [
+        "atm-mod.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "atm-mod.asi",
+          "tag": "v1.2.3",
+          "sha256": "d95e2e17c3ebf9a321443ca2e0c11393cb6ffca2df5bfb9859a570a42d765ee1"
+        }
+      ]
+    },
+    {
+      "repo": "clock-worked/better-shopping",
+      "name": "better-shopping",
+      "paths": [
+        "better-shopping.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "better-shopping.asi",
+          "tag": "v1.1.0",
+          "sha256": "7a1c14f61eed49c835becabd789d028c16285f7e096da5762e8d0e1caa85cbd8"
+        }
+      ]
+    },
+    {
+      "repo": "codeswooten/rocket-powered-motorcycle-glider",
+      "name": "rocket-powered-motorcycle-glider",
+      "paths": [
+        "rocket-powered-motorcycle-glider.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "rocket-powered-motorcycle-glider.luau",
+          "tag": "v1.0.0",
+          "sha256": "844b343584b5ec737f081ec2c1d032f10169a3e0281a27e8f616ad4bfa5e6f7c"
+        }
+      ]
+    },
+    {
+      "repo": "corgan2222/pc-free-radio-fm",
+      "name": "pc-free-radio-fm",
+      "paths": [
+        "freeradiofm.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "freeradiofm.asi",
+          "tag": "v0.87",
+          "sha256": "2f36f8f74e73a0e5b48ea6bc163e74e806b65a79eb3240bb70aded60ed9499c1"
+        }
+      ]
+    },
+    {
+      "repo": "corgan2222/vice-lights",
+      "name": "vice-lights",
+      "paths": [
+        "vicelights.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicelights.asi",
+          "tag": "v0.9.35",
+          "sha256": "073c7652dc998439bd8329f3b3e884f8f9e65325722e0605c17b306145c5abf1"
+        }
+      ]
+    },
+    {
+      "repo": "cursssed/PumpDump",
+      "name": "PumpDump",
+      "paths": [
+        "pumpdump.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "pumpdump.asi",
+          "tag": "v0.7.2",
+          "sha256": "04efb422ebd37496e9386605af39e785ef9f6610ab7f482855e2c5f36f83f985"
+        }
+      ]
+    },
+    {
+      "repo": "d1ll3x3/larp-coop",
+      "name": "larp-coop",
+      "paths": [
+        "larp_coop.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "larp_coop.dll",
+          "tag": "v0.4.0",
+          "sha256": "9af982ae4457407cba5d73d15776fb4f7ec355f7c4fd2fe099499b2731cb7cb6"
+        }
+      ]
+    },
+    {
+      "repo": "davehornik/afk-screen",
+      "name": "afk-screen",
+      "paths": [
+        "afk_screen.luau",
+        "afkscreenmenu.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "afk_screen.luau",
+          "tag": "v1.0.1",
+          "sha256": "5f06af4bd9307714f7dc942be99ece283ed8b4c9216bf1b551a2fc79ff61e38b"
+        },
+        {
+          "kind": "file",
+          "path": "afkscreenmenu.asi",
+          "tag": "v1.0.1",
+          "sha256": "2fb5e9965a841f13ed4e8f38c27fd4e469c263b187e14655d0cde887755fd644"
+        }
+      ]
+    },
+    {
+      "repo": "davehornik/radio-haptics",
+      "name": "radio-haptics",
+      "paths": [
+        "radiohaptics.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "radiohaptics.asi",
+          "tag": "v1.0.0",
+          "sha256": "df37a5d74124218e070bfb7948261942243528b2eaa1870863e2e23950c4275f"
+        }
+      ]
+    },
+    {
+      "repo": "dedmuus/VISE-Tobii",
+      "name": "VISE-Tobii",
+      "paths": [
+        "tobii-first-person.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "tobii-first-person.asi",
+          "tag": "v0.4.0",
+          "sha256": "8fd054fc29dd9111b493c52314fa3227b5cd7963e35a5d4042ba765355d2568f"
+        }
+      ]
+    },
+    {
+      "repo": "dimouch-design/Leonida-Map-Tracker",
+      "name": "Leonida-Map-Tracker",
+      "paths": [
+        "leonidanativemap.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.51",
+          "sha256": "d9a39e930886527e7f68213a8d8143fcc631b5725ef5b620aa5c5f76488d331a"
+        }
+      ]
+    },
+    {
+      "repo": "dkznnsx/yt-playlist-radio",
+      "name": "yt-playlist-radio",
+      "paths": [
+        "gta6-custom-radio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6-custom-radio.asi",
+          "tag": "v1.1.0",
+          "sha256": "53918ab7aadf380d52fb4dba3237ff2c50bd86e5125e18c963acfc4cf3338c02"
+        }
+      ]
+    },
+    {
+      "repo": "donsmods-gta6/petmenu",
+      "name": "petmenu",
+      "paths": [
+        "petmenu.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "petmenu.asi",
+          "tag": "v3.1",
+          "sha256": "6f1a678e4ceff21fad0c3a757375cac08c27f4c8aa19783cc2dd9dfd68383ba2"
+        }
+      ]
+    },
+    {
+      "repo": "Dr1mS/Derestricted",
+      "name": "Derestricted",
+      "paths": [
+        "derestricted.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "derestricted.luau",
+          "tag": "v0.1.0",
+          "sha256": "7488a5ba1466066dcb6e15dfa6bcc5f4ca14030a49f4f28879d9e84f74115302"
+        }
+      ]
+    },
+    {
+      "repo": "DracoZs/ViceX",
+      "name": "ViceX",
+      "paths": [
+        "vicex.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicex.dll",
+          "tag": "v2.2.1",
+          "sha256": "d2d21cfc6dbbcba0532f0b2cd9301e0be389c119c0a7b0919ab174ab57ffb25b"
+        }
+      ]
+    },
+    {
+      "repo": "dumpsabfuck/gta6-lastfm",
+      "name": "gta6-lastfm",
+      "paths": [
+        "lastfm-lock.asi",
+        "lastfm.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "lastfm-lock.asi",
+          "tag": "v1.4.0",
+          "sha256": "64236fbf31a80462633b64b4a5644743deb4edcc6f8684dcbb95863346de44ce"
+        },
+        {
+          "kind": "file",
+          "path": "lastfm.asi",
+          "tag": "v1.4.0",
+          "sha256": "a11485e4a0cc8ab13d64827bef15859ad3f84b8df115c321d5fc617231665453"
+        }
+      ]
+    },
+    {
+      "repo": "eeoonf/ViceCarSleep",
+      "name": "ViceCarSleep",
+      "paths": [
+        "carsleep.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "carsleep.asi",
+          "tag": "v0.1.1",
+          "sha256": "ffbaf94d4cb21b13fd44af7b99c4512c1a14ce998aa9efaab049aae1b4c0fcae"
+        }
+      ]
+    },
+    {
+      "repo": "elmariolo/vice-versa",
+      "name": "vice-versa",
+      "paths": [
+        "vice-versa.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vice-versa.dll",
+          "tag": "v1.1",
+          "sha256": "b6161289a43af0c4d63f06ba65c82ba991861e40a1771f4f20c0c8960c1d9324"
+        }
+      ]
+    },
+    {
+      "repo": "Emerydomic/VI-Radio-Apple-Music",
+      "name": "VI-Radio-Apple-Music",
+      "paths": [
+        "apple_radio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "apple_radio.asi",
+          "tag": "apple-v0.3.3",
+          "sha256": "b16c36c601e53b8b098bfb4e768008e1f1ab37054cf127ee788ec722dce27240"
+        }
+      ]
+    },
+    {
+      "repo": "erezeth/GTA6RPC",
+      "name": "GTA6RPC",
+      "paths": [
+        "telemetry.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "telemetry.asi",
+          "tag": "v0.2.0",
+          "sha256": "e737d661640d30999cb0b202084591d81be38f75af5383fdeff018673492a980"
+        }
+      ]
+    },
+    {
+      "repo": "f0rreta/BodySurgery",
+      "name": "BodySurgery",
+      "paths": [
+        "bodysurgery.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "bodysurgery.asi",
+          "tag": "v2.0.0",
+          "sha256": "61aec4986d9716adb54e5ef3784ca1ed54a6c780ca853507823805c55156da76"
+        }
+      ]
+    },
+    {
+      "repo": "f0rreta/CaloriesEditor",
+      "name": "CaloriesEditor",
+      "paths": [
+        "calorieseditor.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "calorieseditor.asi",
+          "tag": "release",
+          "sha256": "c4a372156f08384b3e0d03394e89c69fa56db8da8b767b1145d7b77dd3048a01"
+        }
+      ]
+    },
+    {
+      "repo": "f0rreta/UnrestrictedCamera",
+      "name": "UnrestrictedCamera",
+      "paths": [
+        "unrestrictedcamera.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "unrestrictedcamera.asi",
+          "tag": "release",
+          "sha256": "35ca2d86c5feed194cf2099f4c5639bf7d20269b684b460f8f16321ecfad809e"
+        }
+      ]
+    },
+    {
+      "repo": "Fantastic-Dave/GTA-VI-YouTube-Music-Radio",
+      "name": "GTA-VI-YouTube-Music-Radio",
+      "paths": [
+        "vi_radio.asi",
+        "vi_radio.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.4.2",
+          "sha256": "c8c66a95c9b439de9de1bbf586d65c7e965bfd1e73a8b438bbf255bcc887eb68"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.4.2",
+          "sha256": "c8c66a95c9b439de9de1bbf586d65c7e965bfd1e73a8b438bbf255bcc887eb68"
+        }
+      ]
+    },
+    {
+      "repo": "fartcannon420/karma-control",
+      "name": "karma-control",
+      "paths": [
+        "karma_adjust.luau",
+        "karma_control.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "karma_adjust.luau",
+          "tag": "v1.1.1",
+          "sha256": "3ff045377c25544a8e6e17af8ce8db5e9caba886495544e44e6b3a8dd5cac69f"
+        },
+        {
+          "kind": "file",
+          "path": "karma_control.asi",
+          "tag": "v1.1.1",
+          "sha256": "08914e4a299dd7815c8c76905b411cef1d0274d1a4a6e21d90a7857db7a50382"
+        }
+      ]
+    },
+    {
+      "repo": "FeelFried/No-star-glare-GTA6",
+      "name": "No-star-glare-GTA6",
+      "paths": [
+        "no_star_glare.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "no_star_glare.luau",
+          "tag": "1.0",
+          "sha256": "e6bd587abe8cfb64a0995ac4f12893e02bc6ec8019dd8fd373b327745ac00f40"
+        }
+      ]
+    },
+    {
+      "repo": "frenchievi/french-touch",
+      "name": "french-touch",
+      "paths": [
+        "french-touch.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "french-touch.dll",
+          "tag": "v0.6.2",
+          "sha256": "eb8d6db839002b215ac259fa46573706526d06bfb03090780c1a3b94fc665445"
+        }
+      ]
+    },
+    {
+      "repo": "garuspl/gta6-gps-hud",
+      "name": "gta6-gps-hud",
+      "paths": [
+        "gpsarrows.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gpsarrows.asi",
+          "tag": "v1.6.0",
+          "sha256": "631642894e2afd414420e79a520dc7961c0bf5e3764eeb6302e3c7d532bb6c76"
+        }
+      ]
+    },
+    {
+      "repo": "garuspl/gta6-perfect-aim",
+      "name": "gta6-perfect-aim",
+      "paths": [
+        "perfectaim.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "perfectaim.asi",
+          "tag": "v1.1.0",
+          "sha256": "0845eb0a0985b59dc0559886dcc92408ce346703573b1fc36262e7e8d5081858"
+        }
+      ]
+    },
+    {
+      "repo": "Ghosty224/Professional-Lock",
+      "name": "Professional-Lock",
+      "paths": [
+        "professionallock.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "professionallock.asi",
+          "tag": "v1.0.1",
+          "sha256": "794b7d1444d9bd7560b8e6b8ca1b3661c1640b7aa9fe333bace81e7299a6e6b1"
+        }
+      ]
+    },
+    {
+      "repo": "Ghosty224/VicePulse-Your-own-radio",
+      "name": "VicePulse-Your-own-radio",
+      "paths": [
+        "vicepulse.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicepulse.asi",
+          "tag": "v2.2.0",
+          "sha256": "208d721fda991d335de1206c09fa89865e589d9f45dfbad23280d989f09b1509"
+        }
+      ]
+    },
+    {
+      "repo": "gorys4121/Larp-FFB-mod",
+      "name": "Larp-FFB-mod",
+      "paths": [
+        "wheelffb.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "wheelffb.asi",
+          "tag": "v3.1.0",
+          "sha256": "2cb9a9f5be1b6f2b538374744ef6ce0474ff2a6c786a2fbae695d0e80eae1596"
+        }
+      ]
+    },
+    {
+      "repo": "grosskeks/More-App-slots",
+      "name": "More-App-slots",
+      "paths": [
+        "vise-more-tiles.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vise-more-tiles.asi",
+          "tag": "1.0.0",
+          "sha256": "9398fbd8ea20724a7e5cb6cb7d3df42c7eb89700ff9804abfb898bf6cad36c3e"
+        }
+      ]
+    },
+    {
+      "repo": "grosskeks/Snake",
+      "name": "Snake",
+      "paths": [
+        "serpent.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "serpent.luau",
+          "tag": "1.0.1",
+          "sha256": "c79c52bbbe8d7621f0430bf423495dd9db7eb5ea13e8d9cfb762f4bae251580e"
+        }
+      ]
+    },
+    {
+      "repo": "grosskeks/VIPhoneApp",
+      "name": "VIPhoneApp",
+      "paths": [
+        "example.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "example.luau",
+          "tag": "REWRITE1.0.2",
+          "sha256": "547621852a61c2929f318fbafa7d03d366fed6c342e1ff377661a6ef1e12d5c0"
+        }
+      ]
+    },
+    {
+      "repo": "hamzahadu/SafeExit",
+      "name": "SafeExit",
+      "paths": [
+        "safeexit.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "safeexit.dll",
+          "tag": "v1.0.1",
+          "sha256": "0af4e57530efc3c1d81fe7ede9195ec9e04de77cf966f4088191eae614e8e34f"
+        }
+      ]
+    },
+    {
+      "repo": "HexAbyss/vice-patch",
+      "name": "vice-patch",
+      "paths": [
+        "vicepatch.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicepatch.dll",
+          "tag": "v1.3.1",
+          "sha256": "daf0cf2a7ef04c95acf09e54096886ce66fb3c7dadb7a743f423ed1cce29e504"
+        },
+        {
+          "kind": "file",
+          "path": "vicepatch.dll",
+          "tag": "v1.4.0",
+          "sha256": "d3340ec1f79f3d71f3b6525efb440cac44792d6baf91b8cd4382e2dec891ddcb"
+        }
+      ]
+    },
+    {
+      "repo": "huanyu-QAQ/TrainingRate",
+      "name": "TrainingRate",
+      "paths": [
+        "trainingrate.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "trainingrate.asi",
+          "tag": "v1.2.2",
+          "sha256": "b7deb8223e523735bf9cf7c6253b4df58310eee49d844013bf37bf8fa0086457"
+        }
+      ]
+    },
+    {
+      "repo": "huarata/BiggerWallet",
+      "name": "BiggerWallet",
+      "paths": [
+        "biggerwallet.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "biggerwallet.asi",
+          "tag": "v1.1",
+          "sha256": "2e4eb67b7ae35e5c5102fdcd0685a7c45305712d239c8156140e0c0df29b2795"
+        }
+      ]
+    },
+    {
+      "repo": "iggut/gta6-ifruit-companion",
+      "name": "gta6-ifruit-companion",
+      "paths": [
+        "ifruit-companion.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "ifruit-companion.asi",
+          "tag": "v0.9.0",
+          "sha256": "d9212243a0fc5879e36f53de8ce76534c0a40844e11f83a9a8ac53e42afc2d94"
+        }
+      ]
+    },
+    {
+      "repo": "iiMBdr/Islamic-GTA",
+      "name": "Islamic-GTA",
+      "paths": [
+        "islamicgta.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "islamicgta.asi",
+          "tag": "v1.2.0",
+          "sha256": "efbd69894a5fd601f26f9f4f7cd95311c222b91d02e35b54703d4df2a77311fc"
+        }
+      ]
+    },
+    {
+      "repo": "IkBrian/VI-CopBlips",
+      "name": "VI-CopBlips",
+      "paths": [
+        "vi-copblips.asi",
+        "vi-copblips.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-copblips.asi",
+          "tag": "v1.3.0",
+          "sha256": "840a92799802261431c2c6487b6137f990291da0e848294e94333bc69616bad5"
+        },
+        {
+          "kind": "file",
+          "path": "vi-copblips.dll",
+          "tag": "v1.3.0",
+          "sha256": "18e3e5204066a6f6cc5150098dc4f02b42b1ace308adfd8f99a0314e217e634d"
+        }
+      ]
+    },
+    {
+      "repo": "IkBrian/VI-Presence",
+      "name": "VI-Presence",
+      "paths": [
+        "vi-presence.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-presence.dll",
+          "tag": "v1.6.0",
+          "sha256": "93d1ee621ffb50c350f198249738d2809c2e1b028fde0c893cddacfe63ac9332"
+        }
+      ]
+    },
+    {
+      "repo": "IkBrian/VI-SeaLevel",
+      "name": "VI-SeaLevel",
+      "paths": [
+        "vi-sealevel.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-sealevel.dll",
+          "tag": "v1.0.0",
+          "sha256": "df42030b571aec6e90f4da91b2fb4798ed627586d86604dee748a727c2e4513e"
+        }
+      ]
+    },
+    {
+      "repo": "IkBrian/VI-Snow",
+      "name": "VI-Snow",
+      "paths": [
+        "vi-snow.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-snow.dll",
+          "tag": "v1.0.0",
+          "sha256": "b16e8dea438c4a6942564b690fd6e0127a3d2aa8180bdcb5b15a3106ea9d8fcd"
+        }
+      ]
+    },
+    {
+      "repo": "IkBrian/VI-Trainer",
+      "name": "VI-Trainer",
+      "paths": [
+        "vitrainer.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vitrainer.dll",
+          "tag": "v1.0.0",
+          "sha256": "31e5cb987ee78ed0a896f952e60ce48681d0de5cc255ba0172e4ecc8b451eca0"
+        }
+      ]
+    },
+    {
+      "repo": "iMex6K/FlyingCarsGTAVI",
+      "name": "FlyingCarsGTAVI",
+      "paths": [
+        "flyingcars.asi",
+        "flyingcars.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "flyingcars.asi",
+          "tag": "v1.1.0",
+          "sha256": "6072b2301118530d70cbc6dfdf908dfec06cf112d5b0aee8a7c17c67dc292d06"
+        },
+        {
+          "kind": "file",
+          "path": "flyingcars.luau",
+          "tag": "v1.1.0",
+          "sha256": "c5ddd1db704f29b383faa936922c6fec691d253a3a9fc46d1ac63ab6f7739f46"
+        }
+      ]
+    },
+    {
+      "repo": "isolyrc/Octane",
+      "name": "Octane",
+      "paths": [
+        "octane.asi",
+        "octane.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "octane.asi",
+          "tag": "v2.2.0",
+          "sha256": "ef8082a2243f0e45a74ae81f32eb5e43a541cd67585d1795e9636deb05b49ab0"
+        },
+        {
+          "kind": "file",
+          "path": "octane.dll",
+          "tag": "v2.2.0",
+          "sha256": "113bd812a74ae25a162fc9e8321ffcaa864a08de71997f0c6ce37770da701a57"
+        }
+      ]
+    },
+    {
+      "repo": "ItsReaperGirl/ProneRestored-VI",
+      "name": "ProneRestored-VI",
+      "paths": [
+        "pronerestored.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "pronerestored.asi",
+          "tag": "v0.1.3",
+          "sha256": "89e91cd91d68fdb8e6ff5736b13c2d6bee9486550d58087a1f4dc59a07a41d17"
+        }
+      ]
+    },
+    {
+      "repo": "itzdaimy/DiamondCasino",
+      "name": "DiamondCasino",
+      "paths": [
+        "diamondcasino.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "diamondcasino.asi",
+          "tag": "v0.4.0",
+          "sha256": "d5dab046eef2f97895f0a20b668db15563d3136a954c1820277e59755f11d73d"
+        }
+      ]
+    },
+    {
+      "repo": "itzdaimy/RealDeath",
+      "name": "RealDeath",
+      "paths": [
+        "realdeath.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "realdeath.asi",
+          "tag": "v0.5.0",
+          "sha256": "e0ae27a42ac96cd8a42760736938ef240034968cd9ea11a7f0c3608209f38df2"
+        }
+      ]
+    },
+    {
+      "repo": "itzdaimy/Ringtone6",
+      "name": "Ringtone6",
+      "paths": [
+        "ringtone6.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "ringtone6.dll",
+          "tag": "v0.1.0",
+          "sha256": "6ecebe092fb2a0069c82c9b4fb4d6582eab5863244b7bbd1ab20b6312f31204b"
+        }
+      ]
+    },
+    {
+      "repo": "itzdaimy/Veyron",
+      "name": "Veyron",
+      "paths": [
+        "veyron.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "veyron.asi",
+          "tag": "v0.7.2",
+          "sha256": "38584852985476756551e6bf382432f1bbcd5ebfb1e91ae4557dd24a999dfbf5"
+        }
+      ]
+    },
+    {
+      "repo": "JamesCicada/unlock-doors",
+      "name": "unlock-doors",
+      "paths": [
+        "unlock_doors.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "unlock_doors.luau",
+          "tag": "v1.0.0",
+          "sha256": "40dc4c3676b8b92c48204d486c8f153b4f1f61b7ef36cb6637519983b1f74866"
+        }
+      ]
+    },
+    {
+      "repo": "jazzuui/AtlasVI",
+      "name": "AtlasVI",
+      "paths": [
+        "atlasviloader.asi",
+        "atlasvitravel.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "atlasviloader.asi",
+          "tag": "v1.14.0",
+          "sha256": "29575c61db5278299081683ecb552a1cd3f8db36477b1c940809f478c3a5993a"
+        },
+        {
+          "kind": "file",
+          "path": "atlasvitravel.asi",
+          "tag": "v1.14.0",
+          "sha256": "aa9bd014758aa916a9ad3f5b8122f3ef38712d04b85f0b79d6874e16366c5734"
+        }
+      ]
+    },
+    {
+      "repo": "JGtm/OutfitOrder",
+      "name": "OutfitOrder",
+      "paths": [
+        "outfit_order.asi",
+        "outfit_order.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "outfit_order.asi",
+          "tag": "v0.3.0",
+          "sha256": "d4d833b47ec00ab4596fb07e9830724e80fdfc70747a3016b09d2b167a0d0e1d"
+        },
+        {
+          "kind": "file",
+          "path": "outfit_order.luau",
+          "tag": "v0.3.0",
+          "sha256": "59b9effb31f17a906d3865ac863232b5dbd07fb60f54282b6c9d9d5a7051cec9"
+        },
+        {
+          "kind": "file",
+          "path": "outfit_order.asi",
+          "tag": "v0.5.2",
+          "sha256": "5b1487dc0f5bc4505d799de59722569c5bec6e6d032a8a8eb68e7224db3f67ea"
+        },
+        {
+          "kind": "file",
+          "path": "outfit_order.luau",
+          "tag": "v0.5.2",
+          "sha256": "6c2deae1a9298015ad64dc6c7d4b23ca8baf25b55d374c57eec42d02e088b46a"
+        }
+      ]
+    },
+    {
+      "repo": "JGtm/Retrace",
+      "name": "Retrace",
+      "paths": [
+        "retrace.asi",
+        "retracemap.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "retrace.asi",
+          "tag": "v0.17.1",
+          "sha256": "21615e741e7a41c1d40e5044085b4b3866fd880a33df72837e8613a6ba6302dc"
+        },
+        {
+          "kind": "file",
+          "path": "retracemap.asi",
+          "tag": "v0.17.1",
+          "sha256": "bbf6402966441f8eead4f1553937ef89cff6e73b8242d078237498362f764ef8"
+        }
+      ]
+    },
+    {
+      "repo": "JGtm/Sundial",
+      "name": "Sundial",
+      "paths": [
+        "sundial.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "sundial.asi",
+          "tag": "v0.4.0",
+          "sha256": "e7de061cc868ae9bdb8d575aa2d6e92cea39c74400b8ae657ea341fe95b92f62"
+        }
+      ]
+    },
+    {
+      "repo": "JGtm/WeaponCompare",
+      "name": "WeaponCompare",
+      "paths": [
+        "weapon_compare.asi",
+        "weapon_compare.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "weapon_compare.asi",
+          "tag": "v0.7.2",
+          "sha256": "edc6f320d4d6802f39c0ef3fb009e0e357e401a5ad112a08fb25b06680adadad"
+        },
+        {
+          "kind": "file",
+          "path": "weapon_compare.luau",
+          "tag": "v0.7.2",
+          "sha256": "73b822e5602f44f15a135ae20f60bd12df6468c77822e015ed717a73d56618fe"
+        }
+      ]
+    },
+    {
+      "repo": "JGtm/Whispers",
+      "name": "Whispers",
+      "paths": [
+        "pistes_sms.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "pistes_sms.luau",
+          "tag": "v0.31.0",
+          "sha256": "661b5b75d351a86e721480433f1a200f29ecc9781228349abd9df57b57cd29c2"
+        }
+      ]
+    },
+    {
+      "repo": "JhonCondor/RadioSubtitles",
+      "name": "RadioSubtitles",
+      "paths": [
+        "radio_subtitles.asi",
+        "radio_subtitles.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "radio_subtitles.asi",
+          "tag": "v1.1",
+          "sha256": "cd94e2e6292b022ddef0c983d3f23a93c20131c72ade179e35e1449cc4c1bda4"
+        },
+        {
+          "kind": "file",
+          "path": "radio_subtitles.luau",
+          "tag": "v1.1",
+          "sha256": "577f9aac6579f00ea1af0b8a69b3a7f2cfd0e27f557ad5fc325340a679d6cbe5"
+        }
+      ]
+    },
+    {
+      "repo": "JiggsNephron/rotating-quicksave",
+      "name": "rotating-quicksave",
+      "paths": [
+        "quicksave_ring.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "quicksave_ring.dll",
+          "tag": "v0.1.12",
+          "sha256": "718d2c35489a3233ef22c834a5f0c9481d8befd626e7691247a8fcfecf71af70"
+        }
+      ]
+    },
+    {
+      "repo": "Johan0o0/GTA-VI-Deezer-Radio",
+      "name": "GTA-VI-Deezer-Radio",
+      "paths": [
+        "vi_radio.asi",
+        "vi_radio.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.4.0",
+          "sha256": "26293360ce5dd597410b264d35b55e9a5c587898994a931bddd3f4e91f30cde9"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.4.0",
+          "sha256": "26293360ce5dd597410b264d35b55e9a5c587898994a931bddd3f4e91f30cde9"
+        }
+      ]
+    },
+    {
+      "repo": "JoJohanse/insideFM-local-zh",
+      "name": "insideFM-local-zh",
+      "paths": [
+        "insidefm.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "insidefm.asi",
+          "tag": "v1.2.1",
+          "sha256": "cc2daf62315533941503b3ae5210f7d4d3b965dc56ba9843cd8205e380239f96"
+        }
+      ]
+    },
+    {
+      "repo": "jurrebuunk/jacked",
+      "name": "jacked",
+      "paths": [
+        "jacked_bridge.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "jacked_bridge.luau",
+          "tag": "v2.0.0",
+          "sha256": "07984f7703ebf45086f1f12a0717bfc9aa9e367eafb6e9b28ff0fd3d7094d337"
+        }
+      ]
+    },
+    {
+      "repo": "kAly-59/armor-over-jacket",
+      "name": "armor-over-jacket",
+      "paths": [
+        "armoroverjacket.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "armoroverjacket.dll",
+          "tag": "v1.2.0",
+          "sha256": "2cb8c0bc49114e3c614f699d6ccf8565b052723d1495c4c8ac681d658bec4a4b"
+        }
+      ]
+    },
+    {
+      "repo": "KatanaCZ/leonida-link",
+      "name": "leonida-link",
+      "paths": [
+        "leonidalink.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonidalink.asi",
+          "tag": "v1.4.1",
+          "sha256": "f50f1e872dee375ed12410a6f35fa24fa5894f383ad420258f89163234f52715"
+        }
+      ]
+    },
+    {
+      "repo": "keiranross/HelpMe",
+      "name": "HelpMe",
+      "paths": [
+        "helpme.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "helpme.luau",
+          "tag": "v1.1.0",
+          "sha256": "6b2461f517c5c9e0f06ca3f70b97b045ce0c45aba387a4897ed6c7a2c3e4439c"
+        }
+      ]
+    },
+    {
+      "repo": "keiranross/lightbar",
+      "name": "lightbar",
+      "paths": [
+        "lightbar.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "lightbar.luau",
+          "tag": "v1.4.0",
+          "sha256": "50b0e0f1689d2a7fdbde46bdb531f1655cd76009f1bbc2254790ea522fecd267"
+        }
+      ]
+    },
+    {
+      "repo": "keiranross/nofilter",
+      "name": "nofilter",
+      "paths": [
+        "nofilter.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nofilter.luau",
+          "tag": "v1.2.0",
+          "sha256": "6e7ef3c4aba4f4e163f59cda0ee1a5ab49bef0a8e571a582aec1d8a4f8ce3494"
+        }
+      ]
+    },
+    {
+      "repo": "keiranross/Ofhorse",
+      "name": "Ofhorse",
+      "paths": [
+        "horseride.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "horseride.luau",
+          "tag": "v1.0.0",
+          "sha256": "422cf78f4ed33d090c11336ab3906a0df5fb89bbd849bbdf0ee71f96d606f138"
+        }
+      ]
+    },
+    {
+      "repo": "keiranross/SorryOfficer",
+      "name": "SorryOfficer",
+      "paths": [
+        "sorryofficer.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "sorryofficer.luau",
+          "tag": "v1.3.1",
+          "sha256": "5334f9b63d0ef4ef11836b89ca18b7af01ec395c2a5c3ca2df00a394530708a6"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/CodeTap-GTA6",
+      "name": "CodeTap-GTA6",
+      "paths": [
+        "codetap.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "codetap.asi",
+          "tag": "v1.0.0",
+          "sha256": "c3c00d55cd5733529d523c7c8be8c0b1247bdc44f482d10de721cdc9f96ba084"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Dead-Line-GTA6",
+      "name": "Dead-Line-GTA6",
+      "paths": [
+        "payphoneassassins.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "payphoneassassins.asi",
+          "tag": "v1.1",
+          "sha256": "9cad809e8a8b60dd7e450b5e03eab85e27ffb9df487202cab9191fdf022f92d4"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Doloresgotchi-GTA-6-iFruit-App-for-iFruitStore",
+      "name": "Doloresgotchi-GTA-6-iFruit-App-for-iFruitStore",
+      "paths": [
+        "doloresclock.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "doloresclock.asi",
+          "tag": "1.0.3",
+          "sha256": "51aadb1a3015fc15a1fe7f54ead80c0d3230a7a61d210898531c48d6bebcdb80"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Doloresgotchi-GTA-6-VISE-App",
+      "name": "Doloresgotchi-GTA-6-VISE-App",
+      "paths": [
+        "doloresgotchi.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "doloresgotchi.luau",
+          "tag": "v1.0.0",
+          "sha256": "e9956e7c9a7ee66e0c6a9c44cf14c9693d5590b6b8e4444d3b5c2c475442ca94"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Fight-Club-GTA6",
+      "name": "Fight-Club-GTA6",
+      "paths": [
+        "fightclub.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fightclub.asi",
+          "tag": "v2",
+          "sha256": "5838902e8c3b046f852361d46d0d11e4008a51b825ace4351e0ac576062d2ec7"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/MethDistribution-GTA6",
+      "name": "MethDistribution-GTA6",
+      "paths": [
+        "methdistribution.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "methdistribution.asi",
+          "tag": "v1.0.1",
+          "sha256": "40e762fe23d28297629cad58d176173c825a9752179afd9f71f58928d94d52c2"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Modesty-GTA6",
+      "name": "Modesty-GTA6",
+      "paths": [
+        "modesty.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "modesty.asi",
+          "tag": "v0.23.1",
+          "sha256": "4447e767f272c24b998df93d70137bcf6c322c107f3ac214db9fe090f3d67491"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Rampages-GTA6",
+      "name": "Rampages-GTA6",
+      "paths": [
+        "rampages.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "rampages.asi",
+          "tag": "1.3.1",
+          "sha256": "2774ea9450d138a7db1b8e7862597164aa7fb2b84c0d1b41a68c917d372fd37e"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Roll-Club-GTA6",
+      "name": "Roll-Club-GTA6",
+      "paths": [
+        "rollclub.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "rollclub.asi",
+          "tag": "v67",
+          "sha256": "65be02e77f2ec96a4d09b314c93fc96c4b30ef3b176fd59f9c76b83cce06d957"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Tempo-GTA6",
+      "name": "Tempo-GTA6",
+      "paths": [
+        "tempo.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "tempo.asi",
+          "tag": "v1.0.1",
+          "sha256": "beda774c4dc0d7798cee748d947ce3ddb5b58c6846598281c404b0e8929ab866"
+        }
+      ]
+    },
+    {
+      "repo": "KingofKFCJamal/Vehicle-Missions-GTA6",
+      "name": "Vehicle-Missions-GTA6",
+      "paths": [
+        "vehiclemissions.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vehiclemissions.asi",
+          "tag": "v1.74",
+          "sha256": "793820d8f9801faaede7c9051713129b16b016c987d5a80ce41d613d23074808"
+        }
+      ]
+    },
+    {
+      "repo": "kingsupreme89/ZoeLife",
+      "name": "ZoeLife",
+      "paths": [
+        "zoelife.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "zoelife.asi",
+          "tag": "build13",
+          "sha256": "ba0b15ce452bcdad16d43dbb738d2b0da52e81b8365738fd0c082ad6eba23f1b"
+        }
+      ]
+    },
+    {
+      "repo": "kipavy/gta6-wheel",
+      "name": "gta6-wheel",
+      "paths": [
+        "gta6_wheel.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6_wheel.dll",
+          "tag": "v0.9.1",
+          "sha256": "cdff351d7871d379e7c360bc794cd4d645183f6cf1e2ce860b9d2082a34004e1"
+        }
+      ]
+    },
+    {
+      "repo": "KronosQC21/Kronos-True-Traffic",
+      "name": "Kronos-True-Traffic",
+      "paths": [
+        "kronostruetraffic.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "kronostruetraffic.asi",
+          "tag": "Release",
+          "sha256": "55375e96ed36482ac9382689300bad8e397df0d4d114eff7e7ca3a926ee1f276"
+        }
+      ]
+    },
+    {
+      "repo": "KronosQC21/KronosWagerFightClub",
+      "name": "KronosWagerFightClub",
+      "paths": [
+        "fightclub.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fightclub.asi",
+          "tag": "v1.4.0",
+          "sha256": "7fdc2eeea5bde652da6b2da8874e1f06573145651de66f47425a361e019d3bdf"
+        }
+      ]
+    },
+    {
+      "repo": "KRTBRT/NoMoreForcedWalk",
+      "name": "NoMoreForcedWalk",
+      "paths": [
+        "nomoreforcedwalk.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nomoreforcedwalk.asi",
+          "tag": "v1.1.0",
+          "sha256": "ffcc3fc5e1def1a9d950f5047f9c0e108e6eeab42c490007a062771d571aca92"
+        }
+      ]
+    },
+    {
+      "repo": "kunaiss/GTA-6-Custom-Radio-Station",
+      "name": "GTA-6-Custom-Radio-Station",
+      "paths": [
+        "gta6-custom-radio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6-custom-radio.asi",
+          "tag": "v2.1.0",
+          "sha256": "a5a327d77c8cbe08e84716c3c74e3b57af80e1e57ba21deb255d4bf24723e2fb"
+        }
+      ]
+    },
+    {
+      "repo": "Lacimaci01/firstpersonforVI",
+      "name": "firstpersonforVI",
+      "paths": [
+        "head_camera.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "head_camera.luau",
+          "tag": "Release",
+          "sha256": "ff11301e05e5d8307ca3a4978ff47c358fcb23b99c6cb40a7096b7420d76f593"
+        }
+      ]
+    },
+    {
+      "repo": "LajlaCode/vice-sportsbook",
+      "name": "vice-sportsbook",
+      "paths": [
+        "vice_sportsbook.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vice_sportsbook.luau",
+          "tag": "v2.1.3",
+          "sha256": "51c686f03c73edb91978a777582b7c9a24e638f21a721ad847aa5dac40d1d083"
+        }
+      ]
+    },
+    {
+      "repo": "larbob1/Lards-Speedometer",
+      "name": "Lards-Speedometer",
+      "paths": [
+        "lardsspeedo.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "lardsspeedo.dll",
+          "tag": "v0.1.0-experimental.1",
+          "sha256": "47ae716a4f288951fb9307cc2e57c7a8a97cee1d6f22b54084f90d458b1120e2"
+        }
+      ]
+    },
+    {
+      "repo": "leaveret/leaverets-qol",
+      "name": "leaverets-qol",
+      "paths": [
+        "leaveretsqol.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leaveretsqol.asi",
+          "tag": "v2.8.0",
+          "sha256": "e4174b5003b1ab8942891d86f50a18df1351e913403b333343d14b8990117453"
+        }
+      ]
+    },
+    {
+      "repo": "lethaltoast/FruitBowl",
+      "name": "FruitBowl",
+      "paths": [
+        "fruitbowl.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fruitbowl.luau",
+          "tag": "v1.3.0",
+          "sha256": "d1477daa0ea1118e31076810b62cbc787eec9e9b892e122a5fa76e457eb906ee"
+        }
+      ]
+    },
+    {
+      "repo": "lethaltoast/MinimapBlips",
+      "name": "MinimapBlips",
+      "paths": [
+        "minimap-blips.asi",
+        "minimap_blips.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "minimap-blips.asi",
+          "tag": "v1.6.0",
+          "sha256": "f0e23b6e01d7a8805f77f6b0821dd0892330b80c8d4b24ffb245b5111c4eafb5"
+        },
+        {
+          "kind": "file",
+          "path": "minimap_blips.luau",
+          "tag": "v1.6.0",
+          "sha256": "b10fb3233538e2b3c645a80512a35f5f6d583693830d0d39ad8444b80837ecb5"
+        }
+      ]
+    },
+    {
+      "repo": "lethaltoast/vcOS",
+      "name": "vcOS",
+      "paths": [
+        "vcos-overlay.asi",
+        "vcos.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vcos-overlay.asi",
+          "tag": "v1.1.0",
+          "sha256": "e1ac6ec3e738d3e44536f8688e530f6baf9ca8d536fc0ac197f642a3dce7303e"
+        },
+        {
+          "kind": "file",
+          "path": "vcos.luau",
+          "tag": "v1.1.0",
+          "sha256": "38ed04dd9e567f86248fae729805a4eb80291dcbfd3b904ea5c67d3865d15f9a"
+        }
+      ]
+    },
+    {
+      "repo": "LinuxStork/GrandTheftDroneVI",
+      "name": "GrandTheftDroneVI",
+      "paths": [
+        "grandtheftdronevi.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "grandtheftdronevi.asi",
+          "tag": "v0.12.1",
+          "sha256": "e800cfb1968d37ad3819eccf015c65c8da513d581b0696ae7b7a89c33a752eab"
+        }
+      ]
+    },
+    {
+      "repo": "Lqpv/CarsVIMod",
+      "name": "CarsVIMod",
+      "paths": [
+        "carsvimod.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "carsvimod.dll",
+          "tag": "v1.9.0",
+          "sha256": "43c90adcae6f4aef44528425abc1d2eafb8811adeee47434010d4da70bafb853"
+        }
+      ]
+    },
+    {
+      "repo": "majiclama97531-creator/clerk-shop",
+      "name": "clerk-shop",
+      "paths": [
+        "clerk_shop.asi",
+        "clerk_shop.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "clerk_shop.asi",
+          "tag": "v0.7.3",
+          "sha256": "eb92a454369e2ca50bc2018a93bd5218eeb9c263544bdaaf76dbc58fbcf81dad"
+        },
+        {
+          "kind": "file",
+          "path": "clerk_shop.luau",
+          "tag": "v0.7.3",
+          "sha256": "4523cc912514b46ceb94d52c2e9e21a17d366616da96ad7342e070301a82776f"
+        }
+      ]
+    },
+    {
+      "repo": "marksam95/VI-Gas-Can-Refuel",
+      "name": "VI-Gas-Can-Refuel",
+      "paths": [
+        "gascanrefuel.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gascanrefuel.asi",
+          "tag": "0.2",
+          "sha256": "88f8b44352a9a67b541263fb4d1c65adf77c6ce7dd3e091cd38be9a85383a54d"
+        }
+      ]
+    },
+    {
+      "repo": "MART1NVNNNN/MTVI",
+      "name": "MTVI",
+      "paths": [
+        "mtvi.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "mtvi.asi",
+          "tag": "v1.0.4",
+          "sha256": "2baa9283f6d5e4543892f2cd752313c204a349546c11626372104d18cdf7d367"
+        }
+      ]
+    },
+    {
+      "repo": "MenfaMAN/auxvi",
+      "name": "auxvi",
+      "paths": [
+        "spotify_radio.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "spotify_radio.asi",
+          "tag": "v0.10.4",
+          "sha256": "872c4b64b25c570c85ea1edc8cf8214aca83079962232145e8376765a57cf7e6"
+        }
+      ]
+    },
+    {
+      "repo": "meowyami/SpiderVI",
+      "name": "SpiderVI",
+      "paths": [
+        "spidervi.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "spidervi.luau",
+          "tag": "v0.1",
+          "sha256": "a2daf82f365b86d1ea70266265bfdd600d380b73151a519bac0f058beb60fe25"
+        }
+      ]
+    },
+    {
+      "repo": "Mickstad/sandbox-mode",
+      "name": "sandbox-mode",
+      "paths": [
+        "sandboxmode.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "sandboxmode.asi",
+          "tag": "v0.5.1",
+          "sha256": "ae5353573b1993a6c873737470200068bbc9de634cef65eac397285613c16255"
+        }
+      ]
+    },
+    {
+      "repo": "mikakod/MKTrainerVI",
+      "name": "MKTrainerVI",
+      "paths": [
+        "mktrainervi.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "mktrainervi.dll",
+          "tag": "v0.3.0",
+          "sha256": "dfc096705d7073296870a9f49eb900fc81eaedb568d0620f487b337087d13c8a"
+        }
+      ]
+    },
+    {
+      "repo": "Mimiasfff/Mimis-police-overhall",
+      "name": "Mimis-police-overhall",
+      "paths": [
+        "mimipolicesettings.asi",
+        "speedingpolice.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "mimipolicesettings.asi",
+          "tag": "1.7.2",
+          "sha256": "3f22f490daab142e2d3d9ffddfe19ecf4f8583d88662e2c595e1f057a822940b"
+        },
+        {
+          "kind": "file",
+          "path": "speedingpolice.luau",
+          "tag": "1.7.2",
+          "sha256": "0783f1591aee25e9931a6c03b0152af146d1b8de9bafead72f934e1f06fa6943"
+        }
+      ]
+    },
+    {
+      "repo": "MistaOmega/VItals",
+      "name": "VItals",
+      "paths": [
+        "vitals.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vitals.asi",
+          "tag": "v0.3.4",
+          "sha256": "ff7743948e05ce5bee99df01644becb871abfdfd609517fbc49b82c668578d89"
+        }
+      ]
+    },
+    {
+      "repo": "MonolithBI/Eq-Transmission-control",
+      "name": "Eq-Transmission-control",
+      "paths": [
+        "manualtransmission.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "manualtransmission.asi",
+          "tag": "v0.1.0",
+          "sha256": "6e91c903e0f572eddd2d07784ad34ba217e499160820e95ee78029a636305948"
+        }
+      ]
+    },
+    {
+      "repo": "mrbolton93/CarryAll",
+      "name": "CarryAll",
+      "paths": [
+        "carryall.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "carryall.asi",
+          "tag": "v0.5.3",
+          "sha256": "c43bd106bef17223cc01b29d4d0550a25606e566c5e8cdef285a761aa85a3149"
+        }
+      ]
+    },
+    {
+      "repo": "NickStemerdink/ZPEFM",
+      "name": "ZPEFM",
+      "paths": [
+        "zpefm.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "zpefm.asi",
+          "tag": "v2.0.0",
+          "sha256": "afd8cf1990acb8c7977332521f683bc4253382f834e37f9a3a8edbbd738f382f"
+        }
+      ]
+    },
+    {
+      "repo": "noburuboer/gta6-honor-editor",
+      "name": "gta6-honor-editor",
+      "paths": [
+        "honor_editor.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "honor_editor.luau",
+          "tag": "v1.1.1",
+          "sha256": "e94316f227d390f91103368fdab29aee8e6c6a7f79922e76ea1102053c547634"
+        }
+      ]
+    },
+    {
+      "repo": "noburuboer/gta6-no-honor",
+      "name": "gta6-no-honor",
+      "paths": [
+        "no_honor.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "no_honor.luau",
+          "tag": "v1.1.1",
+          "sha256": "1e82325d9ed781e548d4f0de5907bed7af0cb3275d5150abc2380be1c1aae19b"
+        }
+      ]
+    },
+    {
+      "repo": "noburuboer/gta6-no-relationship",
+      "name": "gta6-no-relationship",
+      "paths": [
+        "no_relationship.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "no_relationship.luau",
+          "tag": "v1.0.1",
+          "sha256": "ae86bf03d12601fc2338e79c4cd02c3dba4080273596dade6d32257720627f0f"
+        }
+      ]
+    },
+    {
+      "repo": "noburuboer/gta6-relationship-editor",
+      "name": "gta6-relationship-editor",
+      "paths": [
+        "relationship_editor.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "relationship_editor.luau",
+          "tag": "v1.0.1",
+          "sha256": "98a4d68453d895dd41e17d96b764b232714f0cc7fcacb5ac87109ba4353919de"
+        }
+      ]
+    },
+    {
+      "repo": "nocturnalworship5-glitch/gta6-adaptive-fps-guardian",
+      "name": "gta6-adaptive-fps-guardian",
+      "paths": [
+        "adaptive_fps_guardian.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "adaptive_fps_guardian.luau",
+          "tag": "v1.0.1",
+          "sha256": "69f809a5cbfab26c1b2665f709ee285cbf0500d79b165b2ef599453d99d87355"
+        }
+      ]
+    },
+    {
+      "repo": "nocturnalworship5-glitch/gta6-autopilot-chauffeur",
+      "name": "gta6-autopilot-chauffeur",
+      "paths": [
+        "autopilot_chauffeur.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "autopilot_chauffeur.luau",
+          "tag": "v1.0.1",
+          "sha256": "619ed8c3d2e471793522ecbb6a1dab4465c23ba9bd5ee06c83f4828a98624c8e"
+        }
+      ]
+    },
+    {
+      "repo": "nocturnalworship5-glitch/gta6-golden-hour-director",
+      "name": "gta6-golden-hour-director",
+      "paths": [
+        "golden_hour_director.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "golden_hour_director.luau",
+          "tag": "v1.0.1",
+          "sha256": "917eef7e9f9a58d42728a49f83f9425f91a676b61aa7bddf67375bad51d811f6"
+        }
+      ]
+    },
+    {
+      "repo": "NoPantsDev/wardrobe-wheel",
+      "name": "wardrobe-wheel",
+      "paths": [
+        "wardrobe_wheel.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "wardrobe_wheel.asi",
+          "tag": "v1.2.1",
+          "sha256": "bad71a0cf5de9043bfa1059513ad4e64fa73ca63afe06665393acbfd3aeaff9f"
+        },
+        {
+          "kind": "file",
+          "path": "wardrobe_wheel.asi",
+          "tag": "v1.3.1",
+          "sha256": "9c94ae6b0233371f02d8653589b6393fe1b43aa2a421cd1fe60baefc577c1e53"
+        }
+      ]
+    },
+    {
+      "repo": "Parkeriscoo/RemoveStore",
+      "name": "RemoveStore",
+      "paths": [
+        "removestore.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "removestore.dll",
+          "tag": "release",
+          "sha256": "948072143ca6cf400ffe9e4bc9ab34852cfd10d7ccd3d422cd403a33009c7cf4"
+        }
+      ]
+    },
+    {
+      "repo": "Parricidium/s21carloader",
+      "name": "s21carloader",
+      "paths": [
+        "s21carloader.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "s21carloader.dll",
+          "tag": "s21carloader-v1.3",
+          "sha256": "f7a4c5ed6ac79523f106d9b2cc492ea9df724bdd8534dabcef70c58c13015364"
+        }
+      ]
+    },
+    {
+      "repo": "pauliusmed/gta-kaunas-2",
+      "name": "gta-kaunas-2",
+      "paths": [
+        "lt_hook.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "lt_hook.dll",
+          "tag": "v0.4.25",
+          "sha256": "8d032eb0c74f4068acf71c0fc65a7bd684c247e317dd771a7a8c935cfa32f2af"
+        }
+      ]
+    },
+    {
+      "repo": "paulohenriquekavasouza/vicenativeels",
+      "name": "vicenativeels",
+      "paths": [
+        "vicenativeels.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicenativeels.asi",
+          "tag": "v1.1.1",
+          "sha256": "5eb87b7be001c037c48680148925558a689dc0790387247f2add0e087b5db9ed"
+        }
+      ]
+    },
+    {
+      "repo": "paulohenriquekavasouza/viceunbound",
+      "name": "viceunbound",
+      "paths": [
+        "viceunbound.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "viceunbound.asi",
+          "tag": "v1.0.1",
+          "sha256": "b3d8516940dafe8739d6010cd07341a76b0089be3dd40ae289063b7f9602ce2a"
+        }
+      ]
+    },
+    {
+      "repo": "PEVsufferer/ViceCam",
+      "name": "ViceCam",
+      "paths": [
+        "vicecam.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicecam.asi",
+          "tag": "v1.2.2",
+          "sha256": "ba7c7714cf51fdbe6543b92390b5d07efb6a154ec0faefd383b4592a267eb354"
+        }
+      ]
+    },
+    {
+      "repo": "PEVsufferer/ViceCrash",
+      "name": "ViceCrash",
+      "paths": [
+        "vicecrash.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vicecrash.asi",
+          "tag": "v1.2.1",
+          "sha256": "11aa9db102e6f4756c8bcb0e30f439457e5cde1db572c6853cbd5fc1d57c77ed"
+        }
+      ]
+    },
+    {
+      "repo": "PEVsufferer/VImenu",
+      "name": "VImenu",
+      "paths": [
+        "vimenu.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vimenu.asi",
+          "tag": "v1.2.2",
+          "sha256": "0f6e9ebe72881b7136db21b6d820581a16c804c3478ef5039340591df2feb59f"
+        }
+      ]
+    },
+    {
+      "repo": "PiToOTer/Obsidian",
+      "name": "Obsidian",
+      "paths": [
+        "obsidian.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "obsidian.asi",
+          "tag": "v1.1.0",
+          "sha256": "f7a9cde9afa9f0f9ed2c51dcbbb738c7be06a948660ab2b19d60ff7038861fde"
+        }
+      ]
+    },
+    {
+      "repo": "PrometheusOW/FairWitness",
+      "name": "FairWitness",
+      "paths": [
+        "fairwitness.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fairwitness.luau",
+          "tag": "v0.1.2",
+          "sha256": "33ab8ae33b20318aeb356db70bf9b29f18d4846c821a2f9f6c28512deb2d8040"
+        }
+      ]
+    },
+    {
+      "repo": "psd8p9czyk-lang/AllGarages99",
+      "name": "AllGarages99",
+      "paths": [
+        "allgarages99.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "allgarages99.asi",
+          "tag": "v1.0.4",
+          "sha256": "01799b3d9f3e1ed961dc455feb546957e8c11e7c01ba492cb1aea19ef52c4d78"
+        }
+      ]
+    },
+    {
+      "repo": "qub3d2/gta6-radio-wheel",
+      "name": "gta6-radio-wheel",
+      "paths": [
+        "radiowheel.asi",
+        "radiowheelmenu.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "radiowheel.asi",
+          "tag": "v0.12.1",
+          "sha256": "a9a03066c1aa31797d26f90e903704641268450053953c1b9154d975b71bdc4b"
+        },
+        {
+          "kind": "file",
+          "path": "radiowheelmenu.dll",
+          "tag": "v0.12.1",
+          "sha256": "b60bca4db06a34e87fb2008b43fd89f0d7105dd3a8763ad3185e9818008388e2"
+        },
+        {
+          "kind": "file",
+          "path": "radiowheel.asi",
+          "tag": "v0.13.0",
+          "sha256": "302ec41cfe1eb18401c2433451c8742acbfe63caaf15649641fea24c54068e7e"
+        },
+        {
+          "kind": "file",
+          "path": "radiowheelmenu.dll",
+          "tag": "v0.13.0",
+          "sha256": "093d1813397f42dd274ae0b885893370bbe2bfba6aca8e0c0f4f6eeac89b7485"
+        }
+      ]
+    },
+    {
+      "repo": "Rafael2019/calm-sea",
+      "name": "calm-sea",
+      "paths": [
+        "calmsea.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "calmsea.asi",
+          "tag": "v1.0.0",
+          "sha256": "d6b4549cf1eb2e5cef30443cce97c755e7c9581c609276323ead381ea626ece7"
+        }
+      ]
+    },
+    {
+      "repo": "Raxu14/palmline",
+      "name": "palmline",
+      "paths": [
+        "palmline.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "palmline.dll",
+          "tag": "v0.2.1",
+          "sha256": "fbcd5ce3f17b7bc91a5be55fccdf84324e336f1c7ff827b2b3274103f60361d8"
+        }
+      ]
+    },
+    {
+      "repo": "RazerCodes/WardrobeFreedom",
+      "name": "WardrobeFreedom",
+      "paths": [
+        "wardrobefreedom.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "wardrobefreedom.asi",
+          "tag": "v1.3.0",
+          "sha256": "21e7a5e3dc01377c213fef7bdc397735c1a00fb8b266d419d4434cb71babc31c"
+        }
+      ]
+    },
+    {
+      "repo": "realdegrees/GrooveAnywhere",
+      "name": "GrooveAnywhere",
+      "paths": [
+        "grooveanywhere.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "grooveanywhere.asi",
+          "tag": "v1.3.0",
+          "sha256": "a8007198f338f0486a225582b393d956a5b547c8510c20138e888c51af8c7bde"
+        }
+      ]
+    },
+    {
+      "repo": "realdegrees/KeepHeadphones",
+      "name": "KeepHeadphones",
+      "paths": [
+        "keepheadphones.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "keepheadphones.asi",
+          "tag": "v1.1.0",
+          "sha256": "0e5abab0eaf43104f5f5dc425c3908aa05c0c8c6b1631b5bf666a731c10cdd98"
+        }
+      ]
+    },
+    {
+      "repo": "realdegrees/VolumeTiers",
+      "name": "VolumeTiers",
+      "paths": [
+        "volumetiers.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "volumetiers.asi",
+          "tag": "v1.0.0",
+          "sha256": "8bc811dc6a519f6e5f5131f9c4dfbddfc165152100fe4b8e09a8812ae825b1e7"
+        }
+      ]
+    },
+    {
+      "repo": "reqlay/fp-drivecam",
+      "name": "fp-drivecam",
+      "paths": [
+        "fp_drivecam.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fp_drivecam.dll",
+          "tag": "v0.6.3",
+          "sha256": "cf7395202cf005eb28953e67298e04211b70c992219dc92201e2110ff3b61c6c"
+        }
+      ]
+    },
+    {
+      "repo": "rodrigovieira181-cpu/OwlTrainer",
+      "name": "OwlTrainer",
+      "paths": [
+        "owltrainer.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "owltrainer.dll",
+          "tag": "v0.4",
+          "sha256": "1eadd076ef990924d75f5ba9cae260e8d4f1d3ec7a369922d2a9dc2f079cb629"
+        }
+      ]
+    },
+    {
+      "repo": "rubidadium/show-me-the-logos",
+      "name": "show-me-the-logos",
+      "paths": [
+        "show-me-the-logos.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "show-me-the-logos.asi",
+          "tag": "1.0.1",
+          "sha256": "50e491108d328e1f44fe84751b39fc69a9c6151dad4c77ad398d1b8070de208b"
+        }
+      ]
+    },
+    {
+      "repo": "S3RAPH-1M/OpenVault",
+      "name": "OpenVault",
+      "paths": [
+        "vault-open.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vault-open.asi",
+          "tag": "build-9",
+          "sha256": "c640f721207c3a0699dbd961a09e2a6004f67a85fea4216b92705fe5401789c6"
+        }
+      ]
+    },
+    {
+      "repo": "sadvoq/maresia",
+      "name": "maresia",
+      "paths": [
+        "maresia.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "maresia.asi",
+          "tag": "v3.0.0",
+          "sha256": "aab2aa2f97d4e77031e2422f64937362939d244c6a55215c2657d6b1bb53f6c6"
+        }
+      ]
+    },
+    {
+      "repo": "Satanas1275/Kerosene-multiplayer",
+      "name": "Kerosene-multiplayer",
+      "paths": [
+        "multi.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "multi.asi",
+          "tag": "1.5.0",
+          "sha256": "b350a78774e52bbf23c6f498ae32c60d31a40112a61d9e270c37af90e0fdb19e"
+        }
+      ]
+    },
+    {
+      "repo": "schr5500/npc-clothing-filter",
+      "name": "npc-clothing-filter",
+      "paths": [
+        "content-filter.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "content-filter.dll",
+          "tag": "v2.0.1",
+          "sha256": "0067dffbafd605c4ec51e49b54e785775e42c807716890883871cc2e98950ca7"
+        }
+      ]
+    },
+    {
+      "repo": "ScymicX/iFruit-Store",
+      "name": "iFruit-Store",
+      "paths": [
+        "ifruit_store.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "ifruit_store.dll",
+          "tag": "v0.2.0",
+          "sha256": "f297ff4ad11830706a79c44f7ff924a84d00cf6176fc0a121a577ec727462a3c"
+        }
+      ]
+    },
+    {
+      "repo": "Senescento/VI-DamageReceivedModifier",
+      "name": "VI-DamageReceivedModifier",
+      "paths": [
+        "damagereceivedmodifier.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "damagereceivedmodifier.asi",
+          "tag": "1.0.0",
+          "sha256": "ce414b4fa344f1c33538e5504cf9fd230f0c7fe71b3526e38d47b135c38b5f6a"
+        }
+      ]
+    },
+    {
+      "repo": "Shad0wrend/LocalMember",
+      "name": "LocalMember",
+      "paths": [
+        "localmember.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "localmember.asi",
+          "tag": "v1.0.0",
+          "sha256": "45e38497ce3d1b4f19c081458db6567a168d2546c7f3bce4b607107461b3c706"
+        }
+      ]
+    },
+    {
+      "repo": "Shoyo99/HeliInvertYAxis",
+      "name": "HeliInvertYAxis",
+      "paths": [
+        "heliinvertyaxis.asi",
+        "heliinvertyaxis.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "heliinvertyaxis.asi",
+          "tag": "v1.0",
+          "sha256": "44f093127cc3696f22f3150ccca7233afd8c29dcba755100e44fdc961d786974"
+        },
+        {
+          "kind": "file",
+          "path": "heliinvertyaxis.dll",
+          "tag": "v1.0",
+          "sha256": "44f093127cc3696f22f3150ccca7233afd8c29dcba755100e44fdc961d786974"
+        }
+      ]
+    },
+    {
+      "repo": "SIEMIPIER/Bank-Heist-Mod",
+      "name": "Bank-Heist-Mod",
+      "paths": [
+        "bhm-alarm-guard.asi",
+        "bhm-heist.asi",
+        "bhm.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "bhm-alarm-guard.asi",
+          "tag": "v1.1.5",
+          "sha256": "c2264584d0eecf7b4160f0051ec48fda4d1dc627fb5d0c23ebd272c9b6420182"
+        },
+        {
+          "kind": "file",
+          "path": "bhm-heist.asi",
+          "tag": "v1.1.5",
+          "sha256": "5a1ef29c3e5f4f143f4d795857caf3ac0de3240adda284a80197191d121c00cf"
+        },
+        {
+          "kind": "file",
+          "path": "bhm.luau",
+          "tag": "v1.1.5",
+          "sha256": "ace5cb277c9070078aab1017b12364926be9024ad753044aaa7d1be43f6672fc"
+        }
+      ]
+    },
+    {
+      "repo": "SixEyedVixen/gVIro-Aim",
+      "name": "gVIro-Aim",
+      "paths": [
+        "gyroaim.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gyroaim.dll",
+          "tag": "v0.5.0",
+          "sha256": "14fd48ea6c2d72d0560e633206c67b52e76573f8498143a7e0a83ecaf1842322"
+        }
+      ]
+    },
+    {
+      "repo": "sizzlins/gtavimap-native",
+      "name": "gtavimap-native",
+      "paths": [
+        "gtavimap_route.asi",
+        "gtavimap_sync.luau",
+        "gtavimap_waypoint.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gtavimap_route.asi",
+          "tag": "v0.6.34",
+          "sha256": "9e95d2ffffba88ab6e3c404e83357f882d7dd910fa30403538c829455409b87f"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_sync.luau",
+          "tag": "v0.6.34",
+          "sha256": "4850c4af1eaeb405f25d3d9304003bb0bf179a1e19eb452902e02800176e8be1"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_waypoint.luau",
+          "tag": "v0.6.34",
+          "sha256": "567d0562aafa36913708c55d881e29491dc929757b5ab639a8f3a471fd521dca"
+        }
+      ]
+    },
+    {
+      "repo": "SlopCityMods/DarkGrittyDrivingVI",
+      "name": "DarkGrittyDrivingVI",
+      "paths": [
+        "darkgrittydrivingvi.asi",
+        "darkgrittydrivingvi.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "darkgrittydrivingvi.asi",
+          "tag": "v1.0",
+          "sha256": "c4b8e8a3c490a93f8ce1ce5ffcff2a3185a5506f14e2e29b49aaf07d6cb87b28"
+        },
+        {
+          "kind": "file",
+          "path": "darkgrittydrivingvi.luau",
+          "tag": "v1.0",
+          "sha256": "2d7295ae56ccddf55751a9777c4df14ef386ac8cd466b5328c2208f9baec59fc"
+        }
+      ]
+    },
+    {
+      "repo": "SlopCityMods/VCMenuSounds",
+      "name": "VCMenuSounds",
+      "paths": [
+        "menusounds.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "menusounds.asi",
+          "tag": "v1.0",
+          "sha256": "b12756497fce8660ec696865318cd596116203d586fa769c32e9a249a9b2be94"
+        }
+      ]
+    },
+    {
+      "repo": "ssyst3mfr/leonida-voices",
+      "name": "leonida-voices",
+      "paths": [
+        "leonidavoices.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonidavoices.asi",
+          "tag": "v1.13.0",
+          "sha256": "837e467f2ec69bc9113fd4b3c0efb5a6d0fecfd22a5cbca5439059a01c7c0721"
+        }
+      ]
+    },
+    {
+      "repo": "ssyst3mfr/lucia-morph",
+      "name": "lucia-morph",
+      "paths": [
+        "morphmenu.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "morphmenu.asi",
+          "tag": "v0.9.1",
+          "sha256": "e11c00f9ca91f453347797dd9b95345840c15dc1f01008de015f61517c79b40d"
+        }
+      ]
+    },
+    {
+      "repo": "Suat-Gta/wled-lights",
+      "name": "wled-lights",
+      "paths": [
+        "wledlights.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "wledlights.asi",
+          "tag": "v1.4",
+          "sha256": "8b72ce7f354ddf7d69476e8b81d33ffe0d870568c752630e652d3dd6025d2181"
+        }
+      ]
+    },
+    {
+      "repo": "SuperReshui/LeonidaInteractiveMap",
+      "name": "LeonidaInteractiveMap",
+      "paths": [
+        "leonidamap.asi",
+        "leonidanativemap.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonidamap.asi",
+          "tag": "v1.0.0",
+          "sha256": "64b3ff4ff03d39c78f12a29275aa3f34ed17c5b907950beec96e0041fb430149"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.0.0",
+          "sha256": "a56fb6386c0e99b043acccc03a86fa58b1d7f5d0750390d458a0f1f8a52e0b4a"
+        }
+      ]
+    },
+    {
+      "repo": "sweetbellly/heavy-weight-kerosene",
+      "name": "heavy-weight-kerosene",
+      "paths": [
+        "heavyweight.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "heavyweight.asi",
+          "tag": "1.3.4",
+          "sha256": "d127d2aa162306eef2e1a4cd54b9141b508000bdb68ce6b5b73c0ac88a0c566d"
+        }
+      ]
+    },
+    {
+      "repo": "Temerarious/Vibestation",
+      "name": "Vibestation",
+      "paths": [
+        "vibestation5.asi",
+        "vibestation5.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vibestation5.asi",
+          "tag": "v0.2.0",
+          "sha256": "d9b2ed6b1b1078089b00db489e8a7a05258f00b3bd5bf19658bf47054867ebe0"
+        },
+        {
+          "kind": "file",
+          "path": "vibestation5.luau",
+          "tag": "v0.2.0",
+          "sha256": "6be03b732907a917f85aeac35d3053771f7af9b38148e39cf6b4768ae7b38054"
+        }
+      ]
+    },
+    {
+      "repo": "TheImZguy/IMZMapEditor",
+      "name": "IMZMapEditor",
+      "paths": [
+        "imzmapeditor.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "imzmapeditor.asi",
+          "tag": "v1.0.2",
+          "sha256": "6a5c04369d06adbac5e4516147d114b3db1d19b6af0c315c1e3f5392fc81584a"
+        }
+      ]
+    },
+    {
+      "repo": "thyaguster/gta-vi-controller-icons-mod",
+      "name": "gta-vi-controller-icons-mod",
+      "paths": [
+        "button-icons-dxgi.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "button-icons-dxgi.dll",
+          "tag": "v0.8.11",
+          "sha256": "1ecebf381617e5c21540527b9835945b0931934f6159b9eaff41658dfbc7e9f1"
+        }
+      ]
+    },
+    {
+      "repo": "Tokochev23/engine-n-drivetrain-swaps",
+      "name": "engine-n-drivetrain-swaps",
+      "paths": [
+        "enginedrivetrainswaps.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "enginedrivetrainswaps.asi",
+          "tag": "v1.0.0",
+          "sha256": "cb9638e4ac94a31a2b3e7e93445ce8766e858044167844ea10096486fb4f104f"
+        }
+      ]
+    },
+    {
+      "repo": "Tokochev23/realistic-trunks",
+      "name": "realistic-trunks",
+      "paths": [
+        "realistictrunks.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "realistictrunks.asi",
+          "tag": "v1.0.2",
+          "sha256": "869309d59813cdd8d2af596a96cbb6f75aae35e00345e0e6580b1b8cef4c5689"
+        }
+      ]
+    },
+    {
+      "repo": "ttolerantss/ScooterFam",
+      "name": "ScooterFam",
+      "paths": [
+        "scooterfam.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "scooterfam.luau",
+          "tag": "v0.1.0",
+          "sha256": "b26b7f55c9245fba61ccd6a5ce0eb536b11847ad827bb6ae0a39c37dcbc56a24"
+        }
+      ]
+    },
+    {
+      "repo": "ttolerantss/ViceEditor",
+      "name": "ViceEditor",
+      "paths": [
+        "viceeditor.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "viceeditor.asi",
+          "tag": "v0.1.5",
+          "sha256": "b053f86d1775ece1c5acdcef0575f869c776432f2f4842d2b2fae18b0b528f0f"
+        }
+      ]
+    },
+    {
+      "repo": "tunczzz/leonida-menu-pc",
+      "name": "leonida-menu-pc",
+      "paths": [
+        "leonida_menu.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonida_menu.luau",
+          "tag": "v0.7-pc.7",
+          "sha256": "b76f2393caf588dee55c3f61cb3dd781e4dcb6e7a0784f0be51371def0662e0a"
+        }
+      ]
+    },
+    {
+      "repo": "v3ry/taxi-leonida",
+      "name": "taxi-leonida",
+      "paths": [
+        "taxi-leonida-service.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "taxi-leonida-service.luau",
+          "tag": "v1.9.0",
+          "sha256": "fa864f7e8157bd5d7dfa6c451871d8ea5eee533d785c054ea374c7d6ff948471"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/eatme",
+      "name": "eatme",
+      "paths": [
+        "eatme.luau",
+        "eatme_screen.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "eatme.luau",
+          "tag": "v1.1.0",
+          "sha256": "14e43c0dcab3f74bf9e83f80dfa80dd254ec9a427a07cc62bce5dda8f427765e"
+        },
+        {
+          "kind": "file",
+          "path": "eatme_screen.asi",
+          "tag": "v1.1.0",
+          "sha256": "085571bd2a0f154a6c2e53dd92d90c5e62b7f51d2b4fd3681303b8c71ad6ca70"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/extended-trunk-outfits",
+      "name": "extended-trunk-outfits",
+      "paths": [
+        "trunk_outfits.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "trunk_outfits.asi",
+          "tag": "v1.1.2",
+          "sha256": "6bca921e522e20dc5ee0f4cce9d812b0a18c8d12dd0794de527d1fc40a68b5d9"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/hair-control",
+      "name": "hair-control",
+      "paths": [
+        "tie_up_hair.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "tie_up_hair.asi",
+          "tag": "v1.1.0",
+          "sha256": "13a1586792fcb33fac1cf3d5fdd02e44a8bb006e473fa64725801f53066909f6"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/mirror-styles",
+      "name": "mirror-styles",
+      "paths": [
+        "mirror.asi",
+        "mirror_tracker.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "mirror.asi",
+          "tag": "v1.0.3",
+          "sha256": "72ba84dca59c5d4961b4353eeb05f51c381ac76d0826f18fb100d66a89265307"
+        },
+        {
+          "kind": "file",
+          "path": "mirror_tracker.luau",
+          "tag": "v1.0.3",
+          "sha256": "8b4eff6420e9f4c02f8668d2588cd33ad07eab1234c4d2357b76415316c58b0b"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/more-saved-outfits-and-rename",
+      "name": "more-saved-outfits-and-rename",
+      "paths": [
+        "saved_outfits.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "saved_outfits.asi",
+          "tag": "v1.2.0",
+          "sha256": "4d62d1d4086a580ed7d612d6ae91887edc5eedf29b26e2be3b43ad5ab5ad5ea8"
+        }
+      ]
+    },
+    {
+      "repo": "Vausito/persistent-makeup",
+      "name": "persistent-makeup",
+      "paths": [
+        "persistent_makeup.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "persistent_makeup.asi",
+          "tag": "v1.0.0",
+          "sha256": "48de5b62f27ad18418078801ec76d04ec8e66c3fd9bec354956f7e81c36b454e"
+        }
+      ]
+    },
+    {
+      "repo": "vicdum/gta-6-turkce-yama",
+      "name": "gta-6-turkce-yama",
+      "paths": [
+        "gta6_tr.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "gta6_tr.dll",
+          "tag": "v1.1.2",
+          "sha256": "d931b4d248977dbeeb6b6829c93ec426e9db1cc6f1f1bb19f0c6b63ac827c981"
+        }
+      ]
+    },
+    {
+      "repo": "Victorcin/NoMansSea",
+      "name": "NoMansSea",
+      "paths": [
+        "nomanssea.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "nomanssea.asi",
+          "tag": "v1.1.0",
+          "sha256": "be6449b5c3efdba275fb28e3c8f9910eb0c6c12ead2e218b7eef27763052a1dc"
+        }
+      ]
+    },
+    {
+      "repo": "vilaherba-design/gta6-vr",
+      "name": "gta6-vr",
+      "paths": [
+        "vivr.dll",
+        "vivr_host.dll",
+        "vivr_hud.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vivr.dll",
+          "tag": "v0.9.202",
+          "sha256": "49a01716a09e4df848eed50f432b4ec1c2564b1e58267ab40ff330ec0f71b7b2"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_host.dll",
+          "tag": "v0.9.202",
+          "sha256": "c80e3f192b2534c9df17a9ee7ddb6633b2b2c1852018e79c27130917b377d7b4"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_hud.dll",
+          "tag": "v0.9.202",
+          "sha256": "7ac720509c8cfc7ec9505c2481fe9722617c999b98ac03cd7990233a25ceffd5"
+        }
+      ]
+    },
+    {
+      "repo": "vv7r/live-leonida-weather",
+      "name": "live-leonida-weather",
+      "paths": [
+        "liveleonidaweather.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "liveleonidaweather.asi",
+          "tag": "v0.1.0",
+          "sha256": "e1ef4fe62273401d1a978ee6e8265811ebcb89d0302ca643a9b9d3b68b26f2ce"
+        }
+      ]
+    },
+    {
+      "repo": "vyksav/4PlayersCoop",
+      "name": "4PlayersCoop",
+      "paths": [
+        "story_probe.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "story_probe.asi",
+          "tag": "v2.2.0",
+          "sha256": "8d8db114dc83efa0ba3c807db5e883771f07fffca5ac9697f0ddd56750f9c34b"
+        }
+      ]
+    },
+    {
+      "repo": "WamanaDev/VITube",
+      "name": "VITube",
+      "paths": [
+        "vitube.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vitube.asi",
+          "tag": "v0.0.2",
+          "sha256": "b9092ab63c0609a13435c7ec9048e73c47b93646a0100bfd22d16c52ddb2c68e"
+        }
+      ]
+    },
+    {
+      "repo": "WhyGamesStudio/WhyRadio-GTA-VI",
+      "name": "WhyRadio-GTA-VI",
+      "paths": [
+        "whyradio.asi",
+        "whyradiohost.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "whyradio.asi",
+          "tag": "v0.4.0",
+          "sha256": "a999b199e4033004bf42adfd3426744b79f16a894a85a3259eb5c2b62c023b76"
+        },
+        {
+          "kind": "file",
+          "path": "whyradiohost.asi",
+          "tag": "v0.4.0",
+          "sha256": "4f7d970a6ad3a67eef09249831fc7d59c5e80791817fa426bdbc1137fc20c894"
+        }
+      ]
+    },
+    {
+      "repo": "wnonymoux-rgb/leonida-account",
+      "name": "leonida-account",
+      "paths": [
+        "leonida_account.luau",
+        "leonidabuckmelimit.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "leonida_account.luau",
+          "tag": "1.1",
+          "sha256": "acf9d4cf4615e1e173049b8bcc15fb0a48e460b3421b60974df6105e2e68bc68"
+        },
+        {
+          "kind": "file",
+          "path": "leonidabuckmelimit.asi",
+          "tag": "1.1",
+          "sha256": "4e6ebbcebe326c6684feca327a72624af284d17fd7b6b25b94e5f5a0c16cd62c"
+        }
+      ]
+    },
+    {
+      "repo": "wqwda44/WorkshopVI-Trainer",
+      "name": "WorkshopVI-Trainer",
+      "paths": [
+        "workshoptrainer.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "workshoptrainer.asi",
+          "tag": "v1.3.2",
+          "sha256": "68769dbf029f3ff47f46c7af9e16320db5c710818cad10b86a3cc11a177b217b"
+        }
+      ]
+    },
+    {
+      "repo": "xDaniau/Vol-Pay-n-Spray",
+      "name": "Vol-Pay-n-Spray",
+      "paths": [
+        "volpaynspray.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "volpaynspray.asi",
+          "tag": "v27",
+          "sha256": "833b7f3599cc175faf7f78288d93072e4f800669e9846aa93afdffa088bf4beb"
+        }
+      ]
+    },
+    {
+      "repo": "xdyujx/vise-skate",
+      "name": "vise-skate",
+      "paths": [
+        "vise-skate.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vise-skate.asi",
+          "tag": "v0.15.1",
+          "sha256": "b86741c060e8c0c199b52471a44581761397a80a051e015a892238106d295c35"
+        }
+      ]
+    },
+    {
+      "repo": "Yannam-Builds/better-speedometer",
+      "name": "better-speedometer",
+      "paths": [
+        "betterspeedometer.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "betterspeedometer.asi",
+          "tag": "v1.1.0",
+          "sha256": "9e11c17e6c419f2bcc037a2e2b991875acc1399915cca5a3409ffd1fa5bee8fe"
+        }
+      ]
+    },
+    {
+      "repo": "YeokiNoewChi/larp-bot",
+      "name": "larp-bot",
+      "paths": [
+        "exchange_hud.luau",
+        "larp_ram_addon.luau",
+        "living_weather.luau",
+        "tracker_hack.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "exchange_hud.luau",
+          "tag": "v1.8.4",
+          "sha256": "5fe0bbcbfc8f19608cbec375467cd1a5ed4a2feb552902efb2e4ede4ee9a1853"
+        },
+        {
+          "kind": "file",
+          "path": "larp_ram_addon.luau",
+          "tag": "v1.8.4",
+          "sha256": "f1bca1f499f0002c9cc515ba7b7444b73bf62ae4dcb85e1c8c78bb1bf790432e"
+        },
+        {
+          "kind": "file",
+          "path": "living_weather.luau",
+          "tag": "v1.8.4",
+          "sha256": "acfe55005de42f9e7a626fda8c7d9895ee6e4e9b244cc8666821609f6e0deb42"
+        },
+        {
+          "kind": "file",
+          "path": "tracker_hack.luau",
+          "tag": "v1.8.4",
+          "sha256": "d2f19eb66ddfb950e1fd58deb9e3ae7499381a8dc77aa6e9b889cb3bf79b4a52"
+        }
+      ]
+    },
+    {
+      "repo": "ywsav/leonida-air",
+      "name": "leonida-air",
+      "paths": [
+        "flight_deck.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "flight_deck.luau",
+          "tag": "v0.10.2",
+          "sha256": "8cb4776c9dfb4ca56267472597ac40dae07d0d573c33aa20117e52ff302e55e1"
+        }
+      ]
+    },
+    {
+      "repo": "ywsav/SpawnInside",
+      "name": "SpawnInside",
+      "paths": [
+        "spawninside.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "spawninside.luau",
+          "tag": "v0.1.4",
+          "sha256": "42ec4717618212fdbda4ef2eaeb46343f3ec7f988a825d5eade8ff9d51c3d98b"
+        }
+      ]
+    },
+    {
+      "repo": "ywsav/twelve-oclock",
+      "name": "twelve-oclock",
+      "paths": [
+        "twelveoclock.luau"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "twelveoclock.luau",
+          "tag": "v1.1.0",
+          "sha256": "3651f326c20fde4d4b6cafa0c5ce4e7af4e14a1e71a335386d679d2ef7c923e3"
+        }
+      ]
+    },
+    {
+      "repo": "zWorksVI/VIewpoint",
+      "name": "VIewpoint",
+      "paths": [
+        "viewpoint.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "viewpoint.asi",
+          "tag": "v1.1.0",
+          "sha256": "2891ab905c53f876c922f96a5b0890c1396057c326d3fae6912c259e3c8f5be1"
+        }
+      ]
     }
   ]
 }
