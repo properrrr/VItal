@@ -715,6 +715,76 @@
           "sha256": "48b891b2dd804c189dda7c9869d8e3ab667fface97465312ca338f90d811845d"
         }
       ]
+    },
+    {
+      "repo": "itdoesntmatterwhoiam/fluid-smoke-dynamics",
+      "name": "Fluid Smoke Dynamics",
+      "paths": [
+        "fluid smoke dynamics.asi",
+        "fluid smoke dynamics menu.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics menu.asi",
+          "tag": "v4.1.15",
+          "sha256": "df82603c5c02b64e5f2624f72947a0d693f5a9501e369bd585379ea99b451a4e"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics.asi",
+          "tag": "v4.1.15",
+          "sha256": "d50a59033867c71fe022173a789fab1a903a557a56657815acc8995dce57a264"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics menu.asi",
+          "tag": "v4.1.14",
+          "sha256": "b5aa7ffda883d8e2eb4001dee03aa3ee1eda6b1a90be9de024671483bd355579"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics.asi",
+          "tag": "v4.1.14",
+          "sha256": "70dd5bd405c143a228211743bc044b20092431b32fa59562ae0396ef9d0141cb"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics menu.asi",
+          "tag": "v4.1.7",
+          "sha256": "c5f5dbd389c0c980ea6245866abc83b390b1db2f1be6d6d312f2d2e749eed7db"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics.asi",
+          "tag": "v4.1.7",
+          "sha256": "030efabc63a364f20424096ab7ed30fe59017b11fb41e660c9805b649b70bbdf"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics menu.asi",
+          "tag": "v4.1.6",
+          "sha256": "71c63a0a36b22d4bb37d68f709f2a85339b9ecf3694ed1a0807b1be4ffa6a254"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics.asi",
+          "tag": "v4.1.6",
+          "sha256": "6c59f6cf0876c2e2b51cf0db1c56ff130f43365fc33eda3b4fd17cee1199d6c7"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics menu.asi",
+          "tag": "v4.1.3",
+          "sha256": "3687bd64ccd46780faa4e241ec14bf18454cf60b928efffb480b3a9a80c69691"
+        },
+        {
+          "kind": "file",
+          "path": "fluid smoke dynamics.asi",
+          "tag": "v4.1.3",
+          "sha256": "e642a46736e83be0dea44961a5634e91fff01fe13a1155f14762784ecfaac3ff"
+        }
+      ]
     }
   ]
 }
