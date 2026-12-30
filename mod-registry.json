@@ -719,6 +719,12 @@
           "path": "drivehud.dll",
           "tag": "v2.1.1",
           "sha256": "48b891b2dd804c189dda7c9869d8e3ab667fface97465312ca338f90d811845d"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v3.0.0",
+          "sha256": "a02628ad7cc765583f8a08da7c2b27bf9733f7acecf8fb8cd7f3ae0d8b86e095"
         }
       ]
     },
