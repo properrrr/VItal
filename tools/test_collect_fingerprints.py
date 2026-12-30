@@ -33,6 +33,24 @@ class Collection(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return update(self.mod, releases, self.download)
 
+    def test_vice_living_archive_limits(self):
+        self.mod = {"repo": "pictoe/vice-living", "paths": ["viceliving.asi"]}
+        files = {"mods/ViceLiving.asi": b"client", "plugins/ViceLivingLink.asi": b"helper"}
+        files.update({f"pictures/{i}": b"" for i in range(10000)})
+        release = self.release("v1.27.1", files)
+        asset = release["assets"][0]
+        self.assertEqual(self.apply([release]), 1)
+        old = asset["browser_download_url"]
+        asset["name"] = "ViceLiving.zip"
+        asset["browser_download_url"] = old.replace("mod.zip", asset["name"])
+        self.files[asset["browser_download_url"]] = self.files.pop(old)
+        self.assertEqual(self.apply([release]), 0)
+        self.assertEqual([r["sha256"] for r in self.mod["fingerprints"]],
+                         [hashlib.sha256(b"client").hexdigest()])
+        self.mod.pop("fingerprints")
+        asset.pop("digest")
+        self.assertEqual(self.apply([release]), 1)
+
     def test_gtahub_redirect(self):
         from collect_fingerprints import Redirect, Request
         req = Request("https://git.gtahub.st/dev/mod/releases/download/v1/mod.zip")

@@ -126,10 +126,10 @@ def matches(filename, paths, car):
             (name == p or name.endswith("/"+p) or name == p.split("/")[-1])]
 
 
-def from_zip(stream, paths, car):
+def from_zip(stream, paths, car, *, max_entries=10000):
     # Never extract to disk or run a mod, script or installer.
     with zipfile.ZipFile(stream) as archive:
-        if len(archive.filelist) > 10000:
+        if len(archive.filelist) > max_entries:
             raise ValueError("too many entries")
         budget = 128 * MB
         for info in archive.infolist():
@@ -163,7 +163,12 @@ def collect_asset(repo, tag, asset, paths, download):
     if not zipped and not direct:
         return
     url = asset_url(repo, tag, asset)
-    limit = MAX_ARCHIVE if car else (128 * MB if zipped else MAX_FILE)
+    # Vice Living bundles thousands of images. Only its main, digest-backed
+    # archive needs more space. Keep the decompressed member limits intact.
+    vice = repo.lower() == "pictoe/vice-living" and filename == "viceliving.zip"
+    if vice and not asset.get("digest"):
+        raise ValueError("missing Vice Living asset digest")
+    limit = 512 * MB if vice else MAX_ARCHIVE if car else (128 * MB if zipped else MAX_FILE)
     size = asset.get("size")
     if size is not None and not 0 < size <= limit:
         raise ValueError("asset too large")
@@ -179,7 +184,7 @@ def collect_asset(repo, tag, asset, paths, download):
         if not count or (size is not None and size != count) or (expected and expected != "sha256:"+digest):
             raise ValueError("asset verification failed")
         if zipped:
-            yield from from_zip(stream, paths, car)
+            yield from from_zip(stream, paths, car, max_entries=30000 if vice else 10000)
         else:
             for p in direct:
                 yield p, ledger(stream) if car else digest

@@ -797,6 +797,45 @@
           "sha256": "e642a46736e83be0dea44961a5634e91fff01fe13a1155f14762784ecfaac3ff"
         }
       ]
+    },
+    {
+      "repo": "pictoe/vice-living",
+      "name": "Vice Living",
+      "paths": [
+        "viceliving.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.27.1",
+          "sha256": "9d4b4aeaff70825d24fd544896ae3a3492291dd36deac0bd2acfaa71f6e584f9"
+        },
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.27",
+          "sha256": "0154c8eb170c832eb9ed8ee67687ab429302bd38425901ae160360cc85193502"
+        },
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.26",
+          "sha256": "f0ea550960ce580ed396db57f0c6abf5ec3de90a6450f1b5c9dd372282e8192c"
+        },
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.25",
+          "sha256": "cd06e78f4f00eabd85c0374f7ab9ec292edd5549ccaf35fc65ef95c0fc1f0141"
+        },
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.24",
+          "sha256": "81907acf23bae1f98489c77a493d889f6189bb94db1196bd177e81c8ca3a70a2"
+        }
+      ]
     }
   ]
 }
