@@ -18,8 +18,14 @@ ROOT = "https://github.com/properrrr/VItal"
 EXT = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_. +()-]{0,105}\.(asi|dll|luau?)", re.I)
 IGNORE = {"version.dll","dinput8.dll","dxgi.dll","winmm.dll","dsound.dll","dbghelp.dll",
           "xinput1_3.dll","scripthookv.dll","viseloader.dll","carswap.dll"}
+# Common runtime files and generic entry points bundled by unrelated projects.
+# Leave existing approvals and explicitly reviewed file IDs intact.
+BUNDLED = {"main.lua","main.luau","init.lua","init.luau","vicehook.dll","vise_core.dll",
+           "phone_kit_runtime.luau","vicerpf_mods.dll","xinput1_4.dll","vise-luau.asi",
+           "concentus.dll","naudio.core.dll","naudio.wasapi.dll","system.numerics.tensors.dll",
+           "hid.dll","shvi_core.dll","webview2loader.dll","amd_fidelityfx_loader_dx12.dll","icuesdk.x64_2019.dll"}
 LIMIT = 64 * MB
-MAX_ROWS = 60
+MAX_ROWS = 350  # allow for the initial PortWatch VI import; keep per-scan requests bounded
 SITES = {"github.com":"", "codefloe.com":"codefloe:", "gitlab.com":"gitlab:"}
 
 
@@ -36,6 +42,35 @@ def project(repo):
 def feed(url):
     with fetch(url, 8*MB)[0] as src:
         return json.load(src)
+
+
+def portwatch_vi_projects(data, *, live):
+    """Use only public, listed GitHub identifiers. Never fetch a supplied URL."""
+    mods = data.get("mods") if isinstance(data, dict) else None
+    if not isinstance(mods, list) or len(mods) > 5000:
+        raise ValueError("invalid PortWatch VI catalogue")
+    for item in mods:
+        if not isinstance(item, dict) or item.get("forge", "github") != "github":
+            continue
+        if item.get("status", "listed") != "listed" or item.get("category") == "launchers":
+            continue
+        name = item.get("repo")
+        if not isinstance(name, str) or ":" in name or name.count("/") != 1:
+            continue
+        try:
+            url = project(name)
+        except ValueError:
+            continue
+        if live:
+            link = item.get("repoUrl")
+            if item.get("forge") != "github" or item.get("status") != "listed":
+                continue
+            if not isinstance(link, str) or link.rstrip("/").lower() != url.lower():
+                continue
+        gh = item.get("gh")
+        if isinstance(gh, dict) and gh.get("archived"):
+            continue
+        yield url
 
 
 def sources():
@@ -56,6 +91,16 @@ def sources():
         for link in re.findall(r'(?:data-repo|data-source\s+href)=["\x27]([^"\x27]+)',markup):
             add(html.unescape(link),"PortWatch")
 
+    def portwatch_vi():
+        # The live list takes precedence over the cached snapshot. A removed
+        # listing should not return just because it is still in the snapshot.
+        try:
+            links = list(portwatch_vi_projects(feed("https://portwatch-vi.xyz/api/lab/mods"), live=True))
+        except Exception:
+            links = portwatch_vi_projects(feed("https://portwatch-vi.xyz/data/mods.json"), live=False)
+        for link in links:
+            add(link, "PortWatch VI")
+
     def aviary():
         directory = feed("https://raw.githubusercontent.com/CrumbleCode/aVIary-registry/published/index.json")
         for mod in directory["mods"]:
@@ -75,7 +120,7 @@ def sources():
                              p["full_name"]+" "+str(p.get("description")),re.I):
                     add("https://codefloe.com/"+p["full_name"],"Codefloe")
 
-    for func in (portwatch,aviary,github,codefloe):
+    for func in (portwatch_vi,portwatch,aviary,github,codefloe):
         try:
             func()
         except Exception as exc:
@@ -189,6 +234,15 @@ def render(reg,rows,dismissed):
     return "\n".join(lines)+"\n\n<!-- queue-state\n"+json.dumps(state,sort_keys=True).replace("--","\\u002d\\u002d")+"\n-->\n"
 
 
+def candidate_file(repo, path):
+    if path in BUNDLED or path.startswith("microsoft.web.webview2."):
+        return False
+    if path in {"ifruit_store.dll","ifruit-companion.asi","kerosene.asi"}:
+        stem = path.rsplit(".",1)[0].replace("_","-")
+        return stem in repo.rsplit("/",1)[-1].lower().replace("_","-")
+    return True
+
+
 def scan(reg, rows, dismissed, candidates):
     known={m["repo"].lower() for m in reg["mods"]}
     rows={i:r for i,r in rows.items() if r[0].lower() not in known}
@@ -199,8 +253,8 @@ def scan(reg, rows, dismissed, candidates):
     pool.sort(key=lambda item:hashlib.sha256((seed+item[0]).encode()).digest())
     # Give each feed a share of the sample even with a large directory backlog.
     selected=[]
-    for source in ("Codefloe","GitHub","PortWatch","aVIary"):
-        selected.extend([item for item in pool if source in item[1] and item not in selected][:4])
+    for source in ("PortWatch VI","Codefloe","GitHub","PortWatch","aVIary"):
+        selected.extend([item for item in pool if source in item[1] and item not in selected][:3])
     selected.extend([item for item in pool if item not in selected])
     for repo,via in selected[:16]:
         if len(rows)>=MAX_ROWS:
@@ -209,7 +263,7 @@ def scan(reg, rows, dismissed, candidates):
             release=latest(repo)
             if not release:
                 continue
-            items=inspect_release(repo,release)
+            items={p:h for p,h in inspect_release(repo,release).items() if candidate_file(repo,p)}
             if len(items)+len(rows)>MAX_ROWS:
                 continue
             for path,sha in items.items():

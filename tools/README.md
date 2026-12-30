@@ -2,6 +2,12 @@
 
 [Refresh mod fingerprints](https://github.com/properrrr/VItal/actions/workflows/registry-fingerprints.yml) runs every six hours, when its files or the registry change on main, and on manual dispatch. To request a check now, open the workflow, choose **Run workflow**, select **main** and run it. VItal v2.4.8 refreshes its local registry on a scan after the 24-hour cache expires.
 
+## Review discovered mods
+
+[Review new mods](https://github.com/properrrr/VItal/actions/workflows/discover-mods.yml) scans every six hours. It combines [PortWatch VI](https://portwatch-vi.xyz/mods/), PortWatch, aVIary, GitHub and Codefloe. PortWatch VI's public snapshot is a fallback if its live feed fails. Each run checks up to 16 projects across the feeds, rotating the sample. This runs on GitHub and uses no API requests from the desktop app.
+
+Open the [review queue](mod-review.md) and check each project's owner, release and installed filenames. Skip bundled libraries and unrelated scripts. Select **Run workflow** on **main**, choose **approve** and enter the comma-separated IDs of all wanted files for that project. Approval rechecks the release and file hashes before updating the registry. Use **refresh** if the release changed or **dismiss** to exclude the whole project from future scans. The queue holds up to 350 files. Discovery alone never adds a mod to the live registry.
+
 ## Register a project once
 
 Add a reviewed project and literal installed filenames or runner-relative paths to [mod-registry.json](../mod-registry.json). Use `owner/project` for GitHub, `codefloe:owner/project` for Codefloe or `gitlab:group/project` for GitLab.com. A user's **Save link** stays on their PC. The workflow only reads listed projects.

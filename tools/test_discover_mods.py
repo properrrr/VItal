@@ -1,3 +1,4 @@
+import contextlib
 import hashlib
 import io
 import json
@@ -33,6 +34,61 @@ class Review(unittest.TestCase):
         self.assertEqual(list(d.inspect_release(self.repo,self.release,read)),["test.asi"])
         a["digest"]="sha256:"+"0"*64
         self.assertFalse(d.inspect_release(self.repo,self.release,read))
+
+    def test_portwatch_vi(self):
+        valid = dict(repo="dev/Example", repoUrl="https://github.com/dev/Example",
+                     forge="github", status="listed", category="fun")
+        bad = [dict(valid, **change) for change in (
+            {"repo":"other/mismatch"}, {"repoUrl":"https://github.com.evil.test/dev/Example"},
+            {"status":"hidden"}, {"forge":"codefloe"}, {"category":"launchers"},
+            {"repo":"../Example"}, {"repo":"github:dev/Example"}, {"repo": None},
+            {"gh":{"archived":True}})]
+        data = {"mods":[valid, *bad, None, {"repo":"dev/other"}]}
+        self.assertEqual(list(d.portwatch_vi_projects(data,live=True)),[valid["repoUrl"]])
+        self.assertEqual(list(d.portwatch_vi_projects({"mods":[{"repo":"dev/Example"}]},live=False)),[valid["repoUrl"]])
+        with self.assertRaises(ValueError):
+            list(d.portwatch_vi_projects({"mods":{}},live=True))
+
+    def test_portwatch_vi_source_fallback(self):
+        def fake(url):
+            if url == "https://portwatch-vi.xyz/data/mods.json":
+                return {"mods":[{"repo":"dev/Example"},{"repo":"DEV/example"},{"repo":"properrrr/VItal"}]}
+            raise IOError()
+        with patch.object(d,"feed",side_effect=fake),patch.object(d,"fetch",side_effect=IOError()),contextlib.redirect_stdout(io.StringIO()):
+            items = d.sources()
+        self.assertEqual(len(items),1)
+        self.assertEqual(items[0][0].lower(),"dev/example")
+        self.assertEqual(items[0][1],["PortWatch VI"])
+
+    def test_portwatch_vi_live_precedence(self):
+        live = dict(repo="dev/Example", repoUrl="https://github.com/dev/Example",
+                    forge="github", status="listed")
+        def feed(url):
+            if url.endswith("/api/lab/mods"):
+                return {"mods":[live]}
+            if "api.github.com" in url:
+                return {"items":[dict(full_name="dev/Example",description="mod",html_url=live["repoUrl"])]}
+            raise IOError()
+        with patch.object(d,"feed",side_effect=feed) as calls,patch.object(d,"fetch",side_effect=IOError()),contextlib.redirect_stdout(io.StringIO()):
+            items = d.sources()
+        self.assertEqual(items,[("dev/Example",["GitHub","PortWatch VI"])])
+        self.assertFalse(any("/data/mods.json" in c.args[0] for c in calls.call_args_list))
+
+    def test_discovery_budget(self):
+        pool = [(f"dev/mod{i}",["PortWatch VI"]) for i in range(100)]
+        pool.extend([(f"other/mod{i}",[source]) for i,source in enumerate(("PortWatch","Codefloe","GitHub","aVIary"))])
+        with patch.object(d,"latest",return_value=None) as checks:
+            d.scan(self.registry,{},set(),pool)
+        self.assertEqual(checks.call_count,16)
+        self.assertEqual(sum(c.args[0].startswith("other/") for c in checks.call_args_list),4)
+
+    def test_bundled_helpers(self):
+        self.assertTrue(d.candidate_file("dev/iFruit-Store","ifruit_store.dll"))
+        self.assertFalse(d.candidate_file("dev/other","ifruit_store.dll"))
+        files={"example.asi":"a"*64, "vicehook.dll":"b"*64, "main.luau":"c"*64}
+        with patch.object(d,"latest",return_value=self.release),patch.object(d,"inspect_release",return_value=files):
+            rows=d.scan(self.registry,{},set(),[(self.repo,["PortWatch VI"])])
+        self.assertEqual([r[2] for r in rows.values()],["example.asi"])
 
     def test_scan_is_queue_only(self):
         with TemporaryDirectory() as tmp, patch.object(d,"QUEUE",Path(tmp)/"queue"),patch.object(d,"REG",Path(tmp)/"reg"),patch.dict(d.os.environ,{"DECISION":"scan"}):
