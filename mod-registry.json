@@ -286,6 +286,12 @@
           "path": "achievements.dll",
           "tag": "v3.0.0",
           "sha256": "f4b55881b9fc6877bf959b21b0db5147e1ce941045875eb327a37ff41c059403"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v3.2.2",
+          "sha256": "838da135f7fedcb17d7a46ca0cb939a1c27f21e25f584247c79f946694f1593e"
         }
       ]
     },
