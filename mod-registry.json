@@ -664,6 +664,45 @@
           "sha256": "2b4a79c341aafc1490eb3035f0239f03cc3c42ede10765c61796ccec1296d0a5"
         }
       ]
+    },
+    {
+      "repo": "evaildev/DriveHUD",
+      "name": "DriveHUD",
+      "paths": [
+        "drivehud.dll"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v2.2.2",
+          "sha256": "14503ffd2c829251e6d9efd4725d133180d7d4ab9bc4f02d26fa5f53027123c2"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v2.2.1",
+          "sha256": "f143ee5c6f98fbb0c59e35937e68a35e8437e68d95228c041d147242fcdb0df9"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v2.2.0",
+          "sha256": "b313403f6b843cde05cfe0e4269f6b977b87cdd28c0a133df12ddc9841b001d9"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v2.1.2",
+          "sha256": "d45c9596baac92041f8d2d35871d5bc1379a10fcbb5a0a8a9e72d679fe57d978"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v2.1.1",
+          "sha256": "48b891b2dd804c189dda7c9869d8e3ab667fface97465312ca338f90d811845d"
+        }
+      ]
     }
   ]
 }
