@@ -1158,6 +1158,12 @@
           "path": "x3gps.dll",
           "tag": "v0.3.0",
           "sha256": "62bdc1fdd5517e32db770a78c16ea983c9f2a803c2ad7ecc3c7ae0531ed3c633"
+        },
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.5.0",
+          "sha256": "c75b5507bf94f56d3bed14a156ce9343bb77c557d4d5ffc50e5b9f16c69fe055"
         }
       ]
     },
