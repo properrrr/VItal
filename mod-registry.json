@@ -43,6 +43,12 @@
           "path": "vise_core.dll",
           "tag": "v1.2.1",
           "sha256": "ef2056659feab5996bb1c9841cc847735baa4422e0e71f9a4d4e041b7d3df818"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.2.2",
+          "sha256": "a6651556d28a47e885c646d39a0126f80bf26df468030cbd034b14ec56a455a9"
         }
       ]
     },
@@ -235,6 +241,12 @@
           "path": "vanity.asi",
           "tag": "v0.6.0",
           "sha256": "3adc6f4b6b98b495434221eecabc838fa0cbc1a58102541272d67d05f29e27c7"
+        },
+        {
+          "kind": "file",
+          "path": "vanity.asi",
+          "tag": "v0.6.1",
+          "sha256": "666d4d1f7fc177392ee47cdf74f6108d5b17974d6f4666ea3768bd1c2857028e"
         }
       ]
     },
