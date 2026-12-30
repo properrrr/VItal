@@ -14,7 +14,7 @@ Windows x64 · Portable · No installer required · [15 languages](#supported-la
 
 GTA VI mods can change daily, sometimes hourly. Add your runner folders once and VItal will check the selected installation against [GitHub, GTAHub, Codefloe and GitLab](#update-sources). Click a yellow **UPDATE AVAILABLE** button to open the release page.
 
-**New in [v2.5.2](https://github.com/properrrr/VItal/releases/tag/v2.5.2)** · [Find links](#find-links-for-unrecognized-mods) helps you track down unfamiliar mods. VItal also scans beside your runner EXE and checks [FasterMP builds](#fastermp) installed through VODKA Continued.
+**New in [v2.5.3](https://github.com/properrrr/VItal/releases/tag/v2.5.3)** · [Right-click a mod](#right-click-shortcuts) to highlight its file in Windows File Explorer, copy its path or jump straight to its release page.
 
 ## How VItal identifies forks
 
@@ -28,6 +28,20 @@ Run **Check for updates**, then select **Compatibility** to see which mods need 
 - **Orange warnings** flag shared hotkeys, duplicate files, matching filenames in `mods` and `bin/mods`, and native 32-bit modules. VItal also checks standard runner folders for missing components on supported installations.
 
 A mod can be up to date and still have a compatibility warning. Check the listed files and the author's instructions before changing anything. These checks run locally without extra GitHub API requests. They can't confirm how a mod will behave in game.
+
+## Right-click shortcuts
+
+Right-click anywhere on a mod’s row, or select it and press **Shift+F10**. The menu uses the selected runner and works even when you’ve sorted or filtered the list.
+
+| Shortcut | What it does |
+| --- | --- |
+| **Open file location** | Opens Windows File Explorer with the exact file selected. |
+| **Copy file path** | Copies the full path. Check for personal folder names before sharing it. |
+| **Open release page** | Opens the release page. For directory matches, choose **Open listing** instead. |
+| **Open repository** | Opens the project’s home page on its hosting site. |
+| **Find links** | Shows [suggested repositories and search options](#find-links-for-unrecognized-mods) for the selected file. |
+
+VItal dims unavailable actions. If you moved or deleted a file, click **Check for updates** to refresh the list.
 
 ## Search and share your mod list
 
@@ -132,6 +146,12 @@ VItal checks both files against signed release records. If the pair doesn’t ma
 
 ## Latest Patch Notes
 
+### [v2.5.3 — Quick Access Update](https://github.com/properrrr/VItal/releases/tag/v2.5.3)
+
+- Added a [right-click menu](#right-click-shortcuts) to locate a file, copy its path, open the release or repository, and find project links.
+- Added **Shift+F10** keyboard access and translated the menu into all 15 supported languages.
+- Added checks for moved or missing files. Opening the menu uses no GitHub API requests.
+
 ### [v2.5.2 — Expanded Mod Discovery & FasterMP Support](https://github.com/properrrr/VItal/releases/tag/v2.5.2)
 
 - Added **Find links** with 935 indexed projects and search options for GitHub, GTAHub, Codefloe and GitLab.
@@ -146,16 +166,11 @@ VItal checks both files against signed release records. If the pair doesn’t ma
 - Improved fork detection so VItal can check the correct repository even when a fork and the original mod share a filename.
 - Fixed stale version comparisons by refreshing affected cached results on the next scan.
 
-### [v2.5.0 — The Compatibility Update](https://github.com/properrrr/VItal/releases/tag/v2.5.0)
-
-- Added [compatibility checks](#check-mod-compatibility) with color-coded warnings, details for each affected mod and a **Back to mods** button.
-- Added [live search and Copy list](#search-and-share-your-mod-list), plus views for key bindings, disabled mods and unverified mods.
-- Improved mod identification, runner discovery and translations. You can now remove saved runners even after their folders are gone.
-
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
 
+- [Right-click shortcuts](#right-click-shortcuts) for local files, release pages and repositories.
 - [Compatibility warnings](#check-mod-compatibility) for conflicts, missing dependencies, duplicate files and shared hotkeys.
 - [Search and filters](#search-and-share-your-mod-list) with keyboard shortcuts and a shareable list of results.
 - Clickable column sorting with updates-first default and version-aware ordering.
