@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "manifest": "{\"build\":214,\"host_sha256\":\"e0425a709b9c8a524e3d43d4de42dd99fd14444c03f85a271afe26273ae18d41\",\"servers\":{\"sixm-server-linux-x86_64\":\"61cec2b79ad2b095dcaa51db6ae2f71470ee77b3f86d5ee658694fc67682575f\",\"sixm-server.exe\":\"0122708681c000e7c86885106be0a93895eee0c93dbbf87b67da19724128e4a7\"},\"sha256\":\"c10d36f76b7bd0e8ff12d1824d28e95e455a114b80836b188f3ba3ffaba64061\"}",
+      "signature": "46c481a8deb20e477dde866a4eaef1a98a59c8b7ec36220e13e83378dbd2656e9cd81b15bbaa44081808bb2051e84780b5e949be426ee14bd31db00d17410000"
+    },
+    {
+      "manifest": "{\"build\":215,\"host_sha256\":\"430a51f463d30af66ffbeed43a80d21a75ca9cd9dd93e0b9a642973ef47cd188\",\"servers\":{\"sixm-server-linux-x86_64\":\"0601303eb5c7faee8849f4de8da2a95f4bd2d2dde8e1b623d2722c0c5772811d\",\"sixm-server.exe\":\"ea3aef7264643f26c7c3945a226e0915216ae5015f8f406bd68d2f5186686ae2\"},\"sha256\":\"c537232436688c358c5d05531b36d20e302765654b63ce9a02f4a53b6cd3f7fd\"}",
+      "signature": "a0614636c0781f6052f41d8e8edd793e4b6be71565f72e3d73f7f81b50ef0236cf093c1316811b9376a640b1d36b374a68f4a5eff5b7ca4ac0347cb71b1e6906"
+    }
+  ]
+}

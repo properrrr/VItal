@@ -1,0 +1,40 @@
+name: Refresh FasterMP fingerprints
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fastermp.yml'
+      - 'tools/fastermp/**'
+      - 'fastermp-registry.json'
+permissions:
+  contents: write
+concurrency:
+  group: vital-fastermp
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'properrrr/VItal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Test signature and history rules
+        run: go test tools/fastermp/*.go
+      - name: Collect signed publisher metadata
+        run: go run tools/fastermp/history.go tools/fastermp/collect.go
+      - name: Publish only changed FasterMP history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=fastermp-registry.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          base64 -w 0 "$file" | gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
+            -f branch=main -f sha="$(git rev-parse "HEAD:$file")" \
+            -f message="Record signed FasterMP release fingerprints" \
+            -F content=@- --jq '.commit.html_url'
