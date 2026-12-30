@@ -500,6 +500,12 @@
           "path": "autojacketrestore.dll",
           "tag": "v1.2.0",
           "sha256": "4ea1bde553e8ad62baba13179cc86a1b25bd5f955f8b979339f0b567f633cfd8"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.2.1",
+          "sha256": "0e03753a2a6e47f7edfbf1fb04873718103bec0f6407c2a59cb169ee1f4016ce"
         }
       ]
     },
@@ -680,6 +686,12 @@
           "path": "mods/visf.dll",
           "tag": "v1.1.0",
           "sha256": "2b4a79c341aafc1490eb3035f0239f03cc3c42ede10765c61796ccec1296d0a5"
+        },
+        {
+          "kind": "file",
+          "path": "mods/visf.dll",
+          "tag": "v1.2.8",
+          "sha256": "a5e2e2aafb29177b0c697574fbb7a01f975d38d14cd3ee8287c7b3076189d2cb"
         }
       ]
     },
@@ -849,6 +861,30 @@
           "path": "nativefirstperson.asi",
           "tag": "v0.7.0",
           "sha256": "74d149092078b1a878b07957ce33c3d872216e7609ca2e9c6e9e790e16d01fdd"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.6.1",
+          "sha256": "14dc8db3d38856179b84cc58683f3a53ec63c343b8bad3848d09e28132e62f4d"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.6.0",
+          "sha256": "d9413cadcb43cd3b58210b425ed34c89448dcdedd11dcf013c166bb9b6a94541"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.5.1",
+          "sha256": "89cde7b79cdc32b4880273a7f17b44ee5242d336aa25b47afdd625f132d4f666"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.5.0",
+          "sha256": "d809cbc2167710b234ac87c752e19c08b51152c874e86a5f0460b040ef796fa4"
         }
       ]
     },
@@ -864,6 +900,30 @@
           "path": "nativetransmission.asi",
           "tag": "v0.9.0",
           "sha256": "3fb85f190d48c8577f922767d01642891983c9740df2c31805955582c98279d4"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.8.0",
+          "sha256": "7a4029e6e5c30d0260565b897ebe2c92e4eb0fe262fb78567653ef0584efbd13"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.7.0",
+          "sha256": "12314bb7925a87ed4d82700c3de94052b6b7c84a3e92054edc278a8cec348721"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.6.2",
+          "sha256": "749399990cb706f76238a2830940138702fd3c41095bc11316b77e47c485c6bf"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.6.1",
+          "sha256": "59c224c3f413ccbe61f9c457bb35a8a9ed36c5854bda160dd35e5633184e68be"
         }
       ]
     },
@@ -879,6 +939,30 @@
           "path": "nmodmenu.dll",
           "tag": "v1.3.4",
           "sha256": "a18ae6701caa55a4fe12c6b2cd5e3b570c16115e9605c2b330e469622dfe3ea4"
+        },
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3.3",
+          "sha256": "02956c9e9d7e948bbc7f47290d646bc8555bc762e1136d12dc0f88d8ffb3ccc3"
+        },
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3.2",
+          "sha256": "4a108de426457ca146478bf70e26fd28cfdb6575ce924b2a6fd976df2625e148"
+        },
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3.1",
+          "sha256": "bad2d99d6fbe78610275c32896182d8b53f8544f19d256e8420789f160bb37d7"
+        },
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3",
+          "sha256": "3fe430494fe3814f912f12ab78999024159b5a1f38c3240fcd664d41e2502d5a"
         }
       ]
     },
@@ -924,6 +1008,12 @@
           "path": "bikestripper.dll",
           "tag": "v1.1.0",
           "sha256": "506893aa207c47eec090852c6651f3259335eacd44f6e7c97f541c79539c3172"
+        },
+        {
+          "kind": "file",
+          "path": "bikestripper.dll",
+          "tag": "v1.0.0",
+          "sha256": "4f6bc198ba3f0cb596e49cdf9e06f67647e0f7d31acfdaa5c9ada6050e9b3af5"
         }
       ]
     },
@@ -939,6 +1029,30 @@
           "path": "persistentbodyguards.asi",
           "tag": "v1.2.0",
           "sha256": "1011fabfd165a8cf6d4e4d70333d87dcc1775dfd5733989a01f52561fb30dc70"
+        },
+        {
+          "kind": "file",
+          "path": "persistentbodyguards.asi",
+          "tag": "v1.1.2",
+          "sha256": "7f3186c49a01a0f5a61aa603ed6c95f132e09611d33cb705aa5ea248790c6361"
+        },
+        {
+          "kind": "file",
+          "path": "persistentbodyguards.asi",
+          "tag": "v1.1.1",
+          "sha256": "d82725c6adf3a98b90e8fcef42428347707b318ecde4f151bbd9384a8a2966d8"
+        },
+        {
+          "kind": "file",
+          "path": "persistentbodyguards.asi",
+          "tag": "v1.1.0",
+          "sha256": "b4b977bb468e66fa0740fcfcdb7cadf0140438476c322223ff50baecc3a96450"
+        },
+        {
+          "kind": "file",
+          "path": "persistentbodyguards.asi",
+          "tag": "v1.0.2",
+          "sha256": "48134b6074701306026d995c71bb21e1b2fffff97684f2294b2f8bce30956267"
         }
       ]
     },
@@ -954,6 +1068,18 @@
           "path": "cs_hook.dll",
           "tag": "v1.0.2",
           "sha256": "7da8c8b8bb4eb8c62ce14a6546c4ddb882f57c42298cb43975440ba65d012e0a"
+        },
+        {
+          "kind": "file",
+          "path": "cs_hook.dll",
+          "tag": "v1.0.1",
+          "sha256": "2d977c3c786a7d73faa730a4bfe65ef77bfb14401237f74f00a9ecd84340ffdc"
+        },
+        {
+          "kind": "file",
+          "path": "cs_hook.dll",
+          "tag": "v1.0.0",
+          "sha256": "bc9f478d9fc1e9248b396cd0d3786cac18825a7869d2656eb6dbb90bcf1b1a69"
         }
       ]
     },
@@ -969,6 +1095,24 @@
           "path": "companion-pets.dll",
           "tag": "v1.3.0",
           "sha256": "c7284e6bdd29ec4cc021eca4fec2b7d6c12b40485c46e31aa7d487260b178b61"
+        },
+        {
+          "kind": "file",
+          "path": "companion-pets.dll",
+          "tag": "v1.2.2",
+          "sha256": "40b2b040e97901dbc6b720540c0f60891cee0c512feed63cbb34dc067de51c1a"
+        },
+        {
+          "kind": "file",
+          "path": "companion-pets.dll",
+          "tag": "v1.2.1",
+          "sha256": "5b839417d3f8c08e8ddef1e629a84bca9fc824cc4af708f1e068d777928d9908"
+        },
+        {
+          "kind": "file",
+          "path": "companion-pets.dll",
+          "tag": "v1.2.0",
+          "sha256": "35a9a4b65b6efa631651f8cb0fef0ce95e42b7c76480566b30d7a53d27706adc"
         }
       ]
     },
@@ -984,6 +1128,30 @@
           "path": "x3gps.dll",
           "tag": "v0.4.0",
           "sha256": "ad4abf213475fda5bce5444667f98f45d325bb3272b4f472301d8c765c245504"
+        },
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.3.3",
+          "sha256": "57ec4718e106bbd35fb405ea33f447db3eeaf52dabb66affb2dda21167d3403a"
+        },
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.3.2",
+          "sha256": "075e4fdcfb0af129bb8b6f912ba8070999fe050463b98128a1d4fb615df71502"
+        },
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.3.1",
+          "sha256": "bf29f9168f26e04a8f37bba79630c10a789edf5f1d8989d05fea49916ba7de7c"
+        },
+        {
+          "kind": "file",
+          "path": "x3gps.dll",
+          "tag": "v0.3.0",
+          "sha256": "62bdc1fdd5517e32db770a78c16ea983c9f2a803c2ad7ecc3c7ae0531ed3c633"
         }
       ]
     },
@@ -1014,6 +1182,30 @@
           "path": "x3vice.dll",
           "tag": "v0.5.0",
           "sha256": "88485efe3bec19ab081632c89989435730b318c3eaeb2423c24f0e40d93c1101"
+        },
+        {
+          "kind": "file",
+          "path": "x3vice.dll",
+          "tag": "v0.4.1",
+          "sha256": "30059779c1803c3f964048555c99e02478bbfa0534fac099a12d9a7284d23041"
+        },
+        {
+          "kind": "file",
+          "path": "x3vice.dll",
+          "tag": "v0.4.0",
+          "sha256": "9d3b3dec5ba27106b33e9c9661eb75050a0e6a90190f1172d946138dcd70c5e5"
+        },
+        {
+          "kind": "file",
+          "path": "x3vice.dll",
+          "tag": "v0.3.0",
+          "sha256": "798eb5ac15a491af156071d4e091215036a84c1c5718e938e1d22abf9f6eaa12"
+        },
+        {
+          "kind": "file",
+          "path": "x3vice.dll",
+          "tag": "v0.2.0",
+          "sha256": "343da18f9f089e20a732e68ee5dfd1dae52f439c2cf85de645dcd95e2dc33259"
         }
       ]
     },
@@ -1028,6 +1220,12 @@
           "kind": "file",
           "path": "vodka_apps_hub.luau",
           "tag": "v0.1.1",
+          "sha256": "4508362ed5006bcbcf8a526d9bde1ee01dc997ec11bd890094ef2893dc79a98f"
+        },
+        {
+          "kind": "file",
+          "path": "vodka_apps_hub.luau",
+          "tag": "v0.1.0",
           "sha256": "4508362ed5006bcbcf8a526d9bde1ee01dc997ec11bd890094ef2893dc79a98f"
         }
       ]
@@ -1044,6 +1242,18 @@
           "path": "quicksilver.asi",
           "tag": "v0.3.0",
           "sha256": "5b11679f13a3a86acd85f778b3a61745e973e9088d11566c66e996c6e069d662"
+        },
+        {
+          "kind": "file",
+          "path": "quicksilver.asi",
+          "tag": "v0.2.0",
+          "sha256": "8069ef6fa7b107002c12e841e4a1339e05755e77d49f821fe804d1b902260509"
+        },
+        {
+          "kind": "file",
+          "path": "quicksilver.asi",
+          "tag": "v0.1.0",
+          "sha256": "abb692a343ee1b44b700491d0d37dffff9250f008bedbd2167e8d61cc7394066"
         }
       ]
     },
@@ -1059,6 +1269,12 @@
           "path": "a6modloader.dll",
           "tag": "v1.0.1",
           "sha256": "d528bc03886612046501aa5e1afaba175fbd290689c3ba6c0071aa0f6c26b587"
+        },
+        {
+          "kind": "file",
+          "path": "a6modloader.dll",
+          "tag": "v1.0.0",
+          "sha256": "c0f7922103b2171acc8ac4773c0f8c67c5b38bdc37a96423269a57192793e514"
         }
       ]
     },
@@ -1074,6 +1290,18 @@
           "path": "news.dll",
           "tag": "v0.12.0",
           "sha256": "5a599cd17e68b2d5020d0aa600b5b5c1f1abb16016df876658bc6e979fd3d17d"
+        },
+        {
+          "kind": "file",
+          "path": "news.dll",
+          "tag": "v0.11.0",
+          "sha256": "25e357417eb135f005a15f7904ef7bf86bf75b13154d8296a788d2cf0ad463a4"
+        },
+        {
+          "kind": "file",
+          "path": "news.dll",
+          "tag": "v0.10.0",
+          "sha256": "c1d200cca64927e212b4e320013a0a3a6a5c1b756a6df61bbbe5ca4d1feec2b8"
         }
       ]
     },
@@ -1110,6 +1338,18 @@
           "kind": "file",
           "path": "zqsd-safebinds.luau",
           "tag": "v1.0.2",
+          "sha256": "a2d9e4cc5939f6e1d19e0d058336a17a6de06c3682dc0ac180f23d441e3194ed"
+        },
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.asi",
+          "tag": "v1.0.1",
+          "sha256": "d28402c96426d61786109b43508f928d342519c2c1d7c2b9a9cccbb7c3dfafdc"
+        },
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.luau",
+          "tag": "v1.0.1",
           "sha256": "a2d9e4cc5939f6e1d19e0d058336a17a6de06c3682dc0ac180f23d441e3194ed"
         }
       ]
@@ -1162,6 +1402,12 @@
           "path": "quietstreets.asi",
           "tag": "2.0",
           "sha256": "a88a0a05a02c7a8491b9c680e121b24a047d16abf6f30083dc6d2fdcbc785f65"
+        },
+        {
+          "kind": "file",
+          "path": "quietstreets.asi",
+          "tag": "1.0",
+          "sha256": "5c92d02813d32f602654f6107530eb64dd1090c6d937fe71643bfa9b1de7658b"
         }
       ]
     },
@@ -1184,6 +1430,42 @@
           "path": "highlight-walls.asi",
           "tag": "1.1.2",
           "sha256": "2db8a90783e2c72cf76c5cd7cee296638c29682b206f2272dfb2d2a282473af6"
+        },
+        {
+          "kind": "file",
+          "path": "enemy_highlight.luau",
+          "tag": "1.1.1",
+          "sha256": "ae1b980c0ce7022714942ced90b54eb76456a4910e99620df34b262de3277d78"
+        },
+        {
+          "kind": "file",
+          "path": "highlight-walls.asi",
+          "tag": "1.1.1",
+          "sha256": "10138961e7a30399bb642263b3d9176c19867fff7e204d36acdf679041a15c00"
+        },
+        {
+          "kind": "file",
+          "path": "enemy_highlight.luau",
+          "tag": "1.1.0",
+          "sha256": "3ffc261b733c5cd083738b306e3409d01c09b49f6d6641cbf13ebb889af6535a"
+        },
+        {
+          "kind": "file",
+          "path": "highlight-walls.asi",
+          "tag": "1.1.0",
+          "sha256": "a9fdb5a48475e6f47a8f783b0be08277262e5b15844f44ec1f0f633e34da9087"
+        },
+        {
+          "kind": "file",
+          "path": "enemy_highlight.luau",
+          "tag": "1.0.1",
+          "sha256": "efff115ee423400cbd026ee95214ffcaaed2fa80ec5290c221321ce326b5128a"
+        },
+        {
+          "kind": "file",
+          "path": "highlight-walls.asi",
+          "tag": "1.0.1",
+          "sha256": "e5f39a4d36aafb6adf9d2f5b2663b6cc9dbcb9904e08ad5e0fa8dc0f7225c800"
         }
       ]
     },
@@ -1214,6 +1496,30 @@
           "path": "completionist.luau",
           "tag": "v1.6.0",
           "sha256": "718f0fadb497b4d63ea4207f0870e230d6d645b63b145739b78de9bf9e05821e"
+        },
+        {
+          "kind": "file",
+          "path": "completionist.luau",
+          "tag": "v1.5.0",
+          "sha256": "be2aec4c5696b1540eb709cd922fae837f24589135b9f44908584cb431153607"
+        },
+        {
+          "kind": "file",
+          "path": "completionist.luau",
+          "tag": "v1.4.0",
+          "sha256": "f9dac61b5780e4f765e5fd476949823ab0fe609de052ebcb3c49188bd64aac41"
+        },
+        {
+          "kind": "file",
+          "path": "completionist.luau",
+          "tag": "v1.3.1",
+          "sha256": "1442f6df0edbdc6c8cefe907067b2d0946dae9cd0376151edebf1ee6cc643170"
+        },
+        {
+          "kind": "file",
+          "path": "completionist.luau",
+          "tag": "v1.3.0",
+          "sha256": "b4da9f023de5add48c5d15e395eea671b68513bd8ca47cc5460617a1b8873713"
         }
       ]
     },
@@ -1229,6 +1535,24 @@
           "path": "rubblerollback.asi",
           "tag": "v0.9.5",
           "sha256": "ab836fcff491397fe3db7980112efb27cffa2d8c1897a5c28137cb98a7e984e4"
+        },
+        {
+          "kind": "file",
+          "path": "rubblerollback.asi",
+          "tag": "v0.9.4",
+          "sha256": "d08059cfb6849d747f3efa81c8053bdb7ab3fef45d96492af8e7c31ff363294d"
+        },
+        {
+          "kind": "file",
+          "path": "rubblerollback.asi",
+          "tag": "v0.9.3",
+          "sha256": "d8a2fcfe8e9a3e68d5dd28f1ce98d0f12ab263137135cf2c35575a33ffb253ad"
+        },
+        {
+          "kind": "file",
+          "path": "rubblerollback.asi",
+          "tag": "v0.9.2",
+          "sha256": "31aae5b72bc67147dd873c05a143682ef438e0932e36ce51ba8f2d4fe8c82320"
         }
       ]
     },
@@ -1244,6 +1568,30 @@
           "path": "modstore.dll",
           "tag": "v1.2.3",
           "sha256": "6c7eaec9afa456a73302f7de6d15ea22e57e5404756c1a633d6ba9ce7be7aa59"
+        },
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.2.2",
+          "sha256": "a42521fa5f0c3ec9ad0ce58c0b96b2f07e5e6471d88cfd828eb5be41d24b7c93"
+        },
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.2.1",
+          "sha256": "8bccf5a083756947d2be397212dba5fee1d5d942d2d852bcf8586dba89e0afcd"
+        },
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.1.0",
+          "sha256": "bba2ffc06f349a901beed4554f4058e54048b50e85991a0b686053b587533a16"
+        },
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.0.0",
+          "sha256": "516eeb1140c7af5a2b7034a3063762a62815ba4562d39e1e3c6f15cdb99feea7"
         }
       ]
     },
@@ -1259,6 +1607,30 @@
           "path": "flamingo.luau",
           "tag": "v1.3.0",
           "sha256": "224e7edd86d1a41eebc27312984ce1fc06b427858612cd100691d444a06d473c"
+        },
+        {
+          "kind": "file",
+          "path": "flamingo.luau",
+          "tag": "v1.2.0",
+          "sha256": "8c1c20714fee83883650bb86b32ffef7b727aa08f6c91079d487eed47e0f91e9"
+        },
+        {
+          "kind": "file",
+          "path": "flamingo.luau",
+          "tag": "v1.1.2",
+          "sha256": "2b534502b7e9656afcc1dd0c21f62da785453982d5c121c42768e3ccdf745bc0"
+        },
+        {
+          "kind": "file",
+          "path": "flamingo.luau",
+          "tag": "v1.1.1",
+          "sha256": "616afb0ff60c8a2a59051c8681d0cd786766832d4c995a06168666b003881a10"
+        },
+        {
+          "kind": "file",
+          "path": "flamingo.luau",
+          "tag": "v1.1.0",
+          "sha256": "ff645a61afcd3a1193d1e00c86f49c39ae2d6aa1b90280678433bfd1185c649f"
         }
       ]
     },
@@ -1280,6 +1652,18 @@
           "path": "sticky_situation.luau",
           "tag": "v0.8.0",
           "sha256": "10be030376306ed5e75ab71f8697797663180b37b9ef2b5af93069281aef48e0"
+        },
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.8.1",
+          "sha256": "578f1914b8a3f836b6268ba7236a94d0a4b2a2a046a41655988248f0a4a4efb1"
+        },
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.6.0",
+          "sha256": "c1c6b4759c8c62c5862b5c9cc77ae16a0ddc37920a9e9907ca28efae5cf20b7d"
         }
       ]
     },
@@ -1295,6 +1679,12 @@
           "path": "vice_city_3d.dll",
           "tag": "v1.0.1",
           "sha256": "e2a0bc795c15d545ba890dbb386925bc2c1c54f740589cfff7034e634c88e864"
+        },
+        {
+          "kind": "file",
+          "path": "vice_city_3d.dll",
+          "tag": "v1.0.0",
+          "sha256": "b4decd4ac7cc6a3e4153fcf6829306c54d69eb75aedab6b780e82fd562d74775"
         }
       ]
     },
@@ -1310,6 +1700,30 @@
           "path": "hudmeters.asi",
           "tag": "v1.3.0",
           "sha256": "1dea10c4c650e43dbe75f039e3f11dfec499ca7d5c5f6126314d9ebebce4bd21"
+        },
+        {
+          "kind": "file",
+          "path": "hudmeters.asi",
+          "tag": "v1.2.0",
+          "sha256": "81d63d60bee4643da4de45040f8b5715ad1d487d80870c055a4a8e4e2bd29be5"
+        },
+        {
+          "kind": "file",
+          "path": "hudmeters.asi",
+          "tag": "v1.1.3",
+          "sha256": "74ef3b6a2615a4cef1d15cbb7f417e2f2eeb5a9890e69d2ab5eca7685a835bc8"
+        },
+        {
+          "kind": "file",
+          "path": "hudmeters.asi",
+          "tag": "v1.0.4",
+          "sha256": "5987a5e86b93ef69f80b24e5467865064d883ca6c4c7cbe7674b5b4b0d3749ed"
+        },
+        {
+          "kind": "file",
+          "path": "hudmeters.asi",
+          "tag": "v1.0.3",
+          "sha256": "eac3910ef6a6abd09b6ad28ba617dbbcc08669c91dc4cf6ffa5d7ca3344ed362"
         }
       ]
     },
@@ -1325,6 +1739,30 @@
           "path": "missionreplay.asi",
           "tag": "v1.8.1",
           "sha256": "624eda4896416506dc3a19e2e24a0f481b10c03572881374df93512a22a64456"
+        },
+        {
+          "kind": "file",
+          "path": "missionreplay.asi",
+          "tag": "v1.8.0",
+          "sha256": "2d4b54f23d6f1c7ab330cbf4e55fbfd0b22178159939a90cdaba0b938e171617"
+        },
+        {
+          "kind": "file",
+          "path": "missionreplay.asi",
+          "tag": "v1.7.1",
+          "sha256": "93e76a60677089be0f763b9c3c345445ae8349c270e42ba616cb235639c2ec26"
+        },
+        {
+          "kind": "file",
+          "path": "missionreplay.asi",
+          "tag": "v1.6.0",
+          "sha256": "d567cad2e1469ab315fed4458920c3640cd5ae53f4e2b560d735f3c21b4c11c5"
+        },
+        {
+          "kind": "file",
+          "path": "missionreplay.asi",
+          "tag": "v1.5.0",
+          "sha256": "6ee14c820fa83fd0c5d5c70fc5612330711f7a3e695a6210fbc55af5b370ef14"
         }
       ]
     },
@@ -1340,6 +1778,30 @@
           "path": "vi_rpc.asi",
           "tag": "v0.5.0",
           "sha256": "118ce4178f00ac451e3c17fd0dd52cf6a9d8e4622af76a3e6a6d5bd490ea4778"
+        },
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.5.0-rc.1",
+          "sha256": "7e672b48d118d1d71df6cebf5f1635f71d6aa6fd89b2ee398a667dd0045f2546"
+        },
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.4.2",
+          "sha256": "d6c264a724cf8e890f4695a58afe65c6e27f55d253aab83bb59dc13e7d26afb8"
+        },
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.4.1",
+          "sha256": "2cae4be8aba96bcbf5e9bcfd3d0cef819c7b4c0226956460eb296f23af77369d"
+        },
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.4.0",
+          "sha256": "ead50af42782c5f7c1229963d7e2e0569f606ec20fe25e2c487c7bd8eb153c0d"
         }
       ]
     },
@@ -1362,6 +1824,54 @@
           "path": "vi_radio.dll",
           "tag": "v0.3.5",
           "sha256": "d67ad040871cc89c125218a319880bcdfdcbf9b2325ad7434c2ce5cd9802b7a0"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.4.0-rc.2",
+          "sha256": "d6941c36e58a69087d9d8137fe8f58178343fb90762180128b2fdc67f731fce4"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.4.0-rc.2",
+          "sha256": "d6941c36e58a69087d9d8137fe8f58178343fb90762180128b2fdc67f731fce4"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.4.0-rc.1",
+          "sha256": "903d1dc100642d986f8f7d244a5f0959769da3950d0dcb4fb39d2b3cf0503646"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.4.0-rc.1",
+          "sha256": "903d1dc100642d986f8f7d244a5f0959769da3950d0dcb4fb39d2b3cf0503646"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.3.5-rc.1",
+          "sha256": "f6cb270b835f8dc2333f035118380b44b8b41504480374513fea8927a500ff11"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.3.5-rc.1",
+          "sha256": "f6cb270b835f8dc2333f035118380b44b8b41504480374513fea8927a500ff11"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.3.4",
+          "sha256": "efe1aa0e460137c7be0a3ccaaa2d448dd6e4f369f030f5b992ba6f3c6aaf4685"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.3.4",
+          "sha256": "efe1aa0e460137c7be0a3ccaaa2d448dd6e4f369f030f5b992ba6f3c6aaf4685"
         }
       ]
     },
@@ -1377,6 +1887,18 @@
           "path": "paws_and_found.luau",
           "tag": "v0.10.2",
           "sha256": "0d7150b46a8b91624096ff8f8b726cb89dbb28891168db76b23e63d2e81bf580"
+        },
+        {
+          "kind": "file",
+          "path": "paws_and_found.luau",
+          "tag": "v0.9.0",
+          "sha256": "040bd168d011e2bd0bacd13c9f313505be63bac52a0b24854510a331ee0dfced"
+        },
+        {
+          "kind": "file",
+          "path": "paws_and_found.luau",
+          "tag": "v0.8.1",
+          "sha256": "6b5d01f1b80ebbd5d5bfb664bd709ad453c40e3a7164f51c8d559cac9922d019"
         }
       ]
     },
@@ -1407,6 +1929,30 @@
           "path": "atm-mod.asi",
           "tag": "v1.2.3",
           "sha256": "d95e2e17c3ebf9a321443ca2e0c11393cb6ffca2df5bfb9859a570a42d765ee1"
+        },
+        {
+          "kind": "file",
+          "path": "atm-mod.asi",
+          "tag": "v1.2.2",
+          "sha256": "23477d2d2fff43cb41685fda8d10e328d1814747027e5859aa5c1a4f5743c573"
+        },
+        {
+          "kind": "file",
+          "path": "atm-mod.asi",
+          "tag": "v1.2.0",
+          "sha256": "ae0a3e3702441489546e20a587535945e43753f1f25a5fe72542c895fea89723"
+        },
+        {
+          "kind": "file",
+          "path": "atm-mod.asi",
+          "tag": "v1.1.1",
+          "sha256": "5276636d68e2a6d6a8c4164223ec423b9584a3616c00be481a6c8b61e5bb94d6"
+        },
+        {
+          "kind": "file",
+          "path": "atm-mod.asi",
+          "tag": "v1.0.2",
+          "sha256": "b387aa6b055d931842b8618c0e20f500d95cbe21419d37fb18e5ae3bde3dc81f"
         }
       ]
     },
@@ -1422,6 +1968,12 @@
           "path": "better-shopping.asi",
           "tag": "v1.1.0",
           "sha256": "7a1c14f61eed49c835becabd789d028c16285f7e096da5762e8d0e1caa85cbd8"
+        },
+        {
+          "kind": "file",
+          "path": "better-shopping.asi",
+          "tag": "v1.0.0",
+          "sha256": "4b965804923b6b7ebddcbee486c8db65a4d505ae2ba417d34245bd62e931b913"
         }
       ]
     },
@@ -1467,6 +2019,18 @@
           "path": "vicelights.asi",
           "tag": "v0.9.35",
           "sha256": "073c7652dc998439bd8329f3b3e884f8f9e65325722e0605c17b306145c5abf1"
+        },
+        {
+          "kind": "file",
+          "path": "vicelights.asi",
+          "tag": "v0.9.34",
+          "sha256": "b58e60d7913ffc603bc1152f19098d5ab06089fb291a731aefec5660bbf61891"
+        },
+        {
+          "kind": "file",
+          "path": "vicelights.asi",
+          "tag": "v0.9.33",
+          "sha256": "3628dcd22685e7b64b54b7ca086bddc846b011eb78d12c973e4397d21ed1517c"
         }
       ]
     },
