@@ -1,6 +1,6 @@
 # Maintaining VItal's mod fingerprints
 
-[Refresh mod fingerprints](https://github.com/properrrr/VItal/actions/workflows/registry-fingerprints.yml) runs every six hours, when its files or the registry change on main, and on manual dispatch. To request a check now, open the workflow, choose **Run workflow**, select **main** and run it. VItal v2.4.8 refreshes its local registry on a scan after the 24-hour cache expires.
+[Refresh mod fingerprints](https://github.com/properrrr/VItal/actions/workflows/registry-fingerprints.yml) is scheduled every two hours at 23 minutes past odd UTC hours, when its files or the registry change on main, and on manual dispatch. To request a check now, open the workflow, choose **Run workflow**, select **main** and run it. VItal v2.5.4 refreshes its local registry on the first scan after 24 hours. Choose **Update sources → Refresh mod registry** to fetch it sooner.
 
 ## Review discovered mods
 
