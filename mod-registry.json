@@ -850,6 +850,12 @@
         {
           "kind": "file",
           "path": "viceliving.asi",
+          "tag": "v1.29",
+          "sha256": "d64a6255f3d7894d44b761f2ea4cd6636a20b2768319fa7624e3a01be58e365d"
+        },
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
           "tag": "v1.28",
           "sha256": "f7a0e9974ebf13dff65d44ffcfe292cad2f10b74ee79e0b2b199756ce5570023"
         },
