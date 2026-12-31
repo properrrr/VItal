@@ -4,6 +4,9 @@
     {
       "repo": "letilav0/VISE",
       "name": "VISE",
+      "companions": [
+        "plugins/vise_table_merge.dll"
+      ],
       "paths": [
         "vise_core.dll"
       ],
