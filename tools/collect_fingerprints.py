@@ -16,6 +16,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from registry_fingerprint import ledger_digest
 
 MB = 1 << 20
+MAX_ZIP_ENTRIES = 100_000
 MAX_FILE = 64 * MB
 MAX_ARCHIVE = 768 * MB
 MAX_REGISTRY = 480 * 1024  # leave room for the client's cache envelope
@@ -148,10 +149,10 @@ def matches(filename, paths, car):
             (name == p or name.endswith("/"+p) or name == p.split("/")[-1])]
 
 
-def from_zip(stream, paths, car, *, max_entries=10000):
+def from_zip(stream, paths, car):
     # Never extract to disk or run a mod, script or installer.
     with zipfile.ZipFile(stream) as archive:
-        if len(archive.filelist) > max_entries:
+        if len(archive.filelist) > MAX_ZIP_ENTRIES:
             raise ValueError("too many entries")
         budget = 128 * MB
         for info in archive.infolist():
@@ -206,7 +207,7 @@ def collect_asset(repo, tag, asset, paths, download):
         if not count or (size is not None and size != count) or (expected and expected != "sha256:"+digest):
             raise ValueError("asset verification failed")
         if zipped:
-            yield from from_zip(stream, paths, car, max_entries=30000 if vice else 10000)
+            yield from from_zip(stream, paths, car)
         else:
             for p in direct:
                 yield p, ledger(stream) if car else digest

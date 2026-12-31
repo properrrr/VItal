@@ -45,7 +45,8 @@ class Collection(unittest.TestCase):
         files.update({f"pictures/{i}": b"" for i in range(10000)})
         release = self.release("v1.27.1", files)
         asset = release["assets"][0]
-        self.assertEqual(self.apply([release]), 1)
+        self.assertEqual(self.apply([release]), 0)
+        self.mod.pop("fingerprints")
         old = asset["browser_download_url"]
         asset["name"] = "ViceLiving.zip"
         asset["browser_download_url"] = old.replace("mod.zip", asset["name"])
@@ -56,6 +57,20 @@ class Collection(unittest.TestCase):
         self.mod.pop("fingerprints")
         asset.pop("digest")
         self.assertEqual(self.apply([release]), 1)
+
+    def test_zip_entry_boundary(self):
+        # Exercise ZIP64 entry counts without allocating 100,000 payloads.
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as z:
+            for i in range(99_999):
+                z.writestr(str(i), b"")
+            z.writestr("plugins/example.asi", b"client")
+        found = list(collector.from_zip(stream, {"example.asi"}, False))
+        self.assertEqual(found, [("example.asi", hashlib.sha256(b"client").hexdigest())])
+        with zipfile.ZipFile(stream, "a") as z:
+            z.writestr("extra", b"")
+        with self.assertRaisesRegex(ValueError, "too many entries"):
+            list(collector.from_zip(stream, {"example.asi"}, False))
 
     def test_gtahub_redirect(self):
         from collect_fingerprints import Redirect, Request
