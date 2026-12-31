@@ -6324,6 +6324,12 @@
           "path": "gyroaim.dll",
           "tag": "v0.1.1",
           "sha256": "13082aa8e639eb4c289f11b13046a2121e257fb6a68c755adf6b09690f88195b"
+        },
+        {
+          "kind": "file",
+          "path": "gyroaim.dll",
+          "tag": "v0.5.5",
+          "sha256": "b2df5bd55d8588843da04472e70803b88461d91f7a5120d8e228cb511825b224"
         }
       ]
     },
