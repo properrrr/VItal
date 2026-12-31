@@ -891,6 +891,12 @@
           "path": "nativefirstperson.asi",
           "tag": "v0.5.0",
           "sha256": "d809cbc2167710b234ac87c752e19c08b51152c874e86a5f0460b040ef796fa4"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.7.1",
+          "sha256": "a11f9ab02b0e99dce1ccf31a4be171510d67bb7f0cd4e1c477ebbefadcf49f89"
         }
       ]
     },
@@ -930,6 +936,12 @@
           "path": "nativetransmission.asi",
           "tag": "v0.6.1",
           "sha256": "59c224c3f413ccbe61f9c457bb35a8a9ed36c5854bda160dd35e5633184e68be"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.9.1",
+          "sha256": "5e8367a29d77d20ca14b3e1ec8fc989a6ef00ad8a8de0f17189e0ff5f62bc7cf"
         }
       ]
     },
@@ -1086,6 +1098,12 @@
           "path": "cs_hook.dll",
           "tag": "v1.0.0",
           "sha256": "bc9f478d9fc1e9248b396cd0d3786cac18825a7869d2656eb6dbb90bcf1b1a69"
+        },
+        {
+          "kind": "file",
+          "path": "cs_hook.dll",
+          "tag": "v1.0.3",
+          "sha256": "266e7beeb1e4ae7618917a5893d912f8857f76a46bc51df8c7a73d16d4b5b13d"
         }
       ]
     },
@@ -1697,6 +1715,12 @@
           "path": "vice_city_3d.dll",
           "tag": "v1.0.0",
           "sha256": "b4decd4ac7cc6a3e4153fcf6829306c54d69eb75aedab6b780e82fd562d74775"
+        },
+        {
+          "kind": "file",
+          "path": "vice_city_3d.dll",
+          "tag": "v1.0.2",
+          "sha256": "37d3cf5a488843297fb3c02f0bafd430461927fef57e4fb4246d3258d3877a32"
         }
       ]
     },
@@ -2362,6 +2386,12 @@
           "path": "vicex.dll",
           "tag": "v2.0.0",
           "sha256": "edfe2ea0271266ad1f18e5068f85dc399052f0d61c0e58737b08b32d8ea7c48d"
+        },
+        {
+          "kind": "file",
+          "path": "vicex.dll",
+          "tag": "v2.2.2",
+          "sha256": "5c6bd2e5c005da16cd63e103577cfd2cbf5693ec744fdf7389f055816cf237a9"
         }
       ]
     },
