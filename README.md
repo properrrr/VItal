@@ -14,7 +14,7 @@ Windows x64 · Portable · No installer required · [15 languages](#supported-la
 
 GTA VI mods can change daily, sometimes hourly. Add your runner folders once and VItal will check the selected installation against [GitHub, GTAHub, Codefloe and GitLab](#update-sources). Click a yellow **UPDATE AVAILABLE** button to open the release page.
 
-**New in [v2.5.4](https://github.com/properrrr/VItal/releases/tag/v2.5.4)** · The community registry now covers 224 more projects. [Refresh the registry](#refresh-the-mod-registry) to pick up new matches immediately. [Larger scans](#scanning-large-mod-folders) also keep image-heavy mods from crowding out other files.
+**New in [v2.5.5](https://github.com/properrrr/VItal/releases/tag/v2.5.5)** · VItal refreshes the registry more often, checks larger ZIPs and recognizes more companion files. [Right-click the yellow update button](#right-click-shortcuts) to locate the installed file in Explorer.
 
 ## How VItal identifies forks
 
@@ -31,7 +31,7 @@ A mod can be up to date and still have a compatibility warning. Check the listed
 
 ## Right-click shortcuts
 
-Right-click anywhere on a mod’s row, or select it and press **Shift+F10**. The menu uses the selected runner and works even when you’ve sorted or filtered the list.
+Right-click anywhere on a mod’s row, including the yellow **UPDATE AVAILABLE** button, and choose **Open file location** to select the file in Explorer. Left-click the yellow button to open the release page. You can also select a row and press **Shift+F10** to open the menu.
 
 | Shortcut | What it does |
 | --- | --- |
@@ -120,6 +120,12 @@ VItal reads folders in batches and can scan up to **2 million directory entries*
 
 A purple spinner appears while VItal checks your mods. A green checkmark means every checked mod is verified and up to date with no compatibility warnings. If the scan reaches a limit, select **View details** at the bottom of the window to see what stopped it.
 
+With **Match unknown versions** enabled, VItal can compare files inside supported release ZIPs containing up to **100,000 entries**. If the server supports partial downloads, VItal reads up to **16 MiB per large archive** within a shared **96 MiB per scan** download budget.
+
+### Companion files
+
+When VItal detects VISE, it lists `plugins/vise_table_merge.dll` under **Dependencies** and checks the VISE core for updates. The community registry can add new companion paths without an app update. Files with saved repository links or their own registry entries keep their separate rows.
+
 VItal groups Vice Living’s phone script and link plugin under **Dependencies** when it finds the main mod in `mods` or `plugins`. Keep those companion files installed. VItal checks Vice Living for updates as a single mod.
 
 ## Find links for unrecognized mods
@@ -150,7 +156,9 @@ Searches can send a mod name derived from its filename to enabled sites. VItal k
 
 If a mod was recently added to the [community registry](mod-registry.json) or its installed version still shows **Unknown**, choose **Update sources ▾ → Refresh mod registry**. VItal downloads the latest file mappings and version fingerprints, then automatically rechecks the selected runner. The menu shows the last successful refresh time and the number of registered projects.
 
-VItal normally refreshes the registry on the first scan after 24 hours. It also checks for a fresh copy when an app update changes the bundled registry. If a manual refresh fails, VItal keeps the previous copy. Your saved links and source settings stay intact.
+VItal normally refreshes the registry on the first scan at least **6 hours** after the last successful refresh. It also checks for a fresh copy when an app update changes the bundled registry. If a manual refresh fails, VItal keeps the previous copy. Your saved links and source settings stay intact.
+
+**Awaiting fingerprint** means a tracked project has a release without a matching registry record for that filename. VItal leaves the installed version unverified. The [fingerprint collector](https://github.com/properrrr/VItal/actions/workflows/registry-fingerprints.yml) is scheduled every two hours. Try **Refresh mod registry** after the next run.
 
 ### FasterMP
 
@@ -159,6 +167,14 @@ VItal checks [FasterMP](https://fastermp.app/download) when `sixm.dll` and `sixm
 VItal checks both files against signed release records. If the pair doesn’t match a known build, **Installed** stays **Unknown** even when **Latest** shows a build number. The [collection workflow](https://github.com/properrrr/VItal/actions/workflows/fastermp.yml) is scheduled hourly to add new builds to the [FasterMP registry](fastermp-registry.json). VItal verifies the publisher’s signatures locally.
 
 ## Latest Patch Notes
+
+### [v2.5.5 — Improved Mod Detection & Registry Support](https://github.com/properrrr/VItal/releases/tag/v2.5.5)
+
+- Shortened the automatic registry refresh interval from 24 hours to 6 hours and added **Awaiting fingerprint** for missing release fingerprints.
+- Added [registry-managed companion files](#companion-files), including the VISE table merge helper.
+- Enabled the [right-click menu](#right-click-shortcuts) on the yellow **UPDATE AVAILABLE** button. Left-click still opens the release page.
+- Expanded large ZIP checks to 100,000 entries, with up to 16 MiB of partial downloads per archive and 96 MiB shared across a scan.
+- Improved GitHub rate-limit handling, retries and reporting for the automated fingerprint collector.
 
 ### [v2.5.4 — Expanded Mod Support & Smarter Scanning](https://github.com/properrrr/VItal/releases/tag/v2.5.4)
 
@@ -174,18 +190,11 @@ VItal checks both files against signed release records. If the pair doesn’t ma
 - Added **Shift+F10** keyboard access and translated the menu into all 15 supported languages.
 - Added checks for moved or missing files. Opening the menu uses no GitHub API requests.
 
-### [v2.5.2 — Expanded Mod Discovery & FasterMP Support](https://github.com/properrrr/VItal/releases/tag/v2.5.2)
-
-- Added **Find links** with 935 indexed projects and search options for GitHub, GTAHub, Codefloe and GitLab.
-- Expanded scanning to files beside the runner EXE and directly inside `bin`.
-- Added FasterMP update checks and signed build history for identifying older installations.
-- Improved recognition of DriveHUD, NativeQuit, Fluid Smoke Dynamics and custom builds. Fixed missed matches in larger aVIary directories and updated PortWatch link detection.
-
 [View all releases and older patch notes →](https://github.com/properrrr/VItal/releases)
 
 ## Features
 
-- [Manual registry refresh](#refresh-the-mod-registry) for new repository matches and version fingerprints between automatic checks.
+- [Automatic and manual registry refreshes](#refresh-the-mod-registry) for repository matches, version fingerprints and companion files.
 - [Large folder scans](#scanning-large-mod-folders) with separate limits for mod files and directory entries.
 
 - [Right-click shortcuts](#right-click-shortcuts) for local files, release pages and repositories.
