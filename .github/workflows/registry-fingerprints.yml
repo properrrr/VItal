@@ -32,6 +32,9 @@ jobs:
       - name: Test fingerprint rules
         run: python3 -B tools/test_collect_fingerprints.py
       - name: Check public releases
+        id: collect
+        env:
+          VITAL_RELEASE_TOKEN: ${{ github.token }}
         run: python3 -B tools/collect_fingerprints.py
       - name: Publish only the registry if it changed
         env:
@@ -47,3 +50,8 @@ jobs:
             -f branch=main -f sha="$(git rev-parse HEAD:mod-registry.json)" \
             -f message="Refresh registered mod version fingerprints" \
             -F content=@- --jq '.commit.html_url'
+      - name: Flag incomplete coverage after publishing verified records
+        if: steps.collect.outputs.incomplete == 'true'
+        run: |
+          echo "::error::A source was deferred or fewer than 90% of projects were checked. See the job summary."
+          exit 1

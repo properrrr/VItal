@@ -1,6 +1,10 @@
 """Collect version evidence only for existing VItal registry mappings."""
 import hashlib
 import json
+import os
+import time
+from collections import Counter
+from urllib.error import HTTPError, URLError
 import re
 import struct
 import tempfile
@@ -44,8 +48,14 @@ class Redirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch(url, limit):
+def fetch(url, limit, *, github_feed=False):
     req = Request(url, headers={"User-Agent": "VItal-registry"})
+    if github_feed:
+        if not re.fullmatch(r"https://api[.]github[.]com/repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases[?]per_page=5", url):
+            raise ValueError("unexpected GitHub endpoint")
+        token = os.environ.get("VITAL_RELEASE_TOKEN")
+        if token:
+            req.add_unredirected_header("Authorization", "Bearer " + token)
     total = 0
     digest = hashlib.sha256()
     f = tempfile.SpooledTemporaryFile(max_size=8 * MB)
@@ -76,8 +86,20 @@ def releases(repo):
         "codefloe": f"https://codefloe.com/api/v1/repos/{name}/releases?limit=5",
         "gitlab": f"https://gitlab.com/api/v4/projects/{quote(name, safe='')}/releases?per_page=5",
     }[host]
-    with fetch(url, 4 * MB)[0] as stream:
-        data = json.load(stream)
+    for attempt in range(3):
+        try:
+            with fetch(url, 4 * MB, github_feed=host == "github")[0] as stream:
+                data = json.load(stream)
+            break
+        except HTTPError as err:
+            err.close()
+            if (err.code not in (500, 502, 503, 504) or attempt == 2
+                    or err.headers.get("Retry-After") or err.headers.get("X-RateLimit-Remaining") == "0"):
+                raise
+        except (TimeoutError, URLError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
     if not isinstance(data, list):
         raise ValueError("invalid releases")
     return data[:5]
@@ -190,6 +212,12 @@ def collect_asset(repo, tag, asset, paths, download):
                 yield p, ledger(stream) if car else digest
 
 
+def reason(err):
+    if isinstance(err, HTTPError):
+        return f"HTTP {err.code}"
+    return type(err).__name__
+
+
 def update(mod, feed, download=fetch):
     repo = mod["repo"]
     paths = {p.lower() for p in mod["paths"] if p.lower().endswith((".dll", ".asi", ".lua", ".luau"))}
@@ -215,7 +243,7 @@ def update(mod, feed, download=fetch):
                     if p in found:
                         found[p].add(digest)
         except Exception as err:
-            print(f"::warning::{repo} {tag} skipped ({type(err).__name__})")
+            print(f"::warning::{repo} {tag} skipped ({reason(err)})")
             warnings += 1
             continue
         for p, hashes in sorted(found.items()):
@@ -243,15 +271,53 @@ def main():
     registry = json.loads(target.read_bytes())
     if registry["schema"] != 1 or not 0 < len(registry["mods"]) <= 500:
         raise ValueError("incompatible registry")
-    failures = 0
-    for mod in registry["mods"]:
+    mods = registry["mods"]
+    failures = Counter()
+    stopped = set()
+    checked = skipped = added = warnings = 0
+    for mod in mods:
+        repo = mod["repo"]
+        host = repo.split(":", 1)[0] if ":" in repo else "github"
+        if host in stopped:
+            skipped += 1
+            continue
         try:
-            update(mod, releases(mod["repo"]))
+            feed = releases(repo)
         except Exception as err:
-            failures += 1
-            print(f"::warning::{mod['repo']} unavailable ({type(err).__name__})")
-    if failures == len(registry["mods"]):
+            why = reason(err)
+            failures[why] += 1
+            if isinstance(err, HTTPError) and (err.code == 429 or
+                    (err.code == 403 and (err.headers.get("X-RateLimit-Remaining") == "0"
+                                          or err.headers.get("Retry-After"))) or
+                    (err.code == 401 and host == "github" and os.getenv("VITAL_RELEASE_TOKEN"))):
+                stopped.add(host)
+                print(f"::warning::{repo} {why}. Deferring remaining {host} checks until next run.")
+            else:
+                print(f"::warning::{repo} unavailable ({why})")
+            continue
+        try:
+            before = len(mod.get("fingerprints", []))
+            warnings += update(mod, feed)
+            added += len(mod.get("fingerprints", [])) - before
+            checked += 1
+        except Exception as err:
+            failures[reason(err)] += 1
+            print(f"::warning::{repo} processing failed ({reason(err)})")
+    summary = (f"Checked {checked}/{len(mods)} projects. Added {added} fingerprints. "
+               f"{failures.total()} failed, {skipped} deferred, {warnings} release warnings.")
+    if failures:
+        summary += " Failures by type: " + ", ".join(f"{k} ({v})" for k, v in failures.items())
+    print(summary)
+    if path := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as report:
+            print(summary, file=report)
+    if not checked:
         raise RuntimeError("all release feeds failed")
+    if stopped or checked * 10 < len(mods) * 9:
+        print("::warning::Incomplete refresh. Check the job summary for coverage.")
+        if path := os.getenv("GITHUB_OUTPUT"):
+            with open(path, "a", encoding="utf-8") as out:
+                print("incomplete=true", file=out)
     output = (json.dumps(registry, indent=2, ensure_ascii=False)+"\n").encode()
     if len(output) > MAX_REGISTRY:
         raise ValueError("registry approaching client size limit")

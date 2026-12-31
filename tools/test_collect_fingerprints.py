@@ -1,3 +1,9 @@
+import os
+import tempfile
+from pathlib import Path
+from urllib.error import HTTPError
+from unittest.mock import patch
+import collect_fingerprints as collector
 import hashlib
 import io
 import json
@@ -116,6 +122,55 @@ class Collection(unittest.TestCase):
         a["browser_download_url"] = a["browser_download_url"].replace("mod.zip","example.asi")
         self.assertEqual(self.apply([r]), 0)
         self.assertEqual(self.mod["fingerprints"][0]["sha256"], a["digest"][7:])
+
+
+class ReleaseFeeds(unittest.TestCase):
+    @patch.dict(os.environ, {"VITAL_RELEASE_TOKEN": "test-token"})
+    @patch("collect_fingerprints.build_opener")
+    def test_auth_scope(self, opener):
+        request = opener.return_value.open
+        request.side_effect = lambda *a, **kw: io.BytesIO(b"[]")
+        collector.releases("dev/example")
+        req = request.call_args.args[0]
+        self.assertEqual(req.get_header("Authorization"), "Bearer test-token")
+        self.assertIn("Authorization", req.unredirected_hdrs)
+        for host in ("gtahub", "codefloe", "gitlab"):
+            collector.releases(host + ":dev/example")
+            self.assertFalse(request.call_args.args[0].has_header("Authorization"))
+        collector.fetch("https://github.com/dev/example/releases/download/v1/mod.zip", 32)[0].close()
+        self.assertFalse(request.call_args.args[0].has_header("Authorization"))
+        with self.assertRaises(ValueError):
+            collector.fetch("https://api.github.com.example.org/repos/dev/example/releases?per_page=5",
+                            32, github_feed=True)
+
+    @patch("collect_fingerprints.time.sleep")
+    @patch("collect_fingerprints.fetch")
+    def test_retry(self, fetch, sleep):
+        fetch.side_effect = [HTTPError("", 503, "", {}, None), TimeoutError(), (io.BytesIO(b"[]"),)]
+        self.assertEqual(collector.releases("dev/example"), [])
+        self.assertEqual(sleep.call_count, 2)
+        fetch.side_effect = HTTPError("", 404, "", {}, None)
+        with self.assertRaises(HTTPError):
+            collector.releases("dev/missing")
+        self.assertEqual(fetch.call_count, 4)
+
+    @patch("collect_fingerprints.releases")
+    def test_limit_preserves_records_and_other_hosts(self, releases):
+        mods = [{"repo": r, "paths": ["mod.asi"]} for r in
+                ("dev/a", "dev/b", "dev/c", "gtahub:dev/d")]
+        mods[1]["fingerprints"] = [{"tag":"v1", "path":"mod.asi", "sha256":"a"*64}]
+        releases.side_effect = [[], HTTPError("", 403, "", {"X-RateLimit-Remaining":"0"}, None), []]
+        with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder), patch.dict(
+                os.environ, {"GITHUB_STEP_SUMMARY":"summary", "GITHUB_OUTPUT":"output"}):
+            registry = Path("mod-registry.json")
+            registry.write_text(json.dumps({"schema":1, "mods":mods}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                collector.main()
+            self.assertEqual(json.loads(registry.read_text())["mods"], mods)
+            self.assertEqual(releases.call_args.args[0], "gtahub:dev/d")
+            self.assertIn("Checked 2/4", Path("summary").read_text())
+            self.assertIn("HTTP 403", Path("summary").read_text())
+            self.assertIn("incomplete=true", Path("output").read_text())
 
 
 if __name__ == "__main__":
