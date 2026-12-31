@@ -337,6 +337,12 @@
           "path": "achievements.dll",
           "tag": "v1.6.1",
           "sha256": "9266216319207aa76782ecf179b7e5fb8429e861f577cbe8525c77b445b3779e"
+        },
+        {
+          "kind": "file",
+          "path": "achievements.dll",
+          "tag": "v1.8.3",
+          "sha256": "868cc271cbfd8d11b798c048b7494607fa59cd01b8bbbf60f7f489932f8247a2"
         }
       ]
     },
@@ -467,6 +473,12 @@
           "path": "leonidafpv.dll",
           "tag": "v1.3.1",
           "sha256": "514b9983915549d430e2884809f917b8be09bb2bd3ab97fc591283d631595580"
+        },
+        {
+          "kind": "file",
+          "path": "leonidafpv.dll",
+          "tag": "v1.4.0",
+          "sha256": "151215c1e58bc27ee0cfd8b96eaca3106ee3900ff0b6b6cde45c9f929a8153b9"
         }
       ]
     },
@@ -653,6 +665,18 @@
           "path": "nativequit.asi",
           "tag": "v0.6.0",
           "sha256": "8afc6cac9c364ff9af103aeedfbfb4df2c45ed6ac66a64e24ae3838fd96140e4"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.7.1",
+          "sha256": "b5de69531adb4947589a914a1f38676e316730413fe17adb20af733189385324"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.7.0",
+          "sha256": "b660d2a3682f50af8b003b4da820ecfea5ba820fd230afb58495f64d448abfcb"
         }
       ]
     },
@@ -1700,6 +1724,12 @@
           "path": "sticky_situation.luau",
           "tag": "v0.6.0",
           "sha256": "c1c6b4759c8c62c5862b5c9cc77ae16a0ddc37920a9e9907ca28efae5cf20b7d"
+        },
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.9.0",
+          "sha256": "413c1329f5098fedb88c9311a438a423e995793c77ab170c08a51fc9f7a56792"
         }
       ]
     },
@@ -2302,6 +2332,12 @@
           "path": "leonidanativemap.asi",
           "tag": "v1.47",
           "sha256": "2f99a6904dd6e86fe0e0ab8f304cf9f304e42dea868b88fbbe2bb6955da4d67c"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.52",
+          "sha256": "563fa2f436210a159719194843f4a5e3500f9fea1876f6d534c7d38c1f45a9fb"
         }
       ]
     },
@@ -3689,6 +3725,18 @@
           "path": "pistes_sms.luau",
           "tag": "v0.31.0",
           "sha256": "661b5b75d351a86e721480433f1a200f29ecc9781228349abd9df57b57cd29c2"
+        },
+        {
+          "kind": "file",
+          "path": "pistes_sms.luau",
+          "tag": "v0.34.2",
+          "sha256": "93990068d25b60665ece4ea150abcaef248b447ae92bc100aacd4fea52f8eac5"
+        },
+        {
+          "kind": "file",
+          "path": "pistes_sms.luau",
+          "tag": "v0.34.1",
+          "sha256": "93990068d25b60665ece4ea150abcaef248b447ae92bc100aacd4fea52f8eac5"
         }
       ]
     },
@@ -4891,6 +4939,12 @@
           "path": "mtvi.asi",
           "tag": "v1.0",
           "sha256": "4516a0aa07f959c767cb6a97a19cee9a3870b140a73abd3a0ba942945b5a69ea"
+        },
+        {
+          "kind": "file",
+          "path": "mtvi.asi",
+          "tag": "V1.0.6",
+          "sha256": "3818fab0ffda67a53b0b8e864083dd560f3391d4ba56981eec0e08ed29c531b5"
         }
       ]
     },
@@ -4930,6 +4984,12 @@
           "path": "spotify_radio.asi",
           "tag": "v0.10.0",
           "sha256": "d192cbfe1872c66ca989470a2c2d3acb03375e78f57d5950015784a166d01339"
+        },
+        {
+          "kind": "file",
+          "path": "spotify_radio.asi",
+          "tag": "v0.10.5",
+          "sha256": "8b4ccc99a011f72fcfdbdbc783b0e6a2b9e9edfe33d6289b7b0b11f5b7a33d23"
         }
       ]
     },
@@ -6359,6 +6419,24 @@
           "path": "gtavimap_waypoint.luau",
           "tag": "v0.6.30",
           "sha256": "567d0562aafa36913708c55d881e29491dc929757b5ab639a8f3a471fd521dca"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_route.asi",
+          "tag": "v0.6.35",
+          "sha256": "1a464b2f3be4d1d7e17823e9eaf3db62a0cb9557f6d5f56a6d12ebc0ed04f01c"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_sync.luau",
+          "tag": "v0.6.35",
+          "sha256": "4850c4af1eaeb405f25d3d9304003bb0bf179a1e19eb452902e02800176e8be1"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_waypoint.luau",
+          "tag": "v0.6.35",
+          "sha256": "567d0562aafa36913708c55d881e29491dc929757b5ab639a8f3a471fd521dca"
         }
       ]
     },
@@ -7209,6 +7287,24 @@
           "path": "vivr_hud.dll",
           "tag": "v0.9.209",
           "sha256": "5301394b74ed9f0128deb001a8ae1a96d3ab894d1944f31b7c838553cd6388d4"
+        },
+        {
+          "kind": "file",
+          "path": "vivr.dll",
+          "tag": "v0.9.210",
+          "sha256": "b6b640838aea08a351d6eeb2f3db242bdb1b6c046e3fd9ba957265f75b8e4bb7"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_host.dll",
+          "tag": "v0.9.210",
+          "sha256": "f70b95da6e791df3306789534428539633f1e5a00cd58a68f98474f330d15518"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_hud.dll",
+          "tag": "v0.9.210",
+          "sha256": "5067ac1c399dea85d2a2ec3ee35a00f654dc596c0a64e5c31271d62444b4dafd"
         }
       ]
     },
@@ -7418,6 +7514,18 @@
           "path": "volpaynspray.asi",
           "tag": "v26",
           "sha256": "f9915e7880723f66450267de9069d64ccddad3ea5954db315afdc15393422682"
+        },
+        {
+          "kind": "file",
+          "path": "volpaynspray.asi",
+          "tag": "V1.1",
+          "sha256": "d48886369c02c227f7f19b3c5a31b86a2afec521e0364596ed63db0fd844618f"
+        },
+        {
+          "kind": "file",
+          "path": "volpaynspray.asi",
+          "tag": "V1.0",
+          "sha256": "833b7f3599cc175faf7f78288d93072e4f800669e9846aa93afdffa088bf4beb"
         }
       ]
     },
@@ -7706,6 +7814,12 @@
           "path": "viewpoint.asi",
           "tag": "v1.0.0",
           "sha256": "df621934b42ede7991b86da500702859bdb8ba624e93486f26b2f617fa747245"
+        },
+        {
+          "kind": "file",
+          "path": "viewpoint.asi",
+          "tag": "v1.1.5",
+          "sha256": "4f98a6ee186f28272e3dc4ff8f7ebc12a7206b6b9693dd6b6feda672492319ac"
         }
       ]
     }
