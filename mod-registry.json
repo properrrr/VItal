@@ -2618,6 +2618,12 @@
           "path": "bodysurgery.asi",
           "tag": "v2.0.0",
           "sha256": "61aec4986d9716adb54e5ef3784ca1ed54a6c780ca853507823805c55156da76"
+        },
+        {
+          "kind": "file",
+          "path": "bodysurgery.asi",
+          "tag": "v2.0.1",
+          "sha256": "b8c0dba16595b84f9ca264cbd60c6e8e6414deaedb96834340dcdcaf79c4e5f2"
         }
       ]
     },
@@ -7880,6 +7886,18 @@
           "path": "2fast.asi",
           "tag": "v0.6.1",
           "sha256": "7c3a8237029662e8278147745e37b0c4555c687a924a1d3061fd85c5aa276c34"
+        },
+        {
+          "kind": "file",
+          "path": "2fast.asi",
+          "tag": "v0.6.0",
+          "sha256": "438b026ebc8cc5cf85add28da1dfc8b56fbf837ee797df146cac53c75bd37310"
+        },
+        {
+          "kind": "file",
+          "path": "2fast.asi",
+          "tag": "v0.5.1",
+          "sha256": "32fcdf2c7d607953b4028a35c8aaa10b254bbdaa1b0ff2585a51afcbf454c528"
         }
       ]
     },
@@ -7917,6 +7935,24 @@
           "path": "firewithoutscreenshake.dll",
           "tag": "v1.0.4",
           "sha256": "8487333393b779b42d4a939cb73215bbf69c12a2140ccd00c1b9036b5dca8e67"
+        },
+        {
+          "kind": "file",
+          "path": "firewithoutscreenshake.dll",
+          "tag": "v1.0.2",
+          "sha256": "378a970bc0b188a7b6a7f72816bd952b9acaaa147f28c8c17f3a21f8908ad49f"
+        },
+        {
+          "kind": "file",
+          "path": "firewithoutscreenshake.dll",
+          "tag": "v1.0.1",
+          "sha256": "d686e335ec3eb22edb3717f7cee76bac0149eef20032b708c5aabefb18577b41"
+        },
+        {
+          "kind": "file",
+          "path": "firewithoutscreenshake.dll",
+          "tag": "v1.0.0",
+          "sha256": "45427d50b6914775e4cafaa8bf0117096e2b94664c844f42677605ec0af6ab02"
         }
       ]
     },
@@ -7969,6 +8005,12 @@
           "path": "divine.asi",
           "tag": "v2.3",
           "sha256": "eab28d2c0e263815213e1bfb908a296fcede8c4829831cbd396b76b1de7de3a5"
+        },
+        {
+          "kind": "file",
+          "path": "divine.asi",
+          "tag": "v2.2",
+          "sha256": "d976c5457d9e89dea2ed17a3b26fc097fbf053702a301c0ce21e0a8056ee3210"
         }
       ]
     },
@@ -7984,6 +8026,12 @@
           "path": "vehiclepreview.asi",
           "tag": "v1.0.1",
           "sha256": "6832314cf16bfbedbe40e1ea5c756f34e6918353d8de2a9821c63049327fa5ca"
+        },
+        {
+          "kind": "file",
+          "path": "vehiclepreview.asi",
+          "tag": "v1.0",
+          "sha256": "6c0d5da8dd4f96be2b08bd97ff8bc085ae5888c7042372da085a92c00072fd65"
         }
       ]
     },
@@ -7999,6 +8047,18 @@
           "path": "shiftworks.asi",
           "tag": "v0.9.2",
           "sha256": "eb7324964cdd66b23e72efa32019789104000717ecd7e07006769cd8ba4323cb"
+        },
+        {
+          "kind": "file",
+          "path": "shiftworks.asi",
+          "tag": "v0.9.1",
+          "sha256": "b6562db38e9186aba716ec3c2b596fbc8ffcb5ecd6d61f6a40285bc5ed310495"
+        },
+        {
+          "kind": "file",
+          "path": "shiftworks.asi",
+          "tag": "v0.9.0",
+          "sha256": "5e5ba578309bca5ff49778f0b7284a93693a1e3dd9ccc5556a4fcf16dbea1bc8"
         }
       ]
     },
@@ -8029,6 +8089,12 @@
           "path": "autostash.asi",
           "tag": "v1.0.1",
           "sha256": "20268e077a202ca47a63eceed322a254a5d24f830e9006f216187d4d6ca5e191"
+        },
+        {
+          "kind": "file",
+          "path": "autostash.asi",
+          "tag": "v1.0",
+          "sha256": "6b115c9e3ba882b1a71fc17eea8c212fd828d0587f34702e5c14380e643273a8"
         }
       ]
     },
@@ -8051,6 +8117,18 @@
           "path": "phone_discord.luau",
           "tag": "v0.9.1",
           "sha256": "a51a68f6079090816844cb20f90b9e171dfb8b6f2a17e75e09b897b4e92fced4"
+        },
+        {
+          "kind": "file",
+          "path": "phone_discord.asi",
+          "tag": "v0.9.0",
+          "sha256": "5e0cbacacb1f4668da58a3f56ec000917b9b8b0aaf7eb032fcccf79cd347db6d"
+        },
+        {
+          "kind": "file",
+          "path": "phone_discord.luau",
+          "tag": "v0.9.0",
+          "sha256": "99ede915f00fa7269cea7dfba9acd5b1f3f5f1f39dfbca1d4c13ac8949df6dae"
         }
       ]
     },
@@ -8066,6 +8144,30 @@
           "path": "leonida_registry.luau",
           "tag": "v0.4.0",
           "sha256": "f83d8fe52439a74956c67387c0e8b94f1a2368f15f1eba32498c124e3c819fac"
+        },
+        {
+          "kind": "file",
+          "path": "leonida_registry.luau",
+          "tag": "v0.3.0",
+          "sha256": "2283d8803b6fb98f77b9a19477a411c337debb724495d0decfd2f274a723e421"
+        },
+        {
+          "kind": "file",
+          "path": "leonida_registry.luau",
+          "tag": "v0.2.2",
+          "sha256": "83aea6a6c94222255f6b96201ece12945e809b22fc9a1a426d4378791d8532b8"
+        },
+        {
+          "kind": "file",
+          "path": "leonida_registry.luau",
+          "tag": "v0.2.1",
+          "sha256": "b711ca19aa43a37dfdef299158e4d8e1e9887d828bb0705ddf57612db70f8347"
+        },
+        {
+          "kind": "file",
+          "path": "leonida_registry.luau",
+          "tag": "v0.2.0",
+          "sha256": "43d9ee432de65ddd81160047645ebeda5b2fdf17897fd372b5415224a964af99"
         }
       ]
     },
@@ -8096,6 +8198,12 @@
           "path": "extras_menu.asi",
           "tag": "v1.0.2",
           "sha256": "5ec86fc6ca4a60b11f315653385a1d062f8767bba0fee640c180f82a5e281b0c"
+        },
+        {
+          "kind": "file",
+          "path": "extras_menu.asi",
+          "tag": "v1.0.0",
+          "sha256": "81fd61cca6046b77d03b34effd33f2a95851a575859dabcc1267cb9be7b60182"
         }
       ]
     },
@@ -8126,6 +8234,12 @@
           "path": "truefasttravel.asi",
           "tag": "v0.2.0",
           "sha256": "6aff854b1cfa90a1e031c7ac1f0e66b68b64ca89ac55f19788f41835bb5b7384"
+        },
+        {
+          "kind": "file",
+          "path": "truefasttravel.asi",
+          "tag": "v0.1-alpha",
+          "sha256": "4a5d056ad65d217504f64d65909a806cfcbb2fcbee50577a664dde04e6c53216"
         }
       ]
     },
@@ -8156,6 +8270,12 @@
           "path": "first_person.asi",
           "tag": "v0.1.1",
           "sha256": "86e7d2819372228a6dea693d16db751c2bbf463e78b5c1d7b4dfdef2bffa5741"
+        },
+        {
+          "kind": "file",
+          "path": "first_person.asi",
+          "tag": "v0.1.0",
+          "sha256": "06fc866b8ac4a00cf361463774aad51903a1235d5a129020a2e9969137507751"
         }
       ]
     },
@@ -8171,6 +8291,12 @@
           "path": "x3console.dll",
           "tag": "v0.1.1",
           "sha256": "ef389c3e977fa162229306b9b31cb809c2d9dd81a8314a6685e2d8719ad391b7"
+        },
+        {
+          "kind": "file",
+          "path": "x3console.dll",
+          "tag": "v0.1.0",
+          "sha256": "4013e53ebfe0035580cba001388a932e2bfc2a4db07cd8dda98e8022c3101765"
         }
       ]
     },
@@ -8246,6 +8372,30 @@
           "path": "vicewheelie.asi",
           "tag": "v1.5.2",
           "sha256": "66e79e1106a1421660a1b35ec1319a5b6338a0de31203b4cc1f47e4d866a34dd"
+        },
+        {
+          "kind": "file",
+          "path": "vicewheelie.asi",
+          "tag": "v1.5.0",
+          "sha256": "fba5fe6a124203b5c27b9f10112316b1c9df24ce3eda12e53cc26448070bf4da"
+        },
+        {
+          "kind": "file",
+          "path": "vicewheelie.asi",
+          "tag": "v1.3.0",
+          "sha256": "5b259da5f4f63dc0f1b86db8c4ae30c59684ff010397119386d69482378da056"
+        },
+        {
+          "kind": "file",
+          "path": "vicewheelie.asi",
+          "tag": "v1.2.0",
+          "sha256": "2a4eca4e420214db3557211fa9771f52a5351beca2473d471edfab962b991b81"
+        },
+        {
+          "kind": "file",
+          "path": "vicewheelie.asi",
+          "tag": "v1.1.0",
+          "sha256": "61e11a156ad3da24eacfd14bb39093a6418c12c21ba21fb68a43a9e715852e33"
         }
       ]
     },
@@ -8261,6 +8411,12 @@
           "path": "just-quit.asi",
           "tag": "v1.2.0",
           "sha256": "34890c1a4f369b28f7d04347d932ae2ade2573adfcb86bfeb115cc2419827d33"
+        },
+        {
+          "kind": "file",
+          "path": "just-quit.asi",
+          "tag": "v1.1.0",
+          "sha256": "1889bb1423d5845811c46a8d8dcd96815af8ccc32a183fa27e86f3964c502ee8"
         }
       ]
     },
@@ -8291,6 +8447,18 @@
           "path": "impulsetriggersvi.dll",
           "tag": "v0.3.0",
           "sha256": "28ba1069a10ff04e616456bdc8a97b00d193e5b91ff1f768436f72fc35403d4f"
+        },
+        {
+          "kind": "file",
+          "path": "impulsetriggersvi.dll",
+          "tag": "v0.2.0",
+          "sha256": "fa31b8bae28a55f4d2f860ac0fed088f49b82ca59e5c24aeb196ee14ba9822d8"
+        },
+        {
+          "kind": "file",
+          "path": "impulsetriggersvi.dll",
+          "tag": "v0.1.0",
+          "sha256": "e4a32ac366037ddfb5e1aaf88ab82d7c3d67ebc4e38a42b43ef51873902cc361"
         }
       ]
     },
