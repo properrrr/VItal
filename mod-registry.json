@@ -49,6 +49,12 @@
           "path": "vise_core.dll",
           "tag": "v1.2.2",
           "sha256": "a6651556d28a47e885c646d39a0126f80bf26df468030cbd034b14ec56a455a9"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.2.5",
+          "sha256": "ebc290b36971d0106639911d39044f9e478ddee5d05d3ff5a424353c084dd845"
         }
       ]
     },
@@ -1838,6 +1844,12 @@
           "path": "vi_rpc.asi",
           "tag": "v0.4.0",
           "sha256": "ead50af42782c5f7c1229963d7e2e0569f606ec20fe25e2c487c7bd8eb153c0d"
+        },
+        {
+          "kind": "file",
+          "path": "vi_rpc.asi",
+          "tag": "v0.5.1",
+          "sha256": "7dbd24f6a7aa4edbf3df12adc149604c47512c1c77653ef48aca46f80568f793"
         }
       ]
     },
@@ -1908,6 +1920,18 @@
           "path": "vi_radio.dll",
           "tag": "v0.3.4",
           "sha256": "efe1aa0e460137c7be0a3ccaaa2d448dd6e4f369f030f5b992ba6f3c6aaf4685"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.asi",
+          "tag": "v0.4.0-rc.3",
+          "sha256": "1e74df0b793cb4b64c56844ac1c79d4dc02cafa06061e609394c30d821ce6a64"
+        },
+        {
+          "kind": "file",
+          "path": "vi_radio.dll",
+          "tag": "v0.4.0-rc.3",
+          "sha256": "1e74df0b793cb4b64c56844ac1c79d4dc02cafa06061e609394c30d821ce6a64"
         }
       ]
     },
@@ -5907,6 +5931,12 @@
           "path": "show-me-the-logos.asi",
           "tag": "1.0.0",
           "sha256": "b061a2e19372793f4634a0e6f355fe3408dc3b9e6c994e138531708d09141ff5"
+        },
+        {
+          "kind": "file",
+          "path": "show-me-the-logos.asi",
+          "tag": "1.0.2",
+          "sha256": "1683b44d1992f0edaa528ee9afe95c114a3cae2324909778c8573256b6e2b545"
         }
       ]
     },
@@ -7161,6 +7191,24 @@
           "path": "vivr_hud.dll",
           "tag": "v0.9.187",
           "sha256": "5c7fb5a9e399f8b68b250b96e3f299980f1906e726b65b760cde58dade87a96d"
+        },
+        {
+          "kind": "file",
+          "path": "vivr.dll",
+          "tag": "v0.9.209",
+          "sha256": "6dfd3f028a5b7eb2484b4cb6c6d691910b53e0c2565f62e532715aa7964247df"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_host.dll",
+          "tag": "v0.9.209",
+          "sha256": "ee3527a5ce27ebcac347c05b73c040333228c59023e5736f7edd43571481f13e"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_hud.dll",
+          "tag": "v0.9.209",
+          "sha256": "5301394b74ed9f0128deb001a8ae1a96d3ab894d1944f31b7c838553cd6388d4"
         }
       ]
     },
