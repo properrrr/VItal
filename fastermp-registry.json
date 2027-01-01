@@ -12,6 +12,10 @@
     {
       "manifest": "{\"build\":216,\"host_sha256\":\"430a51f463d30af66ffbeed43a80d21a75ca9cd9dd93e0b9a642973ef47cd188\",\"servers\":{\"sixm-server-linux-x86_64\":\"d3c0409f21659d2b76d676d63fecc9ff8f9fa0798b11b01fe0fce436e85e5b96\",\"sixm-server.exe\":\"e27c5277c5af1ebdd9989b7c23b7e87922d46238db13d63f196581d348b3ee83\"},\"sha256\":\"051e470722920b6a7f059e3bae0227735dd30ad2fd4460331db1b74977386cc3\"}",
       "signature": "e2a634ef97b8fd9ad9c13eacf440113441bb25e63a1e80f6881311bbab25aa4425e87a5577f53d5b3e86e61d87bb3e5270bfa9a2c34e9e82dbb20771ba0af502"
+    },
+    {
+      "manifest": "{\"build\":218,\"host_sha256\":\"430a51f463d30af66ffbeed43a80d21a75ca9cd9dd93e0b9a642973ef47cd188\",\"servers\":{\"sixm-server-linux-x86_64\":\"778929f6d76efc33c1ba748765f9675a88f6d996b62c3b4c6a4a11e047d7d9ed\",\"sixm-server.exe\":\"340c7563aa21ba50487b17cf7cc3eb81f28ea662040a6d80ffa36a3cea2a63b1\"},\"sha256\":\"2a301f19a751395f6230d2f78761eb22946e454bf2792406bb47cead26c433ab\"}",
+      "signature": "f601ac6caa80dc6a26b29dd7b8b6447e758482a6e6e1ae7169ab58da9cf41b3356c98135c737f5c4099fb53c82c5babaa6fd770b9a70c0c42ad11dd765614504"
     }
   ]
 }
