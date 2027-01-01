@@ -2461,6 +2461,12 @@
           "path": "vicex.dll",
           "tag": "v2.2.2",
           "sha256": "5c6bd2e5c005da16cd63e103577cfd2cbf5693ec744fdf7389f055816cf237a9"
+        },
+        {
+          "kind": "file",
+          "path": "vicex.dll",
+          "tag": "v2.2.3",
+          "sha256": "a9273e788a815c73f0acd3123018b1f5e52dbf6161da69156df0c378dcceaf5b"
         }
       ]
     },
@@ -5062,6 +5068,12 @@
           "path": "mktrainervi.dll",
           "tag": "v0.3.1",
           "sha256": "a861ddb3f75a7e29ed76d04d9d951ccc5178077f35d1abf7111794a18afcc652"
+        },
+        {
+          "kind": "file",
+          "path": "mktrainervi.dll",
+          "tag": "v0.3.2",
+          "sha256": "3ab9425cfcc9bb372752a261ee9c775026a87d5d4743649e58431d4a802006b9"
         }
       ]
     },
@@ -5165,6 +5177,12 @@
           "path": "carryall.asi",
           "tag": "v0.4.0",
           "sha256": "7e0526ce5bea6e8b8d01b11cb747ff4c97fcfc92c246930265b9de00e67a645a"
+        },
+        {
+          "kind": "file",
+          "path": "carryall.asi",
+          "tag": "v0.6.1",
+          "sha256": "ecd9d0bf78a3ded3b3d4803b0e0001ad6f525ce65334afe0f08ace6eb4f1b118"
         }
       ]
     },
@@ -6294,6 +6312,24 @@
           "path": "bhm.luau",
           "tag": "v1.0.4",
           "sha256": "413678619da35457f9190ce5c3faeeb8eb512f7e2e7c18552df6d6f783655172"
+        },
+        {
+          "kind": "file",
+          "path": "bhm-alarm-guard.asi",
+          "tag": "v1.1.6",
+          "sha256": "c2264584d0eecf7b4160f0051ec48fda4d1dc627fb5d0c23ebd272c9b6420182"
+        },
+        {
+          "kind": "file",
+          "path": "bhm-heist.asi",
+          "tag": "v1.1.6",
+          "sha256": "5a1ef29c3e5f4f143f4d795857caf3ac0de3240adda284a80197191d121c00cf"
+        },
+        {
+          "kind": "file",
+          "path": "bhm.luau",
+          "tag": "v1.1.6",
+          "sha256": "86406f59d95ef11eb97ecb9e9e6866936ca45c665f2e7ce8c59e1f53c952ea7c"
         }
       ]
     },
