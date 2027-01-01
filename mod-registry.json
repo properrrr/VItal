@@ -58,6 +58,12 @@
           "path": "vise_core.dll",
           "tag": "v1.2.5",
           "sha256": "ebc290b36971d0106639911d39044f9e478ddee5d05d3ff5a424353c084dd845"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.2.6",
+          "sha256": "23e03d545d035f12fca1c4fb7ebe0189fde93ec9abdc05d090d768d27da47471"
         }
       ]
     },
@@ -770,6 +776,12 @@
           "path": "drivehud.dll",
           "tag": "v3.0.0",
           "sha256": "a02628ad7cc765583f8a08da7c2b27bf9733f7acecf8fb8cd7f3ae0d8b86e095"
+        },
+        {
+          "kind": "file",
+          "path": "drivehud.dll",
+          "tag": "v3.0.1",
+          "sha256": "a03787ebdb1592e645e19812d45a057781c1abd077d068f11f0f417924b16153"
         }
       ]
     },
@@ -1419,6 +1431,18 @@
           "kind": "file",
           "path": "zqsd-safebinds.luau",
           "tag": "v1.0.1",
+          "sha256": "a2d9e4cc5939f6e1d19e0d058336a17a6de06c3682dc0ac180f23d441e3194ed"
+        },
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.asi",
+          "tag": "v1.0.3",
+          "sha256": "d28402c96426d61786109b43508f928d342519c2c1d7c2b9a9cccbb7c3dfafdc"
+        },
+        {
+          "kind": "file",
+          "path": "zqsd-safebinds.luau",
+          "tag": "v1.0.3",
           "sha256": "a2d9e4cc5939f6e1d19e0d058336a17a6de06c3682dc0ac180f23d441e3194ed"
         }
       ]
@@ -2347,6 +2371,12 @@
           "path": "leonidanativemap.asi",
           "tag": "v1.52",
           "sha256": "563fa2f436210a159719194843f4a5e3500f9fea1876f6d534c7d38c1f45a9fb"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.53",
+          "sha256": "5d95daddba5d258d1bdac24bea9c78b9772cb7731e298c42bb137d7918517bff"
         }
       ]
     },
@@ -2573,6 +2603,12 @@
           "path": "vice-versa.dll",
           "tag": "v1.0",
           "sha256": "56f7a9fbe3776b2e3bc0122b2f8a12795e1c71cc871ac2cc96d6996bc8d91c91"
+        },
+        {
+          "kind": "file",
+          "path": "vice-versa.dll",
+          "tag": "v1.2",
+          "sha256": "5f4f2be363d978ecbfd634209a0ce78a63497a1e5090bba2156a210fbaf73c08"
         }
       ]
     },
@@ -3139,6 +3175,12 @@
           "path": "ifruit-companion.asi",
           "tag": "v0.7.0",
           "sha256": "946ebb1af7ecb651a7af669a0dae2fa82c273185a1a013b3d43983ba6492b138"
+        },
+        {
+          "kind": "file",
+          "path": "ifruit-companion.asi",
+          "tag": "v1.1.0",
+          "sha256": "9cb11cf22c543db3ffd5791aba84f7941976f55c15ef38ed819a5cb0182f7ec9"
         }
       ]
     },
@@ -3370,6 +3412,18 @@
           "path": "octane.dll",
           "tag": "v2.0.0",
           "sha256": "5d9f5990d57b82061ffc5fd2f08126bc1490722b9624361d9d753eabf2001e63"
+        },
+        {
+          "kind": "file",
+          "path": "octane.asi",
+          "tag": "v2.3.0",
+          "sha256": "49c658445e70af8fc3ce0281643a6c64bdb04e9d5d2c1d1040a1a06f8497ad7c"
+        },
+        {
+          "kind": "file",
+          "path": "octane.dll",
+          "tag": "v2.3.0",
+          "sha256": "593c2954d2b6ea754a2977d444bfa9b1c97c6332c813b19233e4295cac6fcb01"
         }
       ]
     },
@@ -4966,6 +5020,12 @@
           "path": "mtvi.asi",
           "tag": "V1.0.6",
           "sha256": "3818fab0ffda67a53b0b8e864083dd560f3391d4ba56981eec0e08ed29c531b5"
+        },
+        {
+          "kind": "file",
+          "path": "mtvi.asi",
+          "tag": "v1.0.7",
+          "sha256": "69dcd82eb875b7a384f1d985e52991e188c04f5871ca19708b1b3b978cdb407d"
         }
       ]
     },
@@ -6494,6 +6554,24 @@
           "path": "gtavimap_waypoint.luau",
           "tag": "v0.6.35",
           "sha256": "567d0562aafa36913708c55d881e29491dc929757b5ab639a8f3a471fd521dca"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_route.asi",
+          "tag": "v0.6.36",
+          "sha256": "2273ad0f9e59b54a6e719d27ba560fce2da9b2af5de5304e7c76df69134df784"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_sync.luau",
+          "tag": "v0.6.36",
+          "sha256": "4850c4af1eaeb405f25d3d9304003bb0bf179a1e19eb452902e02800176e8be1"
+        },
+        {
+          "kind": "file",
+          "path": "gtavimap_waypoint.luau",
+          "tag": "v0.6.36",
+          "sha256": "567d0562aafa36913708c55d881e29491dc929757b5ab639a8f3a471fd521dca"
         }
       ]
     },
@@ -6953,6 +7031,12 @@
           "path": "taxi-leonida-service.luau",
           "tag": "v1.6.3",
           "sha256": "aa2b73bdbcebb878c2663ad96e25c0eade2fffd7c8f05b2a5caba25a3a9d0028"
+        },
+        {
+          "kind": "file",
+          "path": "taxi-leonida-service.luau",
+          "tag": "v2.0.0-beta.1",
+          "sha256": "2c9e67ca9ef44ff83525fb96152b7f625cc97a2ea79488fd9061580e44f1c54b"
         }
       ]
     },
@@ -7511,6 +7595,18 @@
           "path": "leonida_account.luau",
           "tag": "0.4.5",
           "sha256": "8308fc110105e31e2e102d9059c714d77fb80b6dff017dda2042746c6f79bd82"
+        },
+        {
+          "kind": "file",
+          "path": "leonida_account.luau",
+          "tag": "1.1.1",
+          "sha256": "2e8532e583adf68b80f9d00e9a20ce3e39135566680b4f12d0e784bfbcf9da03"
+        },
+        {
+          "kind": "file",
+          "path": "leonidabuckmelimit.asi",
+          "tag": "1.1.1",
+          "sha256": "37898416f1e61442416fb7a87ede235a651929d05c27e9ded0a643c906b4e0c8"
         }
       ]
     },
