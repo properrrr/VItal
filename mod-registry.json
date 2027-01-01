@@ -1155,6 +1155,12 @@
           "path": "cs_hook.dll",
           "tag": "v1.0.3",
           "sha256": "266e7beeb1e4ae7618917a5893d912f8857f76a46bc51df8c7a73d16d4b5b13d"
+        },
+        {
+          "kind": "file",
+          "path": "cs_hook.dll",
+          "tag": "v1.1.0",
+          "sha256": "68ed6775453c28e8d7eda490e866835c40ee645f313b59740bfffba158b8a54f"
         }
       ]
     },
@@ -1763,6 +1769,12 @@
           "path": "sticky_situation.luau",
           "tag": "v0.9.0",
           "sha256": "413c1329f5098fedb88c9311a438a423e995793c77ab170c08a51fc9f7a56792"
+        },
+        {
+          "kind": "file",
+          "path": "sticky_situation.luau",
+          "tag": "v0.9.1",
+          "sha256": "b7fd18423128ed5758158925861e9aa5d764965ddbde1a739db9cbc5b08a8d74"
         }
       ]
     },
@@ -1790,6 +1802,12 @@
           "path": "vice_city_3d.dll",
           "tag": "v1.0.2",
           "sha256": "37d3cf5a488843297fb3c02f0bafd430461927fef57e4fb4246d3258d3877a32"
+        },
+        {
+          "kind": "file",
+          "path": "vice_city_3d.dll",
+          "tag": "v1.0.3",
+          "sha256": "ed72e5f6c66ee402d635bc3feca56270d175ac4566450659470ee6df5560bc10"
         }
       ]
     },
@@ -2377,6 +2395,12 @@
           "path": "leonidanativemap.asi",
           "tag": "v1.53",
           "sha256": "5d95daddba5d258d1bdac24bea9c78b9772cb7731e298c42bb137d7918517bff"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.54",
+          "sha256": "860d4ed0fd9027696926deaaa37b564b6e724cac14d3a73835a8dd4a4c56b036"
         }
       ]
     },
@@ -2893,6 +2917,12 @@
           "path": "gpsarrows.asi",
           "tag": "v1.3.0",
           "sha256": "6f349945ab30717e0d9ba981d6a0396e5aee70724abaf0f57aef515c0aec7d09"
+        },
+        {
+          "kind": "file",
+          "path": "gpsarrows.asi",
+          "tag": "v1.7.0",
+          "sha256": "bb48f9f73ca9ead8a32ae14fa5b04b7bdecf694959a2e75fe8b4b3ac113b321c"
         }
       ]
     },
@@ -3181,6 +3211,12 @@
           "path": "ifruit-companion.asi",
           "tag": "v1.1.0",
           "sha256": "9cb11cf22c543db3ffd5791aba84f7941976f55c15ef38ed819a5cb0182f7ec9"
+        },
+        {
+          "kind": "file",
+          "path": "ifruit-companion.asi",
+          "tag": "v1.1.1",
+          "sha256": "8e8a7a1d5a72e8e6b92468349af04de9ebf0bc691a742486498ad5e5c59da74e"
         }
       ]
     },
@@ -3724,6 +3760,18 @@
           "path": "retracemap.asi",
           "tag": "v0.10.2",
           "sha256": "7781d738d031d2d9ddd5356fb45a38161f60542a479762041032dd3b28547d00"
+        },
+        {
+          "kind": "file",
+          "path": "retrace.asi",
+          "tag": "v0.17.2",
+          "sha256": "307c7eb33923f38609b5b51649d64244ea64dafdb224c64d85c7ed8be1c3d688"
+        },
+        {
+          "kind": "file",
+          "path": "retracemap.asi",
+          "tag": "v0.17.2",
+          "sha256": "d4a59ff0d6c2425cd8fb3a627ea2ca13c8eddab67ab8637179e7bb048e2a5ef2"
         }
       ]
     },
@@ -3785,6 +3833,18 @@
           "path": "weapon_compare.luau",
           "tag": "v0.5.4",
           "sha256": "73b822e5602f44f15a135ae20f60bd12df6468c77822e015ed717a73d56618fe"
+        },
+        {
+          "kind": "file",
+          "path": "weapon_compare.asi",
+          "tag": "v0.9.1",
+          "sha256": "696f0e7583b1066214bc01ad53177b69b6e1f09d6f699235e1ba66095fe40b22"
+        },
+        {
+          "kind": "file",
+          "path": "weapon_compare.luau",
+          "tag": "v0.9.1",
+          "sha256": "88fbc5b59ba037812b4535180dec25c70b6d31629dab0313878c45c49edc3092"
         }
       ]
     },
@@ -3811,6 +3871,12 @@
           "kind": "file",
           "path": "pistes_sms.luau",
           "tag": "v0.34.1",
+          "sha256": "93990068d25b60665ece4ea150abcaef248b447ae92bc100aacd4fea52f8eac5"
+        },
+        {
+          "kind": "file",
+          "path": "pistes_sms.luau",
+          "tag": "v0.34.4",
           "sha256": "93990068d25b60665ece4ea150abcaef248b447ae92bc100aacd4fea52f8eac5"
         }
       ]
@@ -5071,6 +5137,18 @@
           "path": "spotify_radio.asi",
           "tag": "v0.10.5",
           "sha256": "8b4ccc99a011f72fcfdbdbc783b0e6a2b9e9edfe33d6289b7b0b11f5b7a33d23"
+        },
+        {
+          "kind": "file",
+          "path": "spotify_radio.asi",
+          "tag": "v0.11.1",
+          "sha256": "7aa89cfa74dee2274fdb45aa320157618af4df394140544e399a1c1ed188571f"
+        },
+        {
+          "kind": "file",
+          "path": "spotify_radio.asi",
+          "tag": "v0.11.0",
+          "sha256": "972f78d132b1a89ec3a056bc1be933ab7713cbddb9a6d05068d8cfec50294888"
         }
       ]
     },
@@ -5723,6 +5801,12 @@
           "path": "obsidian.asi",
           "tag": "v1.0.0",
           "sha256": "456c315f62fe4cac4cf820eb79fc4020160e2d2ff70576abc6e08a5cef35bdbe"
+        },
+        {
+          "kind": "file",
+          "path": "obsidian.asi",
+          "tag": "v1.1.1",
+          "sha256": "3c8dd28217918511ba1d92559974b8d7ed476735ea336731753b202f935b1237"
         }
       ]
     },
@@ -6267,6 +6351,12 @@
           "path": "localmember.asi",
           "tag": "v1.1.0",
           "sha256": "aad45f1ad6c9d450539883042f04ff17b86ee660e6e6b9414c12ed0e77ffa631"
+        },
+        {
+          "kind": "file",
+          "path": "localmember.asi",
+          "tag": "v1.2.0",
+          "sha256": "b26ca363481916e3b8c44f82f14011d37b7719daafea998769751ab329896116"
         }
       ]
     },
@@ -6648,6 +6738,12 @@
           "path": "leonidavoices.asi",
           "tag": "v1.11.0",
           "sha256": "dcdf1cfeb44f7c66fcef19c04c29d88b84b2dfcde2f5a90e123f40056ab31cbc"
+        },
+        {
+          "kind": "file",
+          "path": "leonidavoices.asi",
+          "tag": "v1.14.0",
+          "sha256": "c067e7c8a233ffb9c73422003839cb8b7e890e1a1a6654dad7a5feeff0b2e48d"
         }
       ]
     },
@@ -6757,6 +6853,12 @@
           "path": "heavyweight.asi",
           "tag": "1.3.0",
           "sha256": "051082489af1e7782ee09061b1e59c6a30e62180c4a982f6d9fa236ae6f8314a"
+        },
+        {
+          "kind": "file",
+          "path": "heavyweight.asi",
+          "tag": "1.3.5",
+          "sha256": "f48353a29781901b005d17f5dfba32acf250eaec6a4e9cdeb121f93a07ecc0c6"
         }
       ]
     },
@@ -6818,6 +6920,12 @@
           "path": "imzmapeditor.asi",
           "tag": "v1.0.0",
           "sha256": "56ba128eaee15478ebe3dbe5e19ebf72129316fefaa84544ecda415274d31fc2"
+        },
+        {
+          "kind": "file",
+          "path": "imzmapeditor.asi",
+          "tag": "v1.1.0",
+          "sha256": "bff24e0d12a66f12d17e21d86cd6619e07487dc37af145525ffe0e93734ae254"
         }
       ]
     },
@@ -8591,6 +8699,18 @@
           "path": "impulsetriggersvi.dll",
           "tag": "v0.1.0",
           "sha256": "e4a32ac366037ddfb5e1aaf88ab82d7c3d67ebc4e38a42b43ef51873902cc361"
+        },
+        {
+          "kind": "file",
+          "path": "impulsetriggersvi.dll",
+          "tag": "v0.4.1",
+          "sha256": "fd12a3d91ae268c092d4f87136c6c685104bf9947e1e127e76d7433f2cd62cb4"
+        },
+        {
+          "kind": "file",
+          "path": "impulsetriggersvi.dll",
+          "tag": "v0.4.0",
+          "sha256": "fd12a3d91ae268c092d4f87136c6c685104bf9947e1e127e76d7433f2cd62cb4"
         }
       ]
     },
