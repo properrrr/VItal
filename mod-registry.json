@@ -545,6 +545,12 @@
           "path": "autojacketrestore.dll",
           "tag": "v1.2.1",
           "sha256": "0e03753a2a6e47f7edfbf1fb04873718103bec0f6407c2a59cb169ee1f4016ce"
+        },
+        {
+          "kind": "file",
+          "path": "autojacketrestore.dll",
+          "tag": "v1.2.2",
+          "sha256": "f0fdd4f892a232dd163515dc8607162c66f707e2ce36017aac9c418de6623e38"
         }
       ]
     },
@@ -719,6 +725,12 @@
           "path": "nativequit.asi",
           "tag": "v0.8.0",
           "sha256": "618b734ae609bceae155f155bb922c94fa1d9a671cc2b00d6e21a1d818497b80"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.8.1",
+          "sha256": "d585bfe2b640df9051f58c052f6a07241f24babda9f75acaeb14c7b0632bab2c"
         }
       ]
     },
@@ -987,6 +999,12 @@
           "path": "nativefirstperson.asi",
           "tag": "v0.7.1",
           "sha256": "a11f9ab02b0e99dce1ccf31a4be171510d67bb7f0cd4e1c477ebbefadcf49f89"
+        },
+        {
+          "kind": "file",
+          "path": "nativefirstperson.asi",
+          "tag": "v0.7.2",
+          "sha256": "1eb426ae9d06eb17fface7a2c8614aa056124eabb704c6b1af5c770898fd0b03"
         }
       ]
     },
@@ -1032,6 +1050,18 @@
           "path": "nativetransmission.asi",
           "tag": "v0.9.1",
           "sha256": "5e8367a29d77d20ca14b3e1ec8fc989a6ef00ad8a8de0f17189e0ff5f62bc7cf"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.10.1",
+          "sha256": "a1db011ad9a04dab6e568658456b9544ca506f10ba7d15f9d055599294dd44b3"
+        },
+        {
+          "kind": "file",
+          "path": "nativetransmission.asi",
+          "tag": "v0.10.0",
+          "sha256": "88e47640ef4c44d778912fd0c72e15cc2b33d1c5e339386fcb0a88e9e7be6958"
         }
       ]
     },
@@ -2458,6 +2488,12 @@
           "path": "leonidanativemap.asi",
           "tag": "v1.55",
           "sha256": "f8fe7f4b65f392d17a1bbeb3c24520b8f980951383a7f23707a228b9330d442a"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.56",
+          "sha256": "0246cc0c8ea4608c12debee45938866f566ab270dc19ed29ecdf3422a06b6e6a"
         }
       ]
     },
@@ -3280,6 +3316,12 @@
           "path": "ifruit-companion.asi",
           "tag": "v1.1.1",
           "sha256": "8e8a7a1d5a72e8e6b92468349af04de9ebf0bc691a742486498ad5e5c59da74e"
+        },
+        {
+          "kind": "file",
+          "path": "ifruit-companion.asi",
+          "tag": "v1.2.0",
+          "sha256": "bc265e6a41bf16572ff2aed065e3da6cddc2e3c40cd018ccdf44572497fd15d6"
         }
       ]
     },
@@ -5128,6 +5170,12 @@
           "path": "gascanrefuel.asi",
           "tag": "0.1",
           "sha256": "f13e52d8645c685905b053d833154482e998108494df20413674e132e6caedf6"
+        },
+        {
+          "kind": "file",
+          "path": "gascanrefuel.asi",
+          "tag": "0.2.1",
+          "sha256": "96778d83d66417428685acd48e84388ad95a9a3b04470c0fd03431ba67029565"
         }
       ]
     },
