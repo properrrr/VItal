@@ -64,6 +64,12 @@
           "path": "vise_core.dll",
           "tag": "v1.2.6",
           "sha256": "23e03d545d035f12fca1c4fb7ebe0189fde93ec9abdc05d090d768d27da47471"
+        },
+        {
+          "kind": "file",
+          "path": "vise_core.dll",
+          "tag": "v1.3.0",
+          "sha256": "1a6cc47e76387a14fe4a33867bc89d5b8653fbdfbaa1a0fed56b99e03d33bd12"
         }
       ]
     },
@@ -199,6 +205,12 @@
           "path": "vibrant.asi",
           "tag": "v0.15.10",
           "sha256": "a976c95b2c5e77c710aea7789c731ab619bada5358ac9ccc530c7d7fd9d05a80"
+        },
+        {
+          "kind": "file",
+          "path": "vibrant.asi",
+          "tag": "v0.15.11",
+          "sha256": "e5111c4b72e6d9f2ff20cbdb04cd58310d7a1cb5567d1c7eb8e2bbcd94adde81"
         }
       ]
     },
@@ -686,6 +698,12 @@
           "path": "nativequit.asi",
           "tag": "v0.7.0",
           "sha256": "b660d2a3682f50af8b003b4da820ecfea5ba820fd230afb58495f64d448abfcb"
+        },
+        {
+          "kind": "file",
+          "path": "nativequit.asi",
+          "tag": "v0.8.0",
+          "sha256": "618b734ae609bceae155f155bb922c94fa1d9a671cc2b00d6e21a1d818497b80"
         }
       ]
     },
@@ -1032,6 +1050,12 @@
           "path": "nmodmenu.dll",
           "tag": "v1.3",
           "sha256": "3fe430494fe3814f912f12ab78999024159b5a1f38c3240fcd664d41e2502d5a"
+        },
+        {
+          "kind": "file",
+          "path": "nmodmenu.dll",
+          "tag": "v1.3.5",
+          "sha256": "02e3df109f2c76f1386d68d7334a271cd1638d1bdb4cbe6772443ae43e6e355d"
         }
       ]
     },
@@ -1691,6 +1715,12 @@
           "path": "modstore.dll",
           "tag": "v1.0.0",
           "sha256": "516eeb1140c7af5a2b7034a3063762a62815ba4562d39e1e3c6f15cdb99feea7"
+        },
+        {
+          "kind": "file",
+          "path": "modstore.dll",
+          "tag": "v1.2.4",
+          "sha256": "729d3a324221ef9d5be6ee5da7e75735ea951e7d630b07056b31f5f15dfaf10e"
         }
       ]
     },
@@ -2401,6 +2431,12 @@
           "path": "leonidanativemap.asi",
           "tag": "v1.54",
           "sha256": "860d4ed0fd9027696926deaaa37b564b6e724cac14d3a73835a8dd4a4c56b036"
+        },
+        {
+          "kind": "file",
+          "path": "leonidanativemap.asi",
+          "tag": "v1.55",
+          "sha256": "f8fe7f4b65f392d17a1bbeb3c24520b8f980951383a7f23707a228b9330d442a"
         }
       ]
     },
@@ -3130,6 +3166,12 @@
           "path": "vicepatch.dll",
           "tag": "nightly-20261228.1",
           "sha256": "0c5a75e1529b625e2aa0a03fd0c2010ee5d81bf6419f1097ee96d2b3d86d3742"
+        },
+        {
+          "kind": "file",
+          "path": "vicepatch.dll",
+          "tag": "v1.4.1",
+          "sha256": "bdc858d9b01ac037fa0647ab45e66ace69de40fce3b213ac7317b896c55408c6"
         }
       ]
     },
@@ -3296,6 +3338,18 @@
           "path": "vi-copblips.dll",
           "tag": "v1.0.2",
           "sha256": "f8aa92b2ace0947ea0b194b84e6d9ec42a71da41ec4ec9b0551eac8a2661d7d4"
+        },
+        {
+          "kind": "file",
+          "path": "vi-copblips.asi",
+          "tag": "v1.4.0",
+          "sha256": "7c3fc454a8886ac76e2ab6b4be314773e0be83ba0b9dc0d0b217bf306d7e8e4c"
+        },
+        {
+          "kind": "file",
+          "path": "vi-copblips.dll",
+          "tag": "v1.4.0",
+          "sha256": "4200c635476fe05a434573e3e0a5ba37afcd55557718f8651ad6c2bcd8e515e2"
         }
       ]
     },
@@ -4723,6 +4777,18 @@
           "path": "leaveretsqol.asi",
           "tag": "v2.5.0",
           "sha256": "5f1ad98f23705c17c95e373b3e79ff9c52d4b2cc97cb0b67c9cee3d3db9f17a4"
+        },
+        {
+          "kind": "file",
+          "path": "leaveretsqol.asi",
+          "tag": "v2.9.1",
+          "sha256": "bcf8cbf6cd414986596f9eabd499ead397b16b8f5bb9c6471253f43f47636ae9"
+        },
+        {
+          "kind": "file",
+          "path": "leaveretsqol.asi",
+          "tag": "v2.9.0",
+          "sha256": "3d7f6824290c8ecb08cef55ddbfc75a5f7986c12a9cca0227e04bef1cb64bb0b"
         }
       ]
     },
@@ -5540,6 +5606,12 @@
           "path": "wardrobe_wheel.asi",
           "tag": "v1.2.0",
           "sha256": "50eb9f8fa602cb98ee543fed54ce6a1510a8052bcae49708a75715af7ce1ebdc"
+        },
+        {
+          "kind": "file",
+          "path": "wardrobe_wheel.asi",
+          "tag": "v1.3.2",
+          "sha256": "f9db06977d1e496e26c247a005ff79f2927ca3fcbad7a5298149c2b01adf4e56"
         }
       ]
     },
@@ -5807,6 +5879,12 @@
           "path": "obsidian.asi",
           "tag": "v1.1.1",
           "sha256": "3c8dd28217918511ba1d92559974b8d7ed476735ea336731753b202f935b1237"
+        },
+        {
+          "kind": "file",
+          "path": "obsidian.asi",
+          "tag": "v1.2.0",
+          "sha256": "c8522c90117d24d1da9e56f36196c5223bb025f8f1b016da8d9a83c80aa0f7af"
         }
       ]
     },
@@ -6525,6 +6603,12 @@
           "path": "gyroaim.dll",
           "tag": "v0.5.5",
           "sha256": "b2df5bd55d8588843da04472e70803b88461d91f7a5120d8e228cb511825b224"
+        },
+        {
+          "kind": "file",
+          "path": "gyroaim.dll",
+          "tag": "v0.6.0",
+          "sha256": "5ce617b8733bfc375338b459840650edbae1318624e9dc8ab9e95583720311a5"
         }
       ]
     },
@@ -7554,6 +7638,24 @@
           "path": "vivr_hud.dll",
           "tag": "v0.9.210",
           "sha256": "5067ac1c399dea85d2a2ec3ee35a00f654dc596c0a64e5c31271d62444b4dafd"
+        },
+        {
+          "kind": "file",
+          "path": "vivr.dll",
+          "tag": "v0.9.255",
+          "sha256": "97695648c09a91c45b41ec32b43db43c5274e47d74bfda66ffa2a6936c4eb58e"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_host.dll",
+          "tag": "v0.9.255",
+          "sha256": "312685fce0345def476415c3a47196bae8a4f11de583809d957b167df4a14b6b"
+        },
+        {
+          "kind": "file",
+          "path": "vivr_hud.dll",
+          "tag": "v0.9.255",
+          "sha256": "58ab06f4a518dc7a53495315a615fcfd945d9dae8dfe3b9553a08750788b3cf5"
         }
       ]
     },
