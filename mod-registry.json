@@ -645,6 +645,21 @@
       ]
     },
     {
+      "repo": "properrrr/VI-Stance",
+      "name": "VI-Stance (Proper Fork)",
+      "paths": [
+        "vi-stance.asi"
+      ],
+      "fingerprints": [
+        {
+          "kind": "file",
+          "path": "vi-stance.asi",
+          "tag": "v0.8.9-proper.test1",
+          "sha256": "2c2c3cea62f62a66dd9d57c1f3ef4b31e34af08fba7ffc7fcce4d4918a48adb7"
+        }
+      ]
+    },
+    {
       "repo": "0xAuro/NativeQuit",
       "name": "NativeQuit",
       "paths": [
@@ -880,6 +895,12 @@
         "viceliving.asi"
       ],
       "fingerprints": [
+        {
+          "kind": "file",
+          "path": "viceliving.asi",
+          "tag": "v1.30",
+          "sha256": "1debba024e2a8b2bde43768322723ac4fdc89c9a31b34aa18bed608d014be81e"
+        },
         {
           "kind": "file",
           "path": "viceliving.asi",
